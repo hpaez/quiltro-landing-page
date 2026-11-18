@@ -32,8 +32,8 @@ The site lists the commands the bot registered in Discord. `COMMANDS_SOURCE` pic
 
 | Source | Used by | Reads |
 | --- | --- | --- |
-| `fixture` (default) | `npm run dev`, the tests and the quality checks | `tests/fixtures/commands.json`, a saved Discord response |
-| `discord` | The deploy | `GET /applications/{DISCORD_CLIENT_ID}/commands` with `DISCORD_TOKEN`; the build fails when a credential is missing or Discord does not answer |
+| `fixture` (default) | `npm run dev`, the tests, the quality checks and the deploy | `tests/fixtures/commands.json`, a saved Discord response |
+| `discord` | `npm run fixture:update` | `GET /applications/{DISCORD_CLIENT_ID}/commands` with `DISCORD_TOKEN`; fails when a credential is missing or Discord does not answer |
 
 Every command needs a category in `src/data/categories.ts`, otherwise the build and the tests fail and name the command.
 
@@ -80,7 +80,7 @@ The quality checks also run `npm audit signatures`, which verifies the registry 
 
 The site is a Cloudflare Worker that only serves the static build (`wrangler.jsonc`), at [jarvis.hpaez.dev](https://jarvis.hpaez.dev) as a Custom Domain: Cloudflare creates the DNS record and the certificate. `public/_headers` adds the security headers (CSP, HSTS, `nosniff`, no framing) and caches the hashed files in `_astro/` for a year; unknown addresses get `404.html` with a 404 status.
 
-`.github/workflows/deploy.yml` builds with `COMMANDS_SOURCE=discord` and runs `wrangler deploy`:
+`.github/workflows/deploy.yml` fetches the commands with `curl` into `tests/fixtures/commands.json`, builds from that file and runs `wrangler deploy`. The bot token only exists in the `curl` step: the build runs hundreds of npm packages and none of them gets to read it. The build still validates the response and fails if a command has no category. The workflow runs:
 
 - when a change reaches `main`,
 - every day at 04:23 (Chile summer time), to pick up commands changed in the bot,
@@ -96,6 +96,10 @@ It needs these repository secrets:
 | `CLOUDFLARE_ACCOUNT_ID` | ID of the Cloudflare account |
 
 The browser tests run against `wrangler dev`, which applies `_headers` and the 404 handling like Cloudflare does.
+
+The Content Security Policy comes in two parts and the browser enforces both. Astro writes a `<meta>` policy into every page with the SHA-256 hash of each script and style it emits (`security.csp` in `astro.config.mjs`), so no other inline script or style runs. The header policy in `_headers` adds what a `<meta>` policy cannot set, like `frame-ancestors`; its `'unsafe-inline'` for styles does not loosen anything, because the `<meta>` policy has to allow each style too. The colors of the example embeds live in `/embed-colors.css`, generated from `src/data/examples.ts`, instead of `style` attributes.
+
+To deploy by hand, sign in with `npx wrangler login` (it opens the browser and keeps a scoped OAuth session, so no API token sits in a file) and run `npm run build && npm run deploy`.
 
 ## 📄 License
 

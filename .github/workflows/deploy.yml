@@ -33,6 +33,20 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Fetch the commands registered in Discord
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          DISCORD_CLIENT_ID: ${{ secrets.DISCORD_CLIENT_ID }}
+        run: |
+          curl --fail-with-body --silent --show-error --proto '=https' \
+            --retry 3 --max-time 30 \
+            --header "Authorization: Bot ${DISCORD_TOKEN}" \
+            --header 'User-Agent: DiscordBot (https://jarvis.hpaez.dev, 1.0.0)' \
+            --output tests/fixtures/commands.json \
+            "https://discord.com/api/v10/applications/${DISCORD_CLIENT_ID}/commands"
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
@@ -43,12 +57,8 @@ jobs:
       - name: Install Dependencies
         run: npm ci --no-audit --no-fund
 
-      - name: Build with the commands registered in Discord
+      - name: Build from the fetched commands
         run: npm run build
-        env:
-          COMMANDS_SOURCE: discord
-          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
-          DISCORD_CLIENT_ID: ${{ secrets.DISCORD_CLIENT_ID }}
 
       - name: Deploy to Cloudflare Workers
         run: npx wrangler deploy

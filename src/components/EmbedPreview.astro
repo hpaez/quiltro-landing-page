@@ -22,7 +22,7 @@ const { example } = Astro.props;
     <span class="name">Jarvis</span>
     <span class="note">respuesta de ejemplo</span>
   </div>
-  <article class="embed" style={`--embed-color: ${example.color}`}>
+  <article class="embed" data-embed={example.entryId}>
     {example.author && <p class="author">{example.author}</p>}
     {example.title && <h3 class="title">{example.title}</h3>}
     {example.description && (
