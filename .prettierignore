@@ -1,0 +1,17 @@
+.astro/
+coverage/
+dist/
+node_modules/
+
+.editorconfig
+.gitattributes
+.gitignore
+.prettierrc
+eslint.config.mjs
+
+*.json
+*.lock
+*.log
+*.md
+*.svg
+*.yml
