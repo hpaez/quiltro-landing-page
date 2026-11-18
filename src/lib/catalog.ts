@@ -144,6 +144,7 @@ export function buildCatalog(
     .map(definition => ({
       category: definition.category,
       title: definition.title,
+      anchor: definition.anchor,
       commands: definition.commands
         .map(name => byName.get(name))
         .filter(command => command !== undefined)

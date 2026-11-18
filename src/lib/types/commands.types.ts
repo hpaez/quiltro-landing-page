@@ -38,6 +38,8 @@ export interface CategoryDefinition {
   category: Category;
   /** Heading of the category on the site, in Spanish. */
   title: string;
+  /** Anchor of the category on the page, in Spanish (`musica`); it must not match a command name. */
+  anchor: string;
   /** Names of the commands in the category, without the slash. */
   commands: string[];
 }
@@ -82,6 +84,8 @@ export interface CatalogSection {
   category: Category;
   /** Heading of the category, in Spanish. */
   title: string;
+  /** Anchor of the category on the page (`musica`). */
+  anchor: string;
   /** Commands of the category, in the order of its definition. */
   commands: CatalogCommand[];
 }

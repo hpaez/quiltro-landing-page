@@ -1,4 +1,8 @@
-import type { CatalogSection } from './types/commands.types';
+import type {
+  CatalogCommand,
+  CatalogEntry,
+  CatalogSection,
+} from './types/commands.types';
 import type { EmbedExample } from './types/examples.types';
 import type { FilterableEntry, PaletteEntry } from './types/palette.types';
 
@@ -17,6 +21,27 @@ export function normalize(text: string): string {
     .replace(/^\s*\/+/, '')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+/**
+ * Builds the text the filters match an entry against: its usage and description, the
+ * description of its command and the title of its category, normalized.
+ *
+ * @param entry - The entry.
+ * @param command - The command it belongs to.
+ * @param section - The category of the command.
+ * @returns The normalized search text.
+ */
+export function searchTextOf(
+  entry: CatalogEntry,
+  command: CatalogCommand,
+  section: CatalogSection,
+): string {
+  return normalize(
+    [entry.usage, entry.description, command.description, section.title].join(
+      ' ',
+    ),
+  );
 }
 
 /**
@@ -43,14 +68,7 @@ export function toPaletteEntries(
         command: command.name,
         categoryTitle: section.title,
         hasExample: exampleOrder.has(entry.id),
-        searchText: normalize(
-          [
-            entry.usage,
-            entry.description,
-            command.description,
-            section.title,
-          ].join(' '),
-        ),
+        searchText: searchTextOf(entry, command, section),
       })),
     ),
   );
