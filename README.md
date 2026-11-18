@@ -83,6 +83,10 @@ It needs these repository secrets:
 
 The browser tests run against `wrangler dev`, which applies `_headers` and the 404 handling like Cloudflare does.
 
+The Content Security Policy comes in two parts and the browser enforces both. Astro writes a `<meta>` policy into every page with the SHA-256 hash of each script and style it emits (`security.csp` in `astro.config.mjs`), so no other inline script or style runs. The header policy in `_headers` adds what a `<meta>` policy cannot set, like `frame-ancestors`; its `'unsafe-inline'` for styles does not loosen anything, because the `<meta>` policy has to allow each style too. The colors of the example embeds live in `/embed-colors.css`, generated from `src/data/examples.ts`, instead of `style` attributes.
+
+To deploy by hand, sign in with `npx wrangler login` (it opens the browser and keeps a scoped OAuth session, so no API token sits in a file) and run `npm run build && npm run deploy`.
+
 ## 📄 License
 
 [MIT](LICENSE.md) © Hugo Páez
