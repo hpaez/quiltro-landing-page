@@ -52,6 +52,7 @@
     "eslint-plugin-jsdoc": "^65.4.11",
     "eslint-plugin-jsx-a11y-x": "^0.2.0",
     "globals": "^17.14.0",
+    "happy-dom": "^21.0.4",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2",
     "tsx": "^4.23.15",

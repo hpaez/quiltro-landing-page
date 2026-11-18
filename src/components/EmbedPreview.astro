@@ -1,0 +1,150 @@
+---
+import type { EmbedExample } from '../lib/types/examples.types';
+import RichLine from './RichLine.astro';
+
+/** Props of the preview of an example reply. */
+interface Props {
+  /** The example to show. */
+  example: EmbedExample;
+}
+
+const { example } = Astro.props;
+---
+
+<div class="reply">
+  <p class="invocation">
+    <span class="who">Escribiste</span> <code>{example.invocation}</code>
+  </p>
+  <div class="bot">
+    <span class="avatar" aria-hidden="true">
+      /
+    </span>
+    <span class="name">Jarvis</span>
+    <span class="note">respuesta de ejemplo</span>
+  </div>
+  <article class="embed" style={`--embed-color: ${example.color}`}>
+    {example.author && <p class="author">{example.author}</p>}
+    {example.title && <h3 class="title">{example.title}</h3>}
+    {example.description && (
+      <p class="description">
+        {example.description.map((line, index) => (
+          <>
+            {index > 0 && <br />}
+            <RichLine line={line} />
+          </>
+        ))}
+      </p>
+    )}
+    {example.fields.length > 0 && (
+      <dl class="fields">
+        {example.fields.map(field => (
+          <div class:list={['field', { inline: field.inline }]}>
+            <dt>{field.name}</dt>
+            <dd>
+              {field.value.map((line, index) => (
+                <>
+                  {index > 0 && <br />}
+                  <RichLine line={line} />
+                </>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    )}
+    {example.footer && <p class="footer">{example.footer}</p>}
+  </article>
+</div>
+
+<style>
+  .invocation {
+    font-size: var(--text-sm);
+    color: var(--color-mist);
+  }
+
+  .invocation code {
+    color: var(--color-fog);
+  }
+
+  .bot {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+
+  .avatar {
+    display: grid;
+    place-items: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    border-radius: 50%;
+    background: var(--color-lapis);
+    color: var(--color-fog);
+    font-family: var(--font-mono);
+    font-weight: var(--weight-bold);
+  }
+
+  .name {
+    font-weight: var(--weight-bold);
+  }
+
+  .note {
+    font-size: var(--text-sm);
+    color: var(--color-mist);
+  }
+
+  .embed {
+    margin-top: var(--space-3);
+    padding: var(--space-3) var(--space-4) var(--space-4);
+    border-left: 4px solid var(--embed-color);
+    border-radius: var(--radius-control);
+    background: var(--color-graphite-raised);
+    font-size: 0.9375rem;
+    line-height: var(--leading-snug);
+  }
+
+  .author {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+  }
+
+  .title {
+    margin-top: var(--space-1);
+    font-size: 1rem;
+  }
+
+  .description {
+    margin-top: var(--space-2);
+  }
+
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3) var(--space-4);
+    margin-top: var(--space-3);
+  }
+
+  .field {
+    grid-column: 1 / -1;
+  }
+
+  .field.inline {
+    grid-column: auto;
+  }
+
+  dt {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+  }
+
+  dd {
+    margin-top: var(--space-1);
+  }
+
+  .footer {
+    margin-top: var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--color-mist);
+  }
+</style>

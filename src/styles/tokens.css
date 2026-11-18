@@ -5,6 +5,10 @@
   --color-quartz: #c9d3dc;
   --color-slate: #4a5866;
   --color-rust: #b3361e;
+  --color-graphite-raised: #223241;
+  --color-graphite-line: #2e4052;
+  --color-mist: #a3b1be;
+  --color-lapis-light: #8ea8f2;
 
   --color-background: var(--color-fog);
   --color-text: var(--color-graphite);

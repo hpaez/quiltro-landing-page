@@ -1,31 +1,54 @@
 ---
+import CommandPalette from '../components/CommandPalette.astro';
 import { categories } from '../data/categories';
+import { examples } from '../data/examples';
 import Base from '../layouts/Base.astro';
 import { buildCatalog } from '../lib/catalog';
 import { loadCommands } from '../lib/commands';
+import { toPaletteEntries } from '../lib/palette';
 
 const catalog = buildCatalog(await loadCommands(), categories);
 const commandCount = catalog.reduce(
   (total, section) => total + section.commands.length,
   0,
 );
+const paletteEntries = toPaletteEntries(catalog, examples);
 ---
 
 <Base>
-  <section class="intro" aria-labelledby="intro-title">
-    <h1 id="intro-title">El bot del servidor.</h1>
-    <p class="lede">
-      Escribe <kbd>/</kbd> en Discord y Jarvis responde con alguno de sus{' '}
-      {commandCount} comandos: música, partidas, datos de Chile y herramientas
-      para el día a día. Los comandos están en inglés; las respuestas, en
-      español.
-    </p>
+  <section class="hero" aria-labelledby="intro-title">
+    <div class="intro">
+      <h1 id="intro-title">El bot del servidor.</h1>
+      <p class="lede">
+        Escribe <kbd>/</kbd> en Discord y Jarvis responde con alguno de sus{' '}
+        {commandCount} comandos: música, partidas, datos de Chile y herramientas
+        para el día a día. Los comandos están en inglés; las respuestas, en
+        español.
+      </p>
+      <p class="hint">Pruébalo aquí: busca un comando y mira qué responde.</p>
+    </div>
+    <CommandPalette entries={paletteEntries} examples={examples} />
   </section>
 </Base>
 
 <style>
-  .intro {
-    padding-block: var(--space-9) var(--space-8);
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+    padding-block: var(--space-8);
+  }
+
+  @media (min-width: 64rem) {
+    .hero {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: start;
+      padding-block: var(--space-9) var(--space-8);
+    }
+
+    .intro {
+      padding-top: var(--space-6);
+    }
   }
 
   h1 {
@@ -41,6 +64,11 @@ const commandCount = catalog.reduce(
     font-size: var(--text-lg);
     color: var(--color-text-muted);
     max-width: 52ch;
+  }
+
+  .hint {
+    margin-top: var(--space-5);
+    font-weight: var(--weight-medium);
   }
 
   kbd {
