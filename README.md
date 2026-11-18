@@ -1,0 +1,48 @@
+<div align="center">
+
+# 🤖 Jarvis — landing page
+
+**What Jarvis is and every slash command it has, at [jarvis.hpaez.dev](https://jarvis.hpaez.dev)**
+
+[![Quality Checks](https://github.com/hpaez/jarvis-landing-page/actions/workflows/quality-checks.yml/badge.svg)](https://github.com/hpaez/jarvis-landing-page/actions/workflows/quality-checks.yml)
+![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
+
+</div>
+
+---
+
+A static site built with [Astro](https://astro.build). It has no backend: the command list is read from Discord at build time, from the commands [jarvis-bot](https://github.com/hpaez/jarvis-bot) already registered. The site is in Spanish, like the bot's replies; command names stay in English.
+
+## 🚀 Getting started
+
+Requirements: Node.js 26.13 or newer (pinned in `mise.toml`).
+
+```bash
+npm ci
+npm run dev
+```
+
+The dev server runs at <http://localhost:4321>.
+
+## 🧪 Development
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server with hot reload |
+| `npm run build` | Build the static site into `dist/` |
+| `npm run preview` | Serve the `dist/` build locally |
+| `npm run typecheck` | Type-check `.astro` and `.ts` files (`astro check`) and the tests (`tsc`) |
+| `npm run lint` | Lint with ESLint (TypeScript, Astro and accessibility rules) |
+| `npm run format:check` | List files that are not Prettier-formatted (`npm run prettify` fixes them) |
+| `npm test` | Run the tests once with Vitest |
+| `npm run test:coverage` | Run the tests and check the coverage minimums (90 %) |
+
+With [mise](https://mise.jdx.dev), `mise run check` runs everything a PR must pass.
+
+Tests live in `tests/`, mirroring `src/`. Every test title starts with `[ERROR]` or `[SUCCESS]`, and in each `describe` the error tests come first.
+
+## 📄 License
+
+[MIT](LICENSE.md) © Hugo Páez
