@@ -21,6 +21,11 @@ const ping = {
   name: 'ping',
   description: 'Checks that Jarvis is alive',
   contexts: [0, 1, 2],
+  integration_types: [0, 1],
+  default_member_permissions: null,
+  name_localizations: null,
+  description_localizations: null,
+  nsfw: false,
 };
 
 const music = {
