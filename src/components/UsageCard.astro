@@ -1,0 +1,93 @@
+---
+import type { CatalogEntry } from '../lib/types/commands.types';
+
+/** Props of the card that explains how to use an entry without an example reply. */
+interface Props {
+  /** The entry to explain. */
+  entry: CatalogEntry;
+}
+
+const { entry } = Astro.props;
+---
+
+<div class="usage">
+  <p class="label">Cómo se usa</p>
+  <p class="syntax">
+    <code>{entry.usage}</code>
+  </p>
+  <p class="description">{entry.description}</p>
+  {entry.arguments.length > 0 && (
+    <dl class="arguments">
+      {entry.arguments.map(argument => (
+        <div class="argument">
+          <dt>
+            <code>{argument.name}</code>
+            <span class="required">
+              {argument.required ? 'obligatorio' : 'opcional'}
+            </span>
+          </dt>
+          <dd>
+            {argument.description}
+            {argument.choices && (
+              <span class="choices">
+                Valores: {argument.choices.join(', ')}
+              </span>
+            )}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )}
+</div>
+
+<style>
+  .label {
+    font-size: var(--text-sm);
+    color: var(--color-mist);
+  }
+
+  .syntax {
+    margin-top: var(--space-2);
+    font-size: var(--text-lg);
+    color: var(--color-fog);
+  }
+
+  .description {
+    margin-top: var(--space-2);
+    color: var(--color-fog);
+  }
+
+  .arguments {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-graphite-line);
+    font-size: 0.9375rem;
+  }
+
+  dt {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+
+  dt code {
+    color: var(--color-lapis-light);
+  }
+
+  .required {
+    font-size: var(--text-sm);
+    color: var(--color-mist);
+  }
+
+  dd {
+    margin-top: var(--space-1);
+    color: var(--color-mist);
+  }
+
+  .choices {
+    display: block;
+    margin-top: var(--space-1);
+  }
+</style>

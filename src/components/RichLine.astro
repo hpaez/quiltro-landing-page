@@ -1,0 +1,16 @@
+---
+import { parseBold } from '../lib/rich-text';
+
+/** Props of a line of embed text that may have `**bold**` parts. */
+interface Props {
+  /** The line, as the bot writes it. */
+  line: string;
+}
+
+const { line } = Astro.props;
+const segments = parseBold(line);
+---
+
+{segments.map(segment =>
+  segment.bold ? <strong>{segment.text}</strong> : segment.text,
+)}
