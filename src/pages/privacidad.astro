@@ -1,0 +1,263 @@
+---
+import ServiceTable from '../components/ServiceTable.astro';
+import { legalInfo } from '../data/legal';
+import { legalPaths } from '../data/ui';
+import Legal from '../layouts/Legal.astro';
+import { Locale } from '../lib/types/locale.types';
+
+const email = legalInfo.contactEmail;
+---
+
+<Legal
+  title="Política de privacidad"
+  description="Qué datos trata Jarvis, el bot de Discord, para qué, con quién los comparte y cómo pedir que se borren."
+  locale={Locale.Es}
+  alternate={{ locale: Locale.En, href: legalPaths[Locale.En].privacy }}
+>
+  <p class="lead">
+    Esta política explica qué datos trata Jarvis, el bot de Discord, para qué
+    los usa, con quién los comparte y cómo puedes pedir que se borren. También
+    cubre este sitio,
+    <a href="/">jarvis.hpaez.dev</a>.
+  </p>
+  <p>
+    El responsable es {legalInfo.operator}, persona natural, en Chile. Para
+    cualquier pregunta o solicitud sobre tus datos, escribe a{' '}
+    <a href={`mailto:${email}`}>{email}</a>.
+  </p>
+
+  <h2 id="resumen">1. En resumen</h2>
+  <ul>
+    <li>
+      Jarvis no lee los mensajes de los canales: solo recibe los comandos que
+      usas.
+    </li>
+    <li>
+      Guarda pocos datos: los ajustes de música de cada servidor, tus playlists,
+      el historial de canciones de cada servidor, los canales donde anuncia
+      juegos gratis y un contador diario de
+      <code>/ask</code>.
+    </li>
+    <li>
+      Para responder, envía lo que escribes en un comando al servicio que tiene
+      esa información; por ejemplo, el nombre de una ciudad a Open-Meteo. No les
+      envía tu nombre ni tu ID de Discord.
+    </li>
+    <li>
+      No vende datos, no los usa para publicidad y no entrena modelos de IA con
+      ellos.
+    </li>
+    <li>Puedes pedir que se borren tus datos escribiendo a {email}.</li>
+  </ul>
+
+  <h2 id="que-recibe">2. Qué recibe Jarvis de Discord</h2>
+  <p>Cuando usas un comando, Discord le entrega a Jarvis:</p>
+  <ul>
+    <li>Tu ID de usuario y tu nombre de usuario.</li>
+    <li>El ID del servidor y del canal donde usaste el comando.</li>
+    <li>El comando y las opciones que escribiste.</li>
+  </ul>
+  <p>
+    Además, Jarvis sabe en qué canal de voz estás, solo para unirse a tu canal
+    cuando pides música y salir cuando queda solo. Jarvis reproduce audio, pero
+    no escucha ni graba lo que se dice en los canales de voz.
+  </p>
+  <p>
+    Jarvis no pide a Discord el contenido de los mensajes de los servidores, la
+    lista de miembros ni el estado de conexión de las personas. Discord sí le
+    entrega los mensajes directos que le envíes, pero Jarvis no los procesa ni
+    los guarda: solo responde a comandos.
+  </p>
+
+  <h2 id="que-guarda">3. Qué datos guarda y por cuánto tiempo</h2>
+  <p>
+    Jarvis guarda estos datos en una base de datos en su servidor. Lo que
+    escribes en los demás comandos (por ejemplo, en <code>/ask</code>,{' '}
+    <code>/bip</code>, <code>/card</code>, <code>/tracking</code> o{' '}
+    <code>/weather</code>) se usa para responderte y no se guarda.
+  </p>
+  <ul>
+    <li>
+      <strong>Ajustes de música del servidor</strong>: el ID del servidor, el
+      rol de DJ y si están activas la votación para saltar y SponsorBlock. Los
+      eligen los administradores con
+      <code>/music setup</code> y se guardan hasta que los cambien o pidan que
+      se borren.
+    </li>
+    <li>
+      <strong>Anuncios de juegos gratis</strong>: el ID del servidor y del canal
+      donde se publican. Se guardan hasta que se desactiven con{' '}
+      <code>/freegames</code> o se pida su borrado.
+    </li>
+    <li>
+      <strong>Tus playlists</strong>: tu ID de usuario, el nombre de la playlist
+      y, de cada canción, el título, el artista, el enlace y la duración. Se
+      guardan hasta que las borres con
+      <code>/playlist delete</code> o pidas que se borren.
+    </li>
+    <li>
+      <strong>Historial de canciones del servidor</strong>: título, artista,
+      enlace, duración, el ID de quien la pidió y la fecha. Solo se guardan las
+      últimas 200 canciones de cada servidor; las anteriores se borran solas.
+    </li>
+    <li>
+      <strong>
+        Contador de <code>/ask</code>
+      </strong>
+      : tu ID de usuario, la fecha y cuántas preguntas hiciste ese día, para
+      aplicar el límite diario. Solo se guarda el del día en curso; el de días
+      anteriores se borra.
+    </li>
+    <li>
+      <strong>Caché de BIN</strong>: los primeros dígitos de una tarjeta
+      consultada con
+      <code>/card</code> y los datos públicos de su emisor (banco, red y país),
+      para no repetir la consulta. Esos dígitos identifican al banco, no a una
+      persona.
+    </li>
+  </ul>
+  <p>
+    Mientras suena música, la cola de reproducción guarda en memoria quién pidió
+    cada canción. Esa información se pierde al vaciarse la cola o al reiniciarse
+    el bot.
+  </p>
+  <p>
+    <strong>Respaldos.</strong> Jarvis hace una copia diaria de la base de datos
+    y conserva las 7 más recientes. Por eso, algo que se borra puede seguir
+    hasta 7 días en los respaldos antes de desaparecer.
+  </p>
+  <p>
+    <strong>Registros técnicos.</strong> El bot registra errores para poder
+    corregirlos. Un registro puede incluir el nombre del comando, IDs técnicos
+    y, si una canción no carga, el texto que se buscó. Los registros se rotan
+    solos: se guardan como máximo 30 MB por servicio y lo más antiguo se
+    sobrescribe.
+  </p>
+  <p>
+    Si sacas a Jarvis de un servidor, sus ajustes, anuncios e historial no se
+    borran automáticamente. Escribe a {email} y los borro.
+  </p>
+
+  <h2 id="servicios">4. Servicios externos</h2>
+  <p>
+    Para responder, Jarvis consulta servicios de terceros con lo que escribes en
+    el comando. No les envía tu nombre ni tu ID de Discord: las consultas salen
+    del servidor del bot. Cada servicio trata esos datos según su propia
+    política de privacidad.
+  </p>
+  <ServiceTable locale={Locale.Es} />
+  <p>
+    Cuando un comando falla, el mensaje de error puede traer un gif de Giphy,
+    que se busca con una palabra fija según el tipo de error, sin datos tuyos.
+  </p>
+
+  <h2 id="ask">
+    5. <code>/ask</code> y Google Gemini
+  </h2>
+  <p>
+    <code>/ask</code> envía el texto de tu pregunta a Google Gemini, con una API
+    key del plan gratuito. En ese plan, Google usa las preguntas y las
+    respuestas para mejorar sus productos y sus modelos de IA, y revisores
+    humanos pueden leerlas. Google indica que las desvincula de la cuenta antes
+    de esa revisión.
+  </p>
+  <p class="note">
+    No escribas en <code>/ask</code> datos personales, contraseñas ni
+    información confidencial, tuya ni de otras personas. Según los términos de
+    Google, <code>/ask</code> es solo para mayores de 18 años.
+  </p>
+
+  <h2 id="tarjetas">6. Tarjetas</h2>
+  <ul>
+    <li>
+      <code>/bip</code> envía el número de la tarjeta bip! que escribes al
+      portal de Red Movilidad para consultar el saldo. El bot no lo guarda y la
+      respuesta solo la ves tú. Ese portal no usa una conexión cifrada (HTTPS),
+      así que el número viaja sin cifrar entre el servidor del bot y el portal.
+      Consulta solo tarjetas tuyas.
+    </li>
+    <li>
+      <code>/card</code> solo necesita los primeros dígitos de una tarjeta (el
+      BIN). Nunca escribas el número completo de una tarjeta, su fecha de
+      vencimiento ni su código de seguridad. Las tarjetas de prueba que muestra
+      son públicas y no sirven para pagar.
+    </li>
+  </ul>
+
+  <h2 id="uso">7. Para qué se usan los datos</h2>
+  <p>
+    Los datos se usan solo para que los comandos funcionen como esperas y para
+    mantener el bot seguro y estable. No se venden, no se comparten con fines de
+    publicidad y no se usan para entrenar modelos de IA, salvo lo que indica la
+    sección 5 sobre Google Gemini.
+  </p>
+
+  <h2 id="donde">8. Dónde se guardan</h2>
+  <p>
+    La base de datos y sus respaldos están en un servidor virtual contratado en
+    Vultr. Los servicios externos de la sección 4 funcionan, en su mayoría,
+    fuera de Chile, sobre todo en Estados Unidos, así que lo que les envías
+    puede tratarse en otros países.
+  </p>
+
+  <h2 id="seguridad">9. Seguridad</h2>
+  <p>
+    El acceso al servidor es solo con llaves SSH, la base de datos no está
+    expuesta a internet y las credenciales del bot no están en su código. Ningún
+    sistema es completamente seguro: si hubiera un acceso no autorizado a los
+    datos, lo informaré a Discord y a las personas afectadas.
+  </p>
+
+  <h2 id="derechos">10. Tus derechos</h2>
+  <p>
+    Puedes pedir acceso a tus datos, que se corrijan, que se borren, oponerte a
+    su tratamiento o recibir una copia, según la ley chilena y la de tu país.
+    Para hacerlo:
+  </p>
+  <ol>
+    <li>
+      Escribe a <a href={`mailto:${email}`}>{email}</a> con tu nombre de usuario
+      e ID de Discord (en Discord: Configuración › Avanzado › Modo
+      desarrollador, y luego clic derecho en tu nombre › Copiar ID de usuario).
+    </li>
+    <li>
+      Si la solicitud es sobre un servidor, incluye su ID e indica que lo
+      administras.
+    </li>
+    <li>Responderé dentro de 30 días.</li>
+  </ol>
+  <p>
+    Tus playlists las puedes borrar tú mismo con <code>/playlist delete</code>,
+    y los administradores pueden desactivar los anuncios con{' '}
+    <code>/freegames</code>.
+  </p>
+
+  <h2 id="menores">11. Menores de edad</h2>
+  <p>
+    Para usar Jarvis debes tener la edad mínima que exige Discord en tu país.{' '}
+    <code>/ask</code> es solo para mayores de 18 años. Si crees que Jarvis
+    guardó datos de un menor de esa edad, escribe a{email} y los borro.
+  </p>
+
+  <h2 id="sitio">12. Este sitio web</h2>
+  <p>
+    jarvis.hpaez.dev no usa cookies, analítica ni fuentes o scripts de terceros.
+    Lo sirve Cloudflare, que recibe tu dirección IP y los datos técnicos de cada
+    visita para entregar el sitio y protegerlo de ataques, según su propia
+    política de privacidad.
+  </p>
+
+  <h2 id="cambios">13. Cambios a esta política</h2>
+  <p>
+    Si esta política cambia, publicaré la nueva versión en esta página con su
+    fecha de actualización. Si el cambio es importante, también lo avisaré en el
+    sitio.
+  </p>
+
+  <h2 id="contacto">14. Contacto</h2>
+  <p>
+    {legalInfo.operator}: <a href={`mailto:${email}`}>{email}</a>. Consulta
+    también los
+    <a href={legalPaths[Locale.Es].terms}>términos de servicio</a>.
+  </p>
+</Legal>

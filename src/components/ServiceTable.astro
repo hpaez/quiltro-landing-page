@@ -1,0 +1,128 @@
+---
+import { externalServices } from '../data/legal';
+import { Locale } from '../lib/types/locale.types';
+
+/** Props of the table of external services the bot sends data to. */
+interface Props {
+  /** Language of the page. */
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const headings =
+  locale === Locale.Es
+    ? {
+        caption: 'Servicios externos que consulta Jarvis',
+        service: 'Servicio',
+        commands: 'Comandos',
+        receives: 'Qué recibe',
+      }
+    : {
+        caption: 'External services Jarvis calls',
+        service: 'Service',
+        commands: 'Commands',
+        receives: 'What it receives',
+      };
+---
+
+<div class="table-wrap">
+  <table>
+    <caption class="visually-hidden">{headings.caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{headings.service}</th>
+        <th scope="col">{headings.commands}</th>
+        <th scope="col">{headings.receives}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {externalServices.map(service => (
+        <tr>
+          <th scope="row">
+            <a href={service.url} rel="noopener noreferrer">
+              {service.name}
+            </a>
+          </th>
+          <td data-label={headings.commands}>
+            {service.commands.map((command, index) => (
+              <>
+                {index > 0 && ' '}
+                <code>/{command}</code>
+              </>
+            ))}
+          </td>
+          <td data-label={headings.receives}>{service.receives[locale]}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .table-wrap {
+    max-width: none;
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    min-width: 36rem;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+
+  th,
+  td {
+    padding: var(--space-3) var(--space-3) var(--space-3) 0;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    border-bottom: 2px solid var(--color-text);
+    font-size: var(--text-sm);
+  }
+
+  tbody th {
+    font-weight: var(--weight-medium);
+  }
+
+  td code {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 40rem) {
+    table {
+      min-width: 0;
+    }
+
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    tr {
+      display: block;
+      padding-block: var(--space-3);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    th,
+    td {
+      display: block;
+      padding: var(--space-1) 0;
+      border: 0;
+    }
+
+    td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+    }
+  }
+</style>

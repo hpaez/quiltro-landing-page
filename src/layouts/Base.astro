@@ -2,7 +2,11 @@
 import { Font } from 'astro:assets';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import { ui } from '../data/ui';
 import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from '../lib/og-image';
+import { toPublicPath } from '../lib/public-path';
+import type { AlternatePage } from '../lib/types/locale.types';
+import { Locale } from '../lib/types/locale.types';
 import '../styles/tokens.css';
 import '../styles/global.css';
 
@@ -14,6 +18,10 @@ interface Props {
   description?: string;
   /** Whether search engines should skip the page (404). */
   noIndex?: boolean;
+  /** Language of the page. */
+  locale?: Locale;
+  /** The same page in the other language, when there is one. */
+  alternate?: AlternatePage;
 }
 
 const siteName = 'Jarvis';
@@ -21,15 +29,19 @@ const {
   title,
   description = 'Jarvis, el bot de Discord del servidor: música, juegos, datos de Chile y herramientas, con respuestas en español.',
   noIndex = false,
+  locale = Locale.Es,
+  alternate,
 } = Astro.props;
 
+const text = ui[locale];
+
 const fullTitle = title ? `${title} · ${siteName}` : siteName;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const canonical = new URL(toPublicPath(Astro.url.pathname), Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={text.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -39,10 +51,20 @@ const ogImage = new URL('/og.png', Astro.site);
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#e9edf0" />
     {noIndex && <meta name="robots" content="noindex" />}
+    {alternate && (
+      <>
+        <link rel="alternate" hreflang={locale} href={canonical} />
+        <link
+          rel="alternate"
+          hreflang={alternate.locale}
+          href={new URL(alternate.href, Astro.site)}
+        />
+      </>
+    )}
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteName} />
-    <meta property="og:locale" content="es_CL" />
+    <meta property="og:locale" content={text.ogLocale} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -61,13 +83,13 @@ const ogImage = new URL('/og.png', Astro.site);
   </head>
   <body>
     <a class="skip-link" href="#contenido">
-      Saltar al contenido
+      {text.skipToContent}
     </a>
-    <Header />
+    <Header locale={locale} />
     <main id="contenido" tabindex="-1">
       <slot />
     </main>
-    <Footer />
+    <Footer locale={locale} />
   </body>
 </html>
 

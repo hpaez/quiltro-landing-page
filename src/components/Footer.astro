@@ -1,14 +1,48 @@
 ---
+import { legalInfo } from '../data/legal';
+import { legalPaths, ui } from '../data/ui';
+import { toPublicPath } from '../lib/public-path';
+import { Locale } from '../lib/types/locale.types';
+
+/** Props of the footer every page shares. */
+interface Props {
+  /** Language of the page. */
+  locale?: Locale;
+}
+
+const { locale = Locale.Es } = Astro.props;
+const text = ui[locale];
+const paths = legalPaths[locale];
 const year = new Date().getFullYear();
+const current = toPublicPath(Astro.url.pathname);
 ---
 
 <footer class="site-footer">
   <div class="inner">
-    <p>
-      Jarvis es privado: vive en un solo servidor de Discord, para un grupo de
-      amigos.
+    <p>{text.footerNote}</p>
+    <nav aria-label={text.legalNavigation}>
+      <ul>
+        <li>
+          <a
+            href={paths.terms}
+            aria-current={current === paths.terms ? 'page' : undefined}
+          >
+            {text.terms}
+          </a>
+        </li>
+        <li>
+          <a
+            href={paths.privacy}
+            aria-current={current === paths.privacy ? 'page' : undefined}
+          >
+            {text.privacy}
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <p class="credit">
+      © {year} {legalInfo.operator}
     </p>
-    <p class="credit">© {year} Hugo Páez</p>
   </div>
 </footer>
 
@@ -23,10 +57,33 @@ const year = new Date().getFullYear();
   .inner {
     display: flex;
     flex-wrap: wrap;
+    align-items: baseline;
     justify-content: space-between;
-    gap: var(--space-2) var(--space-5);
+    gap: var(--space-3) var(--space-6);
     max-width: var(--page-width);
     margin-inline: auto;
     padding: var(--space-6) var(--page-gutter);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: var(--color-text-muted);
+  }
+
+  a:hover {
+    color: var(--color-accent);
+  }
+
+  a[aria-current='page'] {
+    color: var(--color-text);
+    font-weight: var(--weight-medium);
   }
 </style>

@@ -2,6 +2,10 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 export default defineConfig({
   site: 'https://jarvis.hpaez.dev',
+  build: {
+    format: 'file',
+  },
+  compressHTML: false,
   security: {
     csp: true,
   },

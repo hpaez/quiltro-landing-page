@@ -38,6 +38,14 @@ test.describe('accessibility', () => {
     expect(await violations(page)).toEqual([]);
   });
 
+  for (const path of ['/terminos', '/privacidad', '/en/terms', '/en/privacy']) {
+    test(`[SUCCESS] ${path} has no WCAG violations`, async ({ page }) => {
+      await page.goto(path);
+
+      expect(await violations(page)).toEqual([]);
+    });
+  }
+
   test('[SUCCESS] the home page has no WCAG violations', async ({ page }) => {
     await page.goto('/');
 

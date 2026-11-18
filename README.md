@@ -62,6 +62,12 @@ With [mise](https://mise.jdx.dev), `mise run check` runs everything a PR must pa
 
 Tests live in `tests/`, mirroring `src/`. The browser tests in `tests/e2e/` run with Playwright on desktop and mobile: an [axe](https://github.com/dequelabs/axe-core) WCAG 2.2 AA check of every page and state, the palette with the keyboard and without JavaScript, the anchors and no sideways scroll from 320 px up. Every test title starts with `[ERROR]` or `[SUCCESS]`, and in each `describe` the error tests come first.
 
+## ⚖️ Legal pages
+
+The terms of service and the privacy policy live at `/terminos` and `/privacidad`, and in English at `/en/terms` and `/en/privacy`; the Discord Developer Portal links to them. The contact address, the update date and the table of external services the bot calls come from `src/data/legal.ts`.
+
+When a command is added to the bot or starts calling a new service, add it to `externalServices` (or to `localCommands` when it sends nothing the user types to anyone): a test fails when a command of the fixture is missing from the privacy policy. Change `lastUpdated` whenever the content of the pages changes.
+
 ## 🔒 Security checks
 
 `.github/workflows/security.yml` runs on every pull request, including the ones that only touch Markdown:

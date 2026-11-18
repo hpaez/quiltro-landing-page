@@ -1,5 +1,17 @@
 ---
-const isHome = Astro.url.pathname === '/';
+import { ui } from '../data/ui';
+import { toPublicPath } from '../lib/public-path';
+import { Locale } from '../lib/types/locale.types';
+
+/** Props of the header every page shares. */
+interface Props {
+  /** Language of the page. */
+  locale?: Locale;
+}
+
+const { locale = Locale.Es } = Astro.props;
+const text = ui[locale];
+const isHome = toPublicPath(Astro.url.pathname) === '/';
 ---
 
 <header class="site-header">
@@ -10,8 +22,8 @@ const isHome = Astro.url.pathname === '/';
       </span>
       jarvis
     </a>
-    <nav aria-label="Principal">
-      <a href="/#comandos">Comandos</a>
+    <nav aria-label={text.mainNavigation}>
+      <a href="/#comandos">{text.commands}</a>
     </nav>
   </div>
 </header>
@@ -32,6 +44,7 @@ const isHome = Astro.url.pathname === '/';
   }
 
   .wordmark {
+    display: inline-flex;
     font-family: var(--font-mono);
     font-size: var(--text-lg);
     font-weight: var(--weight-bold);
