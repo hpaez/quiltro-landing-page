@@ -1,0 +1,32 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>
+      Jarvis es privado: vive en un solo servidor de Discord, para un grupo de
+      amigos.
+    </p>
+    <p class="credit">© {year} Hugo Páez</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: auto;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-5);
+    max-width: var(--page-width);
+    margin-inline: auto;
+    padding: var(--space-6) var(--page-gutter);
+  }
+</style>

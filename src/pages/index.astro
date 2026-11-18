@@ -1,22 +1,44 @@
 ---
-const title = 'Jarvis';
-const description =
-  'Jarvis, el bot del servidor: música, juegos, Chile y herramientas, en español.';
+import Base from '../layouts/Base.astro';
 ---
 
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title}</title>
-  </head>
-  <body>
-    <main>
-      <h1>{title}</h1>
-      <p>{description}</p>
-    </main>
-  </body>
-</html>
+<Base>
+  <section class="intro" aria-labelledby="intro-title">
+    <h1 id="intro-title">El bot del servidor.</h1>
+    <p class="lede">
+      Escribe <kbd>/</kbd> en Discord y Jarvis responde: música, partidas, datos
+      de Chile y herramientas para el día a día. Los comandos están en inglés;
+      las respuestas, en español.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    padding-block: var(--space-9) var(--space-8);
+  }
+
+  h1 {
+    font-size: var(--text-display);
+    font-weight: var(--weight-black);
+    line-height: var(--leading-tight);
+    letter-spacing: -0.02em;
+    max-width: 14ch;
+  }
+
+  .lede {
+    margin-top: var(--space-5);
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    max-width: 52ch;
+  }
+
+  kbd {
+    padding: 0.05em 0.4em;
+    border: 1px solid var(--color-border);
+    border-bottom-width: 2px;
+    border-radius: var(--radius-control);
+    color: var(--color-accent);
+    font-weight: var(--weight-bold);
+  }
+</style>
