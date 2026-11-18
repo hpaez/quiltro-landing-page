@@ -62,6 +62,27 @@ With [mise](https://mise.jdx.dev), `mise run check` runs everything a PR must pa
 
 Tests live in `tests/`, mirroring `src/`. The browser tests in `tests/e2e/` run with Playwright on desktop and mobile: an [axe](https://github.com/dequelabs/axe-core) WCAG 2.2 AA check of every page and state, the palette with the keyboard and without JavaScript, the anchors and no sideways scroll from 320 px up. Every test title starts with `[ERROR]` or `[SUCCESS]`, and in each `describe` the error tests come first.
 
+## 🌍 Deployment
+
+The site is a Cloudflare Worker that only serves the static build (`wrangler.jsonc`), at [jarvis.hpaez.dev](https://jarvis.hpaez.dev) as a Custom Domain: Cloudflare creates the DNS record and the certificate. `public/_headers` adds the security headers (CSP, HSTS, `nosniff`, no framing) and caches the hashed files in `_astro/` for a year; unknown addresses get `404.html` with a 404 status.
+
+`.github/workflows/deploy.yml` builds with `COMMANDS_SOURCE=discord` and runs `wrangler deploy`:
+
+- when a change reaches `main`,
+- every day at 04:23 (Chile summer time), to pick up commands changed in the bot,
+- by hand: `gh workflow run deploy.yml -R hpaez/jarvis-landing-page`.
+
+It needs these repository secrets:
+
+| Secret | Value |
+| --- | --- |
+| `DISCORD_TOKEN` | Token of the bot, to read its commands |
+| `DISCORD_CLIENT_ID` | ID of the Discord application |
+| `CLOUDFLARE_API_TOKEN` | API token with *Account › Workers Scripts › Edit* and *Zone › Workers Routes › Edit* on `hpaez.dev` |
+| `CLOUDFLARE_ACCOUNT_ID` | ID of the Cloudflare account |
+
+The browser tests run against `wrangler dev`, which applies `_headers` and the 404 handling like Cloudflare does.
+
 ## 📄 License
 
 [MIT](LICENSE.md) © Hugo Páez

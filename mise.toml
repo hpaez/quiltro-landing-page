@@ -39,9 +39,14 @@ description = "Run the tests once with Vitest (`npm run test:watch` re-runs them
 run = "npm test"
 
 [tasks.e2e]
-description = "Build the site and run the browser tests (accessibility, palette, layout) with Playwright on desktop and mobile"
+description = "Build the site and run the browser tests (accessibility, palette, layout, security headers) with Playwright on desktop and mobile, served by wrangler dev"
 depends = ["build"]
 run = "npm run test:e2e"
+
+[tasks.preview-worker]
+description = "Serve dist/ with wrangler dev, with the headers and 404 handling of Cloudflare"
+depends = ["build"]
+run = "npm run preview:worker"
 
 [tasks.coverage]
 description = "Run the tests and check the coverage minimums (the report is in coverage/index.html)"

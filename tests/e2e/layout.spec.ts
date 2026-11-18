@@ -20,12 +20,12 @@ test.describe('layout', () => {
     });
   }
 
-  test('[ERROR] answers an unknown page with the 404 page', async ({
+  test('[ERROR] answers an unknown address with the 404 page and status', async ({
     page,
   }) => {
-    const response = await page.goto('/404');
+    const response = await page.goto('/no-existe');
 
-    expect(response?.ok()).toBe(true);
+    expect(response?.status()).toBe(404);
     await expect(
       page.getByRole('heading', { name: 'Esta página no existe.' }),
     ).toBeVisible();

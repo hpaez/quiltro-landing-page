@@ -20,8 +20,9 @@ export default defineConfig({
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
   ],
   webServer: {
-    command: 'npm run preview -- --port 4321 --ignore-lock',
+    command: 'npx wrangler dev --port 4321 --ip 127.0.0.1 --log-level warn',
     url: 'http://localhost:4321',
+    env: { WRANGLER_SEND_METRICS: 'false' },
     reuseExistingServer: !isCi,
   },
 });
