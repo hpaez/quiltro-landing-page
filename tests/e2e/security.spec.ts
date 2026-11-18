@@ -41,6 +41,22 @@ test.describe('security headers', () => {
     expect(headers['strict-transport-security']).toBe('max-age=31536000');
   });
 
+  test('[SUCCESS] sets a hash-based policy that allows no inline styles', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const policy = await page
+      .locator('meta[http-equiv="content-security-policy"]')
+      .getAttribute('content');
+
+    expect(policy).toMatch(/style-src 'self' 'sha256-/);
+    expect(policy).not.toContain('unsafe-inline');
+    await expect(page.locator('.embed[data-embed="music-play"]')).toHaveCSS(
+      'border-left-color',
+      'rgb(88, 101, 242)',
+    );
+  });
+
   test('[SUCCESS] caches the hashed build files for a year', async ({
     page,
     request,

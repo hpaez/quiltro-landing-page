@@ -57,6 +57,7 @@ const ogImage = new URL('/og.png', Astro.site);
 
     <Font cssVariable="--font-sans" preload />
     <Font cssVariable="--font-mono" />
+    <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#contenido">
