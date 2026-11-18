@@ -1,0 +1,54 @@
+:root {
+  --color-fog: #e9edf0;
+  --color-graphite: #18232c;
+  --color-lapis: #1f45a6;
+  --color-quartz: #c9d3dc;
+  --color-slate: #4a5866;
+  --color-rust: #b3361e;
+
+  --color-background: var(--color-fog);
+  --color-text: var(--color-graphite);
+  --color-text-muted: var(--color-slate);
+  --color-accent: var(--color-lapis);
+  --color-border: var(--color-quartz);
+  --color-surface-inverse: var(--color-graphite);
+  --color-text-inverse: var(--color-fog);
+  --color-error: var(--color-rust);
+
+  --text-sm: 0.8rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-display: clamp(2.441rem, 1.6rem + 3.6vw, 4.768rem);
+
+  --leading-tight: 1.05;
+  --leading-snug: 1.25;
+  --leading-body: 1.55;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  --weight-black: 800;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+
+  --radius-control: 4px;
+  --radius-panel: 10px;
+
+  --measure: 68ch;
+  --page-width: 72rem;
+  --page-gutter: clamp(1.25rem, 4vw, 3rem);
+
+  --focus-ring: 2px solid var(--color-accent);
+  --focus-offset: 3px;
+}
