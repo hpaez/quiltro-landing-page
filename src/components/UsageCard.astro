@@ -1,5 +1,6 @@
 ---
 import type { CatalogEntry } from '../lib/types/commands.types';
+import ArgumentList from './ArgumentList.astro';
 
 /** Props of the card that explains how to use an entry without an example reply. */
 interface Props {
@@ -17,30 +18,18 @@ const { entry } = Astro.props;
   </p>
   <p class="description">{entry.description}</p>
   {entry.arguments.length > 0 && (
-    <dl class="arguments">
-      {entry.arguments.map(argument => (
-        <div class="argument">
-          <dt>
-            <code>{argument.name}</code>
-            <span class="required">
-              {argument.required ? 'obligatorio' : 'opcional'}
-            </span>
-          </dt>
-          <dd>
-            {argument.description}
-            {argument.choices && (
-              <span class="choices">
-                Valores: {argument.choices.join(', ')}
-              </span>
-            )}
-          </dd>
-        </div>
-      ))}
-    </dl>
+    <div class="arguments">
+      <ArgumentList arguments={entry.arguments} />
+    </div>
   )}
 </div>
 
 <style>
+  .usage {
+    --argument-name-color: var(--color-lapis-light);
+    --argument-muted-color: var(--color-mist);
+  }
+
   .label {
     font-size: var(--text-sm);
     color: var(--color-mist);
@@ -58,36 +47,8 @@ const { entry } = Astro.props;
   }
 
   .arguments {
-    display: grid;
-    gap: var(--space-3);
     margin-top: var(--space-5);
     padding-top: var(--space-4);
     border-top: 1px solid var(--color-graphite-line);
-    font-size: 0.9375rem;
-  }
-
-  dt {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-2);
-  }
-
-  dt code {
-    color: var(--color-lapis-light);
-  }
-
-  .required {
-    font-size: var(--text-sm);
-    color: var(--color-mist);
-  }
-
-  dd {
-    margin-top: var(--space-1);
-    color: var(--color-mist);
-  }
-
-  .choices {
-    display: block;
-    margin-top: var(--space-1);
   }
 </style>

@@ -1,0 +1,66 @@
+---
+import type { CatalogArgument } from '../lib/types/commands.types';
+
+/** Props of the list of arguments of a command or subcommand. */
+interface Props {
+  /** The arguments, required ones first. */
+  arguments: CatalogArgument[];
+}
+
+const { arguments: args } = Astro.props;
+---
+
+<dl class="arguments">
+  {args.map(argument => (
+    <div class="argument">
+      <dt>
+        <code>{argument.name}</code>
+        <span class="required">
+          {argument.required ? 'obligatorio' : 'opcional'}
+        </span>
+      </dt>
+      <dd>
+        {argument.description}
+        {argument.choices && (
+          <span class="choices">Valores: {argument.choices.join(', ')}</span>
+        )}
+      </dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .arguments {
+    display: grid;
+    gap: var(--space-3);
+    font-size: 0.9375rem;
+  }
+
+  dt {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+
+  dt code {
+    color: var(--argument-name-color, var(--color-accent));
+  }
+
+  .required,
+  dd {
+    color: var(--argument-muted-color, var(--color-text-muted));
+  }
+
+  .required {
+    font-size: var(--text-sm);
+  }
+
+  dd {
+    margin-top: var(--space-1);
+  }
+
+  .choices {
+    display: block;
+    margin-top: var(--space-1);
+  }
+</style>
