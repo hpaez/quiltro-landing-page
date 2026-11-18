@@ -1,4 +1,5 @@
 import { filterEntries } from '../lib/palette';
+import { readEntry } from './read-entry';
 import { describeCount } from './command-palette';
 import type { ListItem } from './types/command-list.types';
 
@@ -34,13 +35,7 @@ export function setupCommandList(root: HTMLElement): void {
 
   const items: ListItem[] = [
     ...root.querySelectorAll<HTMLElement>('[data-entry]'),
-  ].map(element => ({
-    id: element.dataset['id'] ?? '',
-    usage: element.dataset['usage'] ?? '',
-    command: element.dataset['command'] ?? '',
-    searchText: element.dataset['search'] ?? '',
-    element,
-  }));
+  ].map(element => ({ ...readEntry(element), element }));
   const commands = [
     ...root.querySelectorAll<HTMLElement>('[data-command-block]'),
   ];

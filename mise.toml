@@ -38,6 +38,11 @@ run = "npm run format:check"
 description = "Run the tests once with Vitest (`npm run test:watch` re-runs them on every change)"
 run = "npm test"
 
+[tasks.e2e]
+description = "Build the site and run the browser tests (accessibility, palette, layout) with Playwright on desktop and mobile"
+depends = ["build"]
+run = "npm run test:e2e"
+
 [tasks.coverage]
 description = "Run the tests and check the coverage minimums (the report is in coverage/index.html)"
 run = "npm run test:coverage"

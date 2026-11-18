@@ -2,6 +2,11 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 export default defineConfig({
   site: 'https://jarvis.hpaez.dev',
+  vite: {
+    ssr: {
+      external: ['satori', '@resvg/resvg-js'],
+    },
+  },
   fonts: [
     {
       provider: fontProviders.local(),

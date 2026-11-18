@@ -16,7 +16,7 @@ export function parseBold(line: string): TextSegment[] {
     if (match.index > last) {
       segments.push({ text: line.slice(last, match.index), bold: false });
     }
-    segments.push({ text: match[1] ?? '', bold: true });
+    segments.push({ text: match[0].slice(2, -2), bold: true });
     last = match.index + match[0].length;
   }
 

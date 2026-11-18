@@ -162,6 +162,17 @@ describe('setupCommandPalette', () => {
     expect(palette.selectedId()).toBe('music-play');
   });
 
+  it('[ERROR] ignores a click on text that is not inside an option', () => {
+    const root = renderPalette();
+    const palette = parts(root);
+    const text = document.createTextNode('');
+
+    root.querySelector('[data-palette-list]')?.append(text);
+    text.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+
+    expect(palette.selectedId()).toBe('music-play');
+  });
+
   it('[SUCCESS] marks the palette as enhanced', () => {
     expect(renderPalette().dataset['enhanced']).toBe('true');
   });

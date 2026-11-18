@@ -55,11 +55,12 @@ npm run fixture:update
 | `npm run format:check` | List files that are not Prettier-formatted (`npm run prettify` fixes them) |
 | `npm test` | Run the tests once with Vitest |
 | `npm run test:coverage` | Run the tests and check the coverage minimums (90 %) |
+| `npm run test:e2e` | Run the browser tests on the built site (needs `npm run build` and `npx playwright install chromium` once) |
 | `npm run fixture:update` | Save the commands Discord has now in `tests/fixtures/commands.json` |
 
 With [mise](https://mise.jdx.dev), `mise run check` runs everything a PR must pass.
 
-Tests live in `tests/`, mirroring `src/`. Every test title starts with `[ERROR]` or `[SUCCESS]`, and in each `describe` the error tests come first.
+Tests live in `tests/`, mirroring `src/`. The browser tests in `tests/e2e/` run with Playwright on desktop and mobile: an [axe](https://github.com/dequelabs/axe-core) WCAG 2.2 AA check of every page and state, the palette with the keyboard and without JavaScript, the anchors and no sideways scroll from 320 px up. Every test title starts with `[ERROR]` or `[SUCCESS]`, and in each `describe` the error tests come first.
 
 ## 📄 License
 
