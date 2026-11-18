@@ -4,6 +4,13 @@
     "noImplicitOverride": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": [".astro/types.d.ts", "src", "astro.config.mjs"],
-  "exclude": ["dist"]
+  "include": [
+    ".astro/types.d.ts",
+    "src",
+    "scripts",
+    "astro.config.mjs"
+  ],
+  "exclude": [
+    "dist"
+  ]
 }

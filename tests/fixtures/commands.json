@@ -1,0 +1,1208 @@
+[
+  {
+    "id": "1300000000000000000",
+    "type": 1,
+    "name": "airquality",
+    "description": "Show how the air is in a city, estimated by the Open-Meteo air quality model",
+    "options": [
+      {
+        "type": 3,
+        "name": "search",
+        "description": "City or commune (e.g. Santiago)",
+        "required": true,
+        "autocomplete": true
+      }
+    ]
+  },
+  {
+    "id": "1300000000000000001",
+    "type": 1,
+    "name": "ask",
+    "description": "Ask the AI something",
+    "options": [
+      {
+        "type": 3,
+        "name": "question",
+        "description": "What do you want to know?",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "1300000000000000002",
+    "type": 1,
+    "name": "battlefield",
+    "description": "Battlefield stats, servers, players online, platoons and BFBan (gametools.network)",
+    "options": [
+      {
+        "type": 3,
+        "name": "search",
+        "description": "Name to search: a player, a server or a platoon (leave empty to see the players online)",
+        "required": false
+      },
+      {
+        "type": 3,
+        "name": "type",
+        "description": "What to show (the stats of a player by default)",
+        "required": false,
+        "choices": [
+          {
+            "name": "Player stats",
+            "value": "stats"
+          },
+          {
+            "name": "Servers by name",
+            "value": "servers"
+          },
+          {
+            "name": "Platoon and its members",
+            "value": "platoon"
+          },
+          {
+            "name": "BFBan check of a player",
+            "value": "ban"
+          },
+          {
+            "name": "Players online right now",
+            "value": "status"
+          }
+        ]
+      },
+      {
+        "type": 3,
+        "name": "game",
+        "description": "Game (Battlefield 1 by default; every game for the players online)",
+        "required": false,
+        "choices": [
+          {
+            "name": "Battlefield 6",
+            "value": "bf6"
+          },
+          {
+            "name": "Battlefield V",
+            "value": "bfv"
+          },
+          {
+            "name": "Battlefield 1",
+            "value": "bf1"
+          },
+          {
+            "name": "Battlefield 4",
+            "value": "bf4"
+          },
+          {
+            "name": "Battlefield 3",
+            "value": "bf3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1300000000000000003",
+    "type": 1,
+    "name": "bip",
+    "description": "Show the balance of a bip! card (only you see the answer)",
+    "options": [
+      {
+        "type": 3,
+        "name": "number",
+        "description": "Number on the back of the card",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "1300000000000000004",
+    "type": 1,
+    "name": "blackdesert",
+    "description": "Search Black Desert Online SA players and guilds",
+    "options": [
+      {
+        "type": 3,
+        "name": "search",
+        "description": "Name to search (guilds need the exact name)",
+        "required": true
+      },
+      {
+        "type": 3,
+        "name": "type",
+        "description": "What the name is (family name by default)",
+        "required": false,
+        "choices": [
+          {
+            "name": "Family name (the account name)",
+            "value": "family"
+          },
+          {
+            "name": "Character name",
+            "value": "character"
+          },
+          {
+            "name": "Guild name",
+            "value": "guild"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1300000000000000005",
+    "type": 1,
+    "name": "card",
+    "description": "Card tools: what a BIN is, the BINs of a Chilean bank and official test cards",
+    "options": [
+      {
+        "type": 1,
+        "name": "bin",
+        "description": "Network, type, bank and country of the first digits of a card",
+        "options": [
+          {
+            "type": 3,
+            "name": "number",
+            "description": "The first 6 to 8 digits (never the whole number)",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "bank",
+        "description": "The BINs of a Chilean bank",
+        "options": [
+          {
+            "type": 3,
+            "name": "bank",
+            "description": "The bank",
+            "required": true,
+            "choices": [
+              {
+                "name": "BancoEstado",
+                "value": "bancoestado"
+              },
+              {
+                "name": "Banco de Chile",
+                "value": "chile"
+              },
+              {
+                "name": "Santander",
+                "value": "santander"
+              },
+              {
+                "name": "Bci",
+                "value": "bci"
+              },
+              {
+                "name": "Itaú",
+                "value": "itau"
+              },
+              {
+                "name": "Scotiabank",
+                "value": "scotiabank"
+              },
+              {
+                "name": "Banco BICE",
+                "value": "bice"
+              },
+              {
+                "name": "Banco Security",
+                "value": "security"
+              },
+              {
+                "name": "Banco Internacional",
+                "value": "internacional"
+              },
+              {
+                "name": "Banco Consorcio",
+                "value": "consorcio"
+              },
+              {
+                "name": "Banco Falabella (CMR)",
+                "value": "falabella"
+              },
+              {
+                "name": "Banco Ripley",
+                "value": "ripley"
+              },
+              {
+                "name": "Tarjeta Cencosud",
+                "value": "cencosud"
+              },
+              {
+                "name": "Tarjeta Lider",
+                "value": "lider"
+              },
+              {
+                "name": "Coopeuch",
+                "value": "coopeuch"
+              },
+              {
+                "name": "Tenpo",
+                "value": "tenpo"
+              },
+              {
+                "name": "Mercado Pago",
+                "value": "mercadopago"
+              },
+              {
+                "name": "Los Héroes",
+                "value": "losheroes"
+              },
+              {
+                "name": "Prex",
+                "value": "prex"
+              },
+              {
+                "name": "Los Andes (prepago)",
+                "value": "losandes"
+              },
+              {
+                "name": "Tricot (Tricard)",
+                "value": "tricot"
+              },
+              {
+                "name": "HSBC Chile",
+                "value": "hsbc"
+              },
+              {
+                "name": "SumUp",
+                "value": "sumup"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "test",
+        "description": "Official test cards of a payment provider (sandbox only)",
+        "options": [
+          {
+            "type": 3,
+            "name": "provider",
+            "description": "The payment provider",
+            "required": true,
+            "choices": [
+              {
+                "name": "Transbank (Webpay)",
+                "value": "transbank"
+              },
+              {
+                "name": "Stripe",
+                "value": "stripe"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1300000000000000006",
+    "type": 1,
+    "name": "crypto",
+    "description": "Price and changes of a cryptocurrency, in dollars and pesos",
+    "options": [
+      {
+        "type": 3,
+        "name": "search",
+        "description": "Symbol or name (e.g. BTC, ethereum)",
+        "required": true,
+        "autocomplete": false
+      }
+    ]
+  },
+  {
+    "id": "1300000000000000007",
+    "type": 1,
+    "name": "cs2",
+    "description": "Show the Premier rating (Leetify) or FACEIT level and stats of a CS2 player",
+    "options": [
+      {
+        "type": 3,
+        "name": "source",
+        "description": "Where to read the player from",
+        "required": true,
+        "choices": [
+          {
+            "name": "Premier",
+            "value": "premier"
+          },
+          {
+            "name": "FACEIT",
+            "value": "faceit"
+          }
+        ]
+      },
+      {
+        "type": 3,
+        "name": "player",
+        "description": "Steam profile link, custom name or SteamID64 (or FACEIT nickname)",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "1300000000000000008",
+    "type": 1,
+    "name": "deals",
+    "description": "The best discounts on Steam right now",
+    "options": [
+      {
+        "type": 10,
+        "name": "max-price",
+        "description": "Most a game can cost, in US dollars (15 by default)",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "1300000000000000009",
+    "type": 1,
+    "name": "domain",
+    "description": "Info about a domain: registry, DNS records and TLS certificate",
+    "options": [
+      {
+        "type": 3,
+        "name": "name",
+        "description": "Domain to look up (example.com; a full link also works)",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "1300000000000000010",
+    "type": 1,
+    "name": "earthquake",
+    "description": "The 5 latest earthquakes, from the USGS or the Chilean CSN",
+    "options": [
+      {
+        "type": 3,
+        "name": "source",
+        "description": "Where to read them from (USGS by default)",
+        "required": false,
+        "choices": [
+          {
+            "name": "USGS (Servicio Geológico de EE. UU.)",
+            "value": "usgs"
+          },
+          {
+            "name": "CSN (Centro Sismológico Nacional Chile)",
+            "value": "csn"
+          }
+        ]
+      },
+      {
+        "type": 10,
+        "name": "min_magnitude",
+        "description": "Smallest magnitude to show (4.5 USGS, 3 CSN by default)",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "1300000000000000011",
+    "type": 1,
+    "name": "freegames",
+    "description": "Games that Epic Games gives away",
+    "options": [
+      {
+        "type": 3,
+        "name": "action",
+        "description": "What to do (see what is free by default)",
+        "required": false,
+        "choices": [
+          {
+            "name": "See what is free right now",
+            "value": "now"
+          },
+          {
+            "name": "Announce new free games (needs Manage Server)",
+            "value": "subscribe"
+          },
+          {
+            "name": "Stop announcing them (needs Manage Server)",
+            "value": "unsubscribe"
+          }
+        ]
+      },
+      {
+        "type": 7,
+        "name": "channel",
+        "description": "Channel for the announcements (this one by default)",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "1300000000000000012",
+    "type": 1,
+    "name": "fuel",
+    "description": "The 3 cheapest gas stations of a commune for 93, 95, 97, diesel and kerosene",
+    "options": [
+      {
+        "type": 3,
+        "name": "commune",
+        "description": "Commune of Chile (e.g. Vallenar)",
+        "required": true,
+        "autocomplete": true
+      }
+    ]
+  },
+  {
+    "id": "1300000000000000013",
+    "type": 1,
+    "name": "helldivers",
+    "description": "Follow the galactic war of Helldivers 2",
+    "options": [
+      {
+        "type": 3,
+        "name": "actions",
+        "description": "What to show (Major Orders by default)",
+        "required": false,
+        "choices": [
+          {
+            "name": "Major Orders",
+            "value": "orders"
+          },
+          {
+            "name": "Campaigns (busiest fronts)",
+            "value": "campaigns"
+          },
+          {
+            "name": "Democracy Space Station",
+            "value": "station"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1300000000000000014",
+    "type": 1,
+    "name": "justwatch",
+    "description": "Details of a movie or series and where to watch it in Chile (JustWatch)",
+    "options": [
+      {
+        "type": 3,
+        "name": "search",
+        "description": "Title of the movie or series (e.g. Inception)",
+        "required": true,
+        "autocomplete": false
+      }
+    ]
+  },
+  {
+    "id": "1300000000000000015",
+    "type": 1,
+    "name": "music",
+    "description": "Play music in your voice channel",
+    "options": [
+      {
+        "type": 1,
+        "name": "play",
+        "description": "Play a song or playlist from YouTube, Spotify or SoundCloud, or search one by name",
+        "options": [
+          {
+            "type": 3,
+            "name": "query",
+            "description": "Name of the song, or a link to a song or playlist",
+            "required": true,
+            "autocomplete": true
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "pause",
+        "description": "Pause the music",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "resume",
+        "description": "Resume the music after a pause",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "skip",
+        "description": "Skip the song that is playing",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "stop",
+        "description": "Stop the music and clear the queue",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "queue",
+        "description": "Show the songs waiting in the queue",
+        "options": [
+          {
+            "type": 4,
+            "name": "page",
+            "description": "Page of the queue to show (10 songs each)",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "nowplaying",
+        "description": "Show the song that is playing now",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "volume",
+        "description": "Change the volume of the music",
+        "options": [
+          {
+            "type": 4,
+            "name": "level",
+            "description": "Volume in percent (1 to 100)",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "loop",
+        "description": "Repeat the song, the whole queue, or nothing",
+        "options": [
+          {
+            "type": 3,
+            "name": "mode",
+            "description": "What to repeat",
+            "required": true,
+            "choices": [
+              {
+                "name": "Off",
+                "value": "off"
+              },
+              {
+                "name": "Song",
+                "value": "track"
+              },
+              {
+                "name": "Queue",
+                "value": "queue"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "shuffle",
+        "description": "Shuffle the songs waiting in the queue",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "remove",
+        "description": "Take a song out of the queue",
+        "options": [
+          {
+            "type": 4,
+            "name": "position",
+            "description": "Number of the song in /music queue",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "seek",
+        "description": "Jump to another moment of the song",
+        "options": [
+          {
+            "type": 3,
+            "name": "time",
+            "description": "Where to go: 1:30, 90 (seconds) or 1m30s",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "previous",
+        "description": "Go back to the song that played before",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "history",
+        "description": "Show the songs that played lately in this server",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "lyrics",
+        "description": "Show the lyrics of the song that plays, or of one you name",
+        "options": [
+          {
+            "type": 3,
+            "name": "song",
+            "description": "Song to look for (by default, the one that plays)",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "filter",
+        "description": "Change how the music sounds",
+        "options": [
+          {
+            "type": 3,
+            "name": "effect",
+            "description": "The effect",
+            "required": true,
+            "choices": [
+              {
+                "name": "Sin filtro",
+                "value": "off"
+              },
+              {
+                "name": "Graves potenciados",
+                "value": "bassboost"
+              },
+              {
+                "name": "Nightcore",
+                "value": "nightcore"
+              },
+              {
+                "name": "Vaporwave",
+                "value": "vaporwave"
+              },
+              {
+                "name": "Audio 8D",
+                "value": "8d"
+              },
+              {
+                "name": "Karaoke",
+                "value": "karaoke"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "setup",
+        "description": "Choose who controls the music and how songs are skipped (needs Manage Server)",
+        "options": [
+          {
+            "type": 8,
+            "name": "dj-role",
+            "description": "Only this role (and managers) can control the music",
+            "required": false
+          },
+          {
+            "type": 5,
+            "name": "clear-dj",
+            "description": "Remove the DJ role: everybody controls the music",
+            "required": false
+          },
+          {
+            "type": 5,
+            "name": "vote-skip",
+            "description": "Skipping needs the vote of most listeners",
+            "required": false
+          },
+          {
+            "type": 5,
+            "name": "sponsorblock",
+            "description": "Skip the parts of a video that are not music",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "leave",
+        "description": "Leave the voice channel and forget the queue",
+        "options": []
+      }
+    ]
+  },
+  {
+    "id": "1300000000000000016",
+    "type": 1,
+    "name": "ping",
+    "description": "Checks that Jarvis is alive: replies with a random joke, the latency and sometimes a gif",
+    "options": []
+  },
+  {
+    "id": "1300000000000000017",
+    "type": 1,
+    "name": "playlist",
+    "description": "Save the queue as a playlist and play it again later",
+    "options": [
+      {
+        "type": 1,
+        "name": "save",
+        "description": "Save what plays now and the queue as a playlist of yours",
+        "options": [
+          {
+            "type": 3,
+            "name": "name",
+            "description": "Name of the playlist (it replaces one with the same name)",
+            "required": true,
+            "autocomplete": true
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "load",
+        "description": "Play one of your saved playlists",
+        "options": [
+          {
+            "type": 3,
+            "name": "name",
+            "description": "Name of the playlist",
+            "required": true,
+            "autocomplete": true
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "list",
+        "description": "List your saved playlists",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "show",
+        "description": "Show the songs of one of your playlists",
+        "options": [
+          {
+            "type": 3,
+            "name": "name",
+            "description": "Name of the playlist",
+            "required": true,
+            "autocomplete": true
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "delete",
+        "description": "Delete one of your playlists",
+        "options": [
+          {
+            "type": 3,
+            "name": "name",
+            "description": "Name of the playlist",
+            "required": true,
+            "autocomplete": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1300000000000000018",
+    "type": 1,
+    "name": "poll",
+    "description": "Create a poll that everybody in the channel can vote on",
+    "options": [
+      {
+        "type": 3,
+        "name": "question",
+        "description": "What do you want to ask?",
+        "required": true
+      },
+      {
+        "type": 3,
+        "name": "option1",
+        "description": "Answer number 1",
+        "required": true
+      },
+      {
+        "type": 3,
+        "name": "option2",
+        "description": "Answer number 2",
+        "required": true
+      },
+      {
+        "type": 3,
+        "name": "option3",
+        "description": "Answer number 3",
+        "required": false
+      },
+      {
+        "type": 3,
+        "name": "option4",
+        "description": "Answer number 4",
+        "required": false
+      },
+      {
+        "type": 3,
+        "name": "option5",
+        "description": "Answer number 5",
+        "required": false
+      },
+      {
+        "type": 3,
+        "name": "option6",
+        "description": "Answer number 6",
+        "required": false
+      },
+      {
+        "type": 3,
+        "name": "option7",
+        "description": "Answer number 7",
+        "required": false
+      },
+      {
+        "type": 3,
+        "name": "option8",
+        "description": "Answer number 8",
+        "required": false
+      },
+      {
+        "type": 3,
+        "name": "option9",
+        "description": "Answer number 9",
+        "required": false
+      },
+      {
+        "type": 3,
+        "name": "option10",
+        "description": "Answer number 10",
+        "required": false
+      },
+      {
+        "type": 4,
+        "name": "hours",
+        "description": "How long it stays open (24 hours by default)",
+        "required": false,
+        "choices": [
+          {
+            "name": "1 hours",
+            "value": 1
+          },
+          {
+            "name": "4 hours",
+            "value": 4
+          },
+          {
+            "name": "8 hours",
+            "value": 8
+          },
+          {
+            "name": "24 hours",
+            "value": 24
+          },
+          {
+            "name": "72 hours",
+            "value": 72
+          },
+          {
+            "name": "1 week",
+            "value": 168
+          }
+        ]
+      },
+      {
+        "type": 5,
+        "name": "multiple",
+        "description": "Let people pick more than one answer",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "1300000000000000019",
+    "type": 1,
+    "name": "rates",
+    "description": "Chilean indicators (UF, dollar, euro, UTM) and a currency converter",
+    "options": [
+      {
+        "type": 10,
+        "name": "amount",
+        "description": "Amount to convert (leave empty to see the indicators)",
+        "required": false
+      },
+      {
+        "type": 3,
+        "name": "from",
+        "description": "Currency of the amount (USD by default)",
+        "required": false,
+        "choices": [
+          {
+            "name": "Chilean peso (CLP)",
+            "value": "CLP"
+          },
+          {
+            "name": "US dollar (USD)",
+            "value": "USD"
+          },
+          {
+            "name": "Euro (EUR)",
+            "value": "EUR"
+          },
+          {
+            "name": "Unidad de Fomento (UF)",
+            "value": "UF"
+          },
+          {
+            "name": "Unidad Tributaria Mensual (UTM)",
+            "value": "UTM"
+          }
+        ]
+      },
+      {
+        "type": 3,
+        "name": "to",
+        "description": "Currency to convert to (CLP by default)",
+        "required": false,
+        "choices": [
+          {
+            "name": "Chilean peso (CLP)",
+            "value": "CLP"
+          },
+          {
+            "name": "US dollar (USD)",
+            "value": "USD"
+          },
+          {
+            "name": "Euro (EUR)",
+            "value": "EUR"
+          },
+          {
+            "name": "Unidad de Fomento (UF)",
+            "value": "UF"
+          },
+          {
+            "name": "Unidad Tributaria Mensual (UTM)",
+            "value": "UTM"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1300000000000000020",
+    "type": 1,
+    "name": "solotodo",
+    "description": "Finds the cheapest price of a product in Chilean stores",
+    "options": [
+      {
+        "type": 3,
+        "name": "search",
+        "description": "Product or model (e.g. rtx 4060, ryzen 5 5600)",
+        "required": true,
+        "autocomplete": false
+      }
+    ]
+  },
+  {
+    "id": "1300000000000000021",
+    "type": 1,
+    "name": "status",
+    "description": "Check whether a service is up (Claude, GitHub, Steam, AWS...)",
+    "options": [
+      {
+        "type": 3,
+        "name": "service",
+        "description": "Service to check (leave empty to see them all)",
+        "required": false,
+        "choices": [
+          {
+            "name": "Claude",
+            "value": "claude"
+          },
+          {
+            "name": "OpenAI (ChatGPT)",
+            "value": "openai"
+          },
+          {
+            "name": "Discord",
+            "value": "discord"
+          },
+          {
+            "name": "GitHub",
+            "value": "github"
+          },
+          {
+            "name": "Cloudflare",
+            "value": "cloudflare"
+          },
+          {
+            "name": "Vercel",
+            "value": "vercel"
+          },
+          {
+            "name": "Netlify",
+            "value": "netlify"
+          },
+          {
+            "name": "npm",
+            "value": "npm"
+          },
+          {
+            "name": "Bitbucket",
+            "value": "bitbucket"
+          },
+          {
+            "name": "Steam",
+            "value": "steam"
+          },
+          {
+            "name": "AWS",
+            "value": "aws"
+          },
+          {
+            "name": "Google",
+            "value": "google"
+          },
+          {
+            "name": "Facebook",
+            "value": "facebook"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1300000000000000022",
+    "type": 1,
+    "name": "steam",
+    "description": "Look up a game or software on Steam: price, genres, developer and publisher",
+    "options": [
+      {
+        "type": 3,
+        "name": "search",
+        "description": "Name of the game or software (e.g. Hades)",
+        "required": true,
+        "autocomplete": false
+      }
+    ]
+  },
+  {
+    "id": "1300000000000000023",
+    "type": 1,
+    "name": "stock",
+    "description": "Price of a stock, fund or index (Chilean or international)",
+    "options": [
+      {
+        "type": 3,
+        "name": "search",
+        "description": "Name or ticker (e.g. copec, SQM-B, AAPL)",
+        "required": true,
+        "autocomplete": false
+      }
+    ]
+  },
+  {
+    "id": "1300000000000000024",
+    "type": 1,
+    "name": "teleton",
+    "description": "Shows how much money the Teletón has raised so far and how close it is to the goal",
+    "options": []
+  },
+  {
+    "id": "1300000000000000025",
+    "type": 1,
+    "name": "tracking",
+    "description": "Follow a shipment (Blue Express for now)",
+    "options": [
+      {
+        "type": 3,
+        "name": "code",
+        "description": "Tracking code of the shipment (8 to 10 digits)",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "1300000000000000026",
+    "type": 1,
+    "name": "valorant",
+    "description": "Show the rank, peak rank, level, win rate and region of a Valorant player",
+    "options": [
+      {
+        "type": 3,
+        "name": "search",
+        "description": "Riot ID of the player, in the format Name#TAG",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "1300000000000000027",
+    "type": 1,
+    "name": "weather",
+    "description": "Show today's weather for a city: temperature, wind, chance of rain and UV index",
+    "options": [
+      {
+        "type": 3,
+        "name": "search",
+        "description": "City or commune (e.g. Santiago)",
+        "required": true,
+        "autocomplete": true
+      }
+    ]
+  },
+  {
+    "id": "1300000000000000028",
+    "type": 1,
+    "name": "wow",
+    "description": "Show a World of Warcraft character (retail or Forever): level, gear, Mythic+ and raids",
+    "options": [
+      {
+        "type": 3,
+        "name": "version",
+        "description": "Version of the game",
+        "required": true,
+        "choices": [
+          {
+            "name": "Retail (Midnight)",
+            "value": "retail"
+          },
+          {
+            "name": "Forever",
+            "value": "forever"
+          }
+        ]
+      },
+      {
+        "type": 3,
+        "name": "character",
+        "description": "Name of the character (in Forever, name and surname)",
+        "required": true
+      },
+      {
+        "type": 3,
+        "name": "realm",
+        "description": "Realm of the character (retail only)",
+        "required": false,
+        "autocomplete": true
+      },
+      {
+        "type": 3,
+        "name": "region",
+        "description": "Region (US by default)",
+        "required": false,
+        "choices": [
+          {
+            "name": "US (Américas)",
+            "value": "us"
+          },
+          {
+            "name": "EU (Europa)",
+            "value": "eu"
+          }
+        ]
+      }
+    ]
+  }
+]

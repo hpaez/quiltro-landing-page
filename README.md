@@ -26,6 +26,23 @@ npm run dev
 
 The dev server runs at <http://localhost:4321>.
 
+## 📋 Command data
+
+The site lists the commands the bot registered in Discord. `COMMANDS_SOURCE` picks where the build reads them from:
+
+| Source | Used by | Reads |
+| --- | --- | --- |
+| `fixture` (default) | `npm run dev`, the tests and the quality checks | `tests/fixtures/commands.json`, a saved Discord response |
+| `discord` | The deploy | `GET /applications/{DISCORD_CLIENT_ID}/commands` with `DISCORD_TOKEN`; the build fails when a credential is missing or Discord does not answer |
+
+Every command needs a category in `src/data/categories.ts`, otherwise the build and the tests fail and name the command.
+
+To refresh the fixture with what Discord has now, copy `.env.example` to `.env`, fill in `DISCORD_TOKEN` and `DISCORD_CLIENT_ID` (the same ones jarvis-bot uses) and run:
+
+```bash
+npm run fixture:update
+```
+
 ## 🧪 Development
 
 | Command | What it does |
@@ -38,6 +55,7 @@ The dev server runs at <http://localhost:4321>.
 | `npm run format:check` | List files that are not Prettier-formatted (`npm run prettify` fixes them) |
 | `npm test` | Run the tests once with Vitest |
 | `npm run test:coverage` | Run the tests and check the coverage minimums (90 %) |
+| `npm run fixture:update` | Save the commands Discord has now in `tests/fixtures/commands.json` |
 
 With [mise](https://mise.jdx.dev), `mise run check` runs everything a PR must pass.
 

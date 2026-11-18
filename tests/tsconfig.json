@@ -3,5 +3,10 @@
   "compilerOptions": {
     "noEmit": true
   },
-  "include": ["./**/*.ts", "./**/*.mts", "../src/**/*.ts"]
+  "include": [
+    "./**/*.ts",
+    "./**/*.mts",
+    "../src/**/*.ts",
+    "../scripts/**/*.mts"
+  ]
 }
