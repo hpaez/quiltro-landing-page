@@ -36,6 +36,10 @@ jobs:
         id: install
         run: npm ci --no-audit --no-fund
 
+      - name: Verify the registry signatures of the packages
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm audit signatures
+
       - name: Lint
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run lint

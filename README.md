@@ -62,6 +62,20 @@ With [mise](https://mise.jdx.dev), `mise run check` runs everything a PR must pa
 
 Tests live in `tests/`, mirroring `src/`. The browser tests in `tests/e2e/` run with Playwright on desktop and mobile: an [axe](https://github.com/dequelabs/axe-core) WCAG 2.2 AA check of every page and state, the palette with the keyboard and without JavaScript, the anchors and no sideways scroll from 320 px up. Every test title starts with `[ERROR]` or `[SUCCESS]`, and in each `describe` the error tests come first.
 
+## 🔒 Security checks
+
+`.github/workflows/security.yml` runs on every pull request, including the ones that only touch Markdown:
+
+| Check | What it catches |
+| --- | --- |
+| [gitleaks](https://github.com/gitleaks/gitleaks) over the whole history | Committed secrets. `.gitleaks.toml` adds a rule for Discord bot tokens, which the default rules only catch next to a name like `TOKEN=` |
+| [actionlint](https://github.com/rhysd/actionlint) (with ShellCheck) | Mistakes in the workflows and in their `run:` scripts |
+| [zizmor](https://github.com/zizmorcore/zizmor) | Insecure workflow patterns. `.github/zizmor.yml` turns off `secrets-outside-env`: GitHub environments are not available for private repositories on the free plan |
+
+gitleaks and actionlint are downloaded from their GitHub releases and checked against a pinned SHA-256 before they run; zizmor is installed with `pip --require-hashes` from `.github/requirements-ci.txt`. To bump gitleaks or actionlint, change the version and the checksum of the `linux_x64`/`linux_amd64` archive in the workflow, taken from the release's `checksums.txt`; Dependabot bumps zizmor.
+
+The quality checks also run `npm audit signatures`, which verifies the registry signatures of every installed package.
+
 ## 🌍 Deployment
 
 The site is a Cloudflare Worker that only serves the static build (`wrangler.jsonc`), at [jarvis.hpaez.dev](https://jarvis.hpaez.dev) as a Custom Domain: Cloudflare creates the DNS record and the certificate. `public/_headers` adds the security headers (CSP, HSTS, `nosniff`, no framing) and caches the hashed files in `_astro/` for a year; unknown addresses get `404.html` with a 404 status.
