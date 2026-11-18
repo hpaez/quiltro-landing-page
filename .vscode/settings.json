@@ -1,0 +1,15 @@
+{
+  "cSpell.language": "en,es",
+  "cSpell.words": ["astro", "hpaez", "jarvis"],
+  "eslint.validate": ["javascript", "typescript", "astro"],
+  "prettier.documentSelectors": ["**/*.astro"],
+  "[astro]": {
+    "editor.defaultFormatter": "astro-build.astro-vscode"
+  },
+  "[json]": {
+    "editor.tabSize": 2
+  },
+  "[jsonc]": {
+    "editor.tabSize": 2
+  }
+}

@@ -1,0 +1,51 @@
+[tools]
+node = "26.13.0"
+npm = "12.2.2"
+
+[tasks.install]
+description = "Install dependencies exactly as pinned in package-lock.json (npm ci)"
+run = "npm ci"
+
+[tasks.dev]
+description = "Start the Astro dev server with hot reload"
+run = "npm run dev"
+
+[tasks.build]
+description = "Build the static site into dist/"
+run = "npm run build"
+
+[tasks.preview]
+description = "Serve the dist/ build locally"
+run = "npm run preview"
+
+[tasks.check]
+description = "Run typecheck, lint, Prettier check, tests with their coverage minimums, and build: everything a PR must pass (audits excluded, they need network)"
+depends = ["typecheck", "lint", "format-check", "coverage", "build"]
+
+[tasks.typecheck]
+description = "Type-check .astro and .ts files with astro check, and the tests with tsc"
+run = "npm run typecheck"
+
+[tasks.lint]
+description = "Lint the code with ESLint"
+run = "npm run lint"
+
+[tasks.format-check]
+description = "List files that are not Prettier-formatted, without modifying them (use `npm run prettify` to fix)"
+run = "npm run format:check"
+
+[tasks.test]
+description = "Run the tests once with Vitest (`npm run test:watch` re-runs them on every change)"
+run = "npm test"
+
+[tasks.coverage]
+description = "Run the tests and check the coverage minimums (the report is in coverage/index.html)"
+run = "npm run test:coverage"
+
+[tasks.audit]
+description = "Audit all dependencies, production and development, for known vulnerabilities (needs network)"
+run = "npm audit --audit-level=high"
+
+[tasks.audit-prod]
+description = "Audit production dependencies only for known vulnerabilities (needs network)"
+run = "npm run audit:prod"

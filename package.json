@@ -1,0 +1,57 @@
+{
+  "name": "jarvis-landing-page",
+  "version": "1.0.0",
+  "description": "Landing page for Jarvis, a private multipurpose Discord bot: what it does and the full list of its slash commands.",
+  "author": {
+    "email": "hugopaezjimenez@gmail.com",
+    "name": "Hugo Páez"
+  },
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "homepage": "https://jarvis.hpaez.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hpaez/jarvis-landing-page.git"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check && tsc --noEmit -p tests",
+    "prettify": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "test": "vitest run --config tests/vitest.config.mts",
+    "test:watch": "vitest --config tests/vitest.config.mts",
+    "test:coverage": "vitest run --coverage --config tests/vitest.config.mts",
+    "audit:prod": "npm audit --omit=dev --audit-level=high"
+  },
+  "overrides": {
+    "minimatch": "^11.0.1"
+  },
+  "engines": {
+    "node": ">=26.13.0"
+  },
+  "dependencies": {
+    "astro": "^7.4.12"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.6",
+    "@vitest/coverage-v8": "^5.1.0",
+    "astro-eslint-parser": "^3.2.0",
+    "eslint": "^10.15.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-astro": "^3.2.1",
+    "eslint-plugin-jsdoc": "^65.4.11",
+    "eslint-plugin-jsx-a11y-x": "^0.2.0",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.73.0",
+    "vitest": "^5.1.0"
+  }
+}
