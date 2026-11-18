@@ -49,3 +49,7 @@ run = "npm audit --audit-level=high"
 [tasks.audit-prod]
 description = "Audit production dependencies only for known vulnerabilities (needs network)"
 run = "npm run audit:prod"
+
+[tasks.fixture-update]
+description = "Save the commands Discord has now in tests/fixtures/commands.json (needs DISCORD_TOKEN and DISCORD_CLIENT_ID in .env)"
+run = "npm run fixture:update"
