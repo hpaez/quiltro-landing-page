@@ -1,4 +1,5 @@
 import { filterEntries } from '../lib/palette';
+import { readEntry } from './read-entry';
 import type { PaletteOption } from './types/command-palette.types';
 
 /**
@@ -37,13 +38,7 @@ export function setupCommandPalette(root: HTMLElement): void {
   const previews = [...root.querySelectorAll<HTMLElement>('[data-preview]')];
   const options: PaletteOption[] = [
     ...list.querySelectorAll<HTMLElement>('[role="option"]'),
-  ].map(element => ({
-    id: element.dataset['id'] ?? '',
-    usage: element.dataset['usage'] ?? '',
-    command: element.dataset['command'] ?? '',
-    searchText: element.dataset['search'] ?? '',
-    element,
-  }));
+  ].map(element => ({ ...readEntry(element), element }));
 
   let visible = options;
   let active = 0;

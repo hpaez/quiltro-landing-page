@@ -73,11 +73,10 @@ export function toPaletteEntries(
     ),
   );
 
-  const featured = entries
-    .filter(item => item.hasExample)
-    .sort(
-      (a, b) => (exampleOrder.get(a.id) ?? 0) - (exampleOrder.get(b.id) ?? 0),
-    );
+  const byId = new Map(entries.map(item => [item.id, item]));
+  const featured = examples
+    .map(example => byId.get(example.entryId))
+    .filter(item => item !== undefined);
 
   return [...featured, ...entries.filter(item => !item.hasExample)];
 }
@@ -102,7 +101,7 @@ export function filterEntries<T extends FilterableEntry>(
   }
 
   const words = normalized.split(' ');
-  const firstWord = words[0] ?? '';
+  const firstWord = normalized.replace(/ .*$/, '');
 
   return entries
     .filter(item => words.every(word => item.searchText.includes(word)))
