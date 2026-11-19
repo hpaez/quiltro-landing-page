@@ -2,45 +2,50 @@
 import { ui } from '../data/ui';
 import { localeSettings } from '../lib/locale';
 import { toPublicPath } from '../lib/public-path';
-import { Locale } from '../lib/types/locale.types';
+import type { Locale } from '../lib/types/locale.types';
+import InstallButtons from './InstallButtons.astro';
 import LocaleSwitch from './LocaleSwitch.astro';
+import Mark from './Mark.astro';
+import ThemeToggle from './ThemeToggle.astro';
 import Translated from './Translated.astro';
 
-/** Props of the header every page shares. */
-interface Props {
-  /** Languages the page is written in. */
-  locales: Locale[];
-}
-
-const { locales } = Astro.props;
-const translated = locales.length > 1;
-const locale = translated
-  ? (localeSettings.fallback as Locale)
-  : (locales[0] ?? Locale.Es);
+const fallback = localeSettings.fallback as Locale;
 const isHome = toPublicPath(Astro.url.pathname) === '/';
-const navLabels = translated
-  ? {
-      'data-aria-label-es': ui.mainNavigation.es,
-      'data-aria-label-en': ui.mainNavigation.en,
-    }
-  : {};
+const links = [
+  { href: '/#features', text: ui.features },
+  { href: '/#commands', text: ui.commands },
+  { href: '/#faq', text: ui.faq },
+];
 ---
 
 <header class="site-header">
   <div class="inner">
-    <a class="wordmark" href="/" aria-current={isHome ? 'page' : undefined}>
-      <span class="slash" aria-hidden="true">
-        /
-      </span>
-      jarvis
+    <a class="brand" href="/" aria-current={isHome ? 'page' : undefined}>
+      <Mark size={36} />
+      <span class="wordmark">quiltro</span>
     </a>
+    <nav
+      class="links"
+      aria-label={ui.mainNavigation[fallback]}
+      data-aria-label-es={ui.mainNavigation.es}
+      data-aria-label-en={ui.mainNavigation.en}
+    >
+      <ul>
+        {links.map(link => (
+          <li>
+            <a href={link.href}>
+              <Translated text={link.text} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
     <div class="actions">
-      <nav aria-label={ui.mainNavigation[locale]} {...navLabels}>
-        <a href="/#commands">
-          <Translated text={ui.commands} locales={locales} />
-        </a>
-      </nav>
-      {translated && <LocaleSwitch locales={locales} />}
+      <LocaleSwitch />
+      <ThemeToggle />
+      <div class="cta">
+        <InstallButtons size="small" />
+      </div>
     </div>
   </div>
 </header>
@@ -54,40 +59,61 @@ const navLabels = translated
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3) var(--space-4);
+    gap: var(--space-3) var(--space-5);
     max-width: var(--page-width);
     margin-inline: auto;
     padding: var(--space-4) var(--page-gutter);
   }
 
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
+  .brand {
+    display: inline-flex;
     align-items: center;
-    gap: var(--space-3) var(--space-5);
+    gap: var(--space-2);
+    margin-right: auto;
+    color: var(--color-text);
+    text-decoration: none;
   }
 
   .wordmark {
-    display: inline-flex;
-    font-family: var(--font-mono);
-    font-size: var(--text-lg);
-    font-weight: var(--weight-bold);
+    font-size: 1.625rem;
+    font-weight: var(--weight-black);
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+
+  .links ul {
+    display: flex;
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .links a {
     color: var(--color-text);
-    text-decoration: none;
-  }
-
-  .slash {
-    color: var(--color-accent);
-  }
-
-  nav a {
     font-weight: var(--weight-medium);
-    color: var(--color-text);
     text-decoration: none;
   }
 
-  nav a:hover {
-    color: var(--color-accent);
+  .links a:hover {
+    color: var(--color-link);
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  @media (max-width: 60rem) {
+    .links {
+      display: none;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .cta {
+      display: none;
+    }
   }
 </style>

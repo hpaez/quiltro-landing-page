@@ -1,7 +1,44 @@
-import { filterEntries } from '../lib/palette';
+import { filterEntries } from '../lib/command-search';
+import { LOCALE_CHANGE_EVENT } from './locale';
 import { readEntry } from './read-entry';
-import { describeCount } from './command-palette';
-import type { ListItem } from './types/command-list.types';
+import type { ListItem, ListMessages } from './types/command-list.types';
+
+const SPANISH: ListMessages = {
+  count: count => (count === 1 ? '1 resultado' : `${count} resultados`),
+  empty: query =>
+    `Ningún comando coincide con «${query}». Prueba con el nombre en inglés o con otra palabra.`,
+};
+
+const MESSAGES: Record<string, ListMessages> = {
+  es: SPANISH,
+  en: {
+    count: count => (count === 1 ? '1 result' : `${count} results`),
+    empty: query => `No command matches “${query}”. Try another word.`,
+  },
+};
+
+/**
+ * @param doc - The document.
+ * @returns The texts of the filter in the language the page shows.
+ */
+const messagesOf = (doc: Document): ListMessages =>
+  MESSAGES[doc.documentElement.lang] ?? SPANISH;
+
+/**
+ * Says how many entries match, or nothing when there is no query.
+ *
+ * @param count - How many entries match.
+ * @param query - What the user typed.
+ * @param messages - The texts in the language of the page.
+ * @returns The text for the status line.
+ */
+export function describeCount(
+  count: number,
+  query: string,
+  messages: ListMessages,
+): string {
+  return query.trim() ? messages.count(count) : '';
+}
 
 /**
  * Hides a group when none of its entries is visible.
@@ -52,9 +89,10 @@ export function setupCommandList(root: HTMLElement): void {
     hideEmptyGroups(commands);
     hideEmptyGroups(categories);
 
+    const messages = messagesOf(root.ownerDocument);
     empty.hidden = shown.size > 0;
-    empty.textContent = `Ningún comando coincide con «${query.trim()}». Prueba con el nombre en inglés o con otra palabra.`;
-    status.textContent = describeCount(shown.size, query);
+    empty.textContent = messages.empty(query.trim());
+    status.textContent = describeCount(shown.size, query, messages);
   };
 
   input.addEventListener('input', () => {
@@ -67,6 +105,10 @@ export function setupCommandList(root: HTMLElement): void {
       input.value = '';
       render('');
     }
+  });
+
+  root.ownerDocument.addEventListener(LOCALE_CHANGE_EVENT, () => {
+    render(input.value);
   });
 
   filter.hidden = false;

@@ -23,16 +23,16 @@ const updated: LocalizedText = {
 };
 ---
 
-<Base title={title} description={description} locales={locales}>
-  <article class="legal">
+<Base title={title} description={description}>
+  <article class="legal container">
     <header class="legal-head">
       <h1>
-        <Translated text={title} locales={locales} />
+        <Translated text={title} />
       </h1>
       <p class="meta">
-        <Translated text={ui.lastUpdated} locales={locales} />:{' '}
+        <Translated text={ui.lastUpdated} />:{' '}
         <time datetime={legalInfo.lastUpdated}>
-          <Translated text={updated} locales={locales} />
+          <Translated text={updated} />
         </time>
       </p>
     </header>
@@ -106,6 +106,6 @@ const updated: LocalizedText = {
   .prose :global(.note) {
     padding: var(--space-4) var(--space-5);
     border-left: 3px solid var(--color-accent);
-    background: #fff;
+    background: var(--color-surface);
   }
 </style>

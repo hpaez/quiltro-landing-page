@@ -3,12 +3,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   applyLocale,
   initLocale,
+  LOCALE_CHANGE_EVENT,
   setupLocaleSwitch,
 } from '../../src/scripts/locale';
 import type { LocaleSettings } from '../../src/lib/types/locale.types';
 
 const settings: LocaleSettings = {
-  storageKey: 'jarvis.locale',
+  storageKey: 'quiltro.locale',
   supported: ['es', 'en'],
   fallback: 'en',
 };
@@ -27,11 +28,12 @@ function renderPage(): void {
   const root = document.documentElement;
   root.lang = 'en';
   root.dataset.locale = 'en';
-  root.setAttribute('data-title-es', 'Política de privacidad · Jarvis');
-  root.setAttribute('data-title-en', 'Privacy Policy · Jarvis');
-  document.title = 'Privacy Policy · Jarvis';
+  root.setAttribute('data-title-es', 'Política de privacidad · Quiltro');
+  root.setAttribute('data-title-en', 'Privacy Policy · Quiltro');
+  document.title = 'Privacy Policy · Quiltro';
   document.body.innerHTML = `
     <nav aria-label="Main" data-aria-label-es="Principal" data-aria-label-en="Main"></nav>
+    <input placeholder="find" data-placeholder-es="buscar" data-placeholder-en="find" />
     <div data-locale-switch hidden>
       <button data-locale-option="es" aria-pressed="false">Español</button>
       <button data-locale-option="en" aria-pressed="true">English</button>
@@ -117,7 +119,7 @@ describe('applyLocale', () => {
 
     applyLocale(document, 'es');
 
-    expect(document.title).toBe('Privacy Policy · Jarvis');
+    expect(document.title).toBe('Privacy Policy · Quiltro');
   });
 
   it('[SUCCESS] updates the language, the title, the accessible names and the switch', () => {
@@ -127,12 +129,27 @@ describe('applyLocale', () => {
 
     expect(document.documentElement.lang).toBe('es');
     expect(document.documentElement.dataset.locale).toBe('es');
-    expect(document.title).toBe('Política de privacidad · Jarvis');
+    expect(document.title).toBe('Política de privacidad · Quiltro');
     expect(document.querySelector('nav')?.getAttribute('aria-label')).toBe(
       'Principal',
     );
+    expect(document.querySelector('input')?.getAttribute('placeholder')).toBe(
+      'buscar',
+    );
     expect(option('es').getAttribute('aria-pressed')).toBe('true');
     expect(option('en').getAttribute('aria-pressed')).toBe('false');
+  });
+
+  it('[SUCCESS] tells the scripts of the page which language it shows now', () => {
+    renderPage();
+    const heard: unknown[] = [];
+    document.addEventListener(LOCALE_CHANGE_EVENT, event => {
+      heard.push((event as CustomEvent<string>).detail);
+    });
+
+    applyLocale(document, 'es');
+
+    expect(heard).toEqual(['es']);
   });
 });
 
@@ -170,7 +187,7 @@ describe('setupLocaleSwitch', () => {
       document.querySelector<HTMLElement>('[data-locale-switch]')?.hidden,
     ).toBe(false);
     expect(option('es').getAttribute('aria-pressed')).toBe('true');
-    expect(document.title).toBe('Política de privacidad · Jarvis');
+    expect(document.title).toBe('Política de privacidad · Quiltro');
   });
 
   it('[SUCCESS] changes the language without loading the page and remembers it', () => {

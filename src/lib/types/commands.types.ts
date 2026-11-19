@@ -1,3 +1,4 @@
+import type { LocalizedText } from './locale.types';
 import type { DiscordCredentials } from './discord.types';
 
 /** Where the build reads the commands from. */
@@ -36,8 +37,8 @@ export type CommandsConfig = DiscordCommandsConfig | FixtureCommandsConfig;
 export interface CategoryDefinition {
   /** The category. */
   category: Category;
-  /** Heading of the category on the site, in Spanish. */
-  title: string;
+  /** Heading of the category on the site, in every language. */
+  title: LocalizedText;
   /** Anchor of the category on the page (`category-music`); it must not match a command name. */
   anchor: string;
   /** Names of the commands in the category, without the slash. */
@@ -82,8 +83,8 @@ export interface CatalogCommand {
 export interface CatalogSection {
   /** The category. */
   category: Category;
-  /** Heading of the category, in Spanish. */
-  title: string;
+  /** Heading of the category, in every language. */
+  title: LocalizedText;
   /** Anchor of the category on the page (`category-music`). */
   anchor: string;
   /** Commands of the category, in the order of its definition. */

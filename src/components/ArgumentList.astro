@@ -1,5 +1,6 @@
 ---
 import type { CatalogArgument } from '../lib/types/commands.types';
+import Translated from './Translated.astro';
 
 /** Props of the list of arguments of a command or subcommand. */
 interface Props {
@@ -16,13 +17,22 @@ const { arguments: args } = Astro.props;
       <dt>
         <code>{argument.name}</code>
         <span class="required">
-          {argument.required ? 'obligatorio' : 'opcional'}
+          <Translated
+            text={
+              argument.required
+                ? { es: 'obligatorio', en: 'required' }
+                : { es: 'opcional', en: 'optional' }
+            }
+          />
         </span>
       </dt>
       <dd>
         {argument.description}
         {argument.choices && (
-          <span class="choices">Valores: {argument.choices.join(', ')}</span>
+          <span class="choices">
+            <Translated text={{ es: 'Valores', en: 'Values' }} />:{' '}
+            {argument.choices.join(', ')}
+          </span>
         )}
       </dd>
     </div>
@@ -43,12 +53,12 @@ const { arguments: args } = Astro.props;
   }
 
   dt code {
-    color: var(--argument-name-color, var(--color-accent));
+    color: var(--color-link);
   }
 
   .required,
   dd {
-    color: var(--argument-muted-color, var(--color-text-muted));
+    color: var(--color-text-muted);
   }
 
   .required {

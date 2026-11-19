@@ -3,7 +3,7 @@ import type { ExternalService, LegalInfo } from '../lib/types/legal.types';
 export const legalInfo: LegalInfo = {
   operator: 'Hugo Páez',
   contactEmail: 'contacto@hpaez.dev',
-  lastUpdated: '2026-11-18',
+  lastUpdated: '2026-11-19',
   localCommands: ['poll', 'ping'],
 };
 

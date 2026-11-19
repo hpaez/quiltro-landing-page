@@ -1,0 +1,86 @@
+---
+import { botInfo } from '../data/bot';
+import { ui } from '../data/ui';
+import { buildInviteUrl } from '../lib/invite';
+import { InstallType } from '../lib/types/bot.types';
+import Translated from './Translated.astro';
+
+/** Props of the buttons that install the bot. */
+interface Props {
+  /** Whether to show the button that adds the bot to the user's apps too. */
+  withApps?: boolean;
+  /** Size of the buttons. */
+  size?: 'small' | 'large';
+}
+
+const { withApps = false, size = 'large' } = Astro.props;
+---
+
+<div class:list={['install', size]}>
+  <a class="button primary" href={buildInviteUrl(botInfo, InstallType.Guild)}>
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path d="M12 5v14M5 12h14"></path>
+    </svg>
+    <Translated text={ui.addToServer} />
+  </a>
+  {withApps && (
+    <a
+      class="button secondary"
+      href={buildInviteUrl(botInfo, InstallType.User)}
+    >
+      <Translated text={ui.addToApps} />
+    </a>
+  )}
+</div>
+
+<style>
+  .install {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 3rem;
+    padding: 0 var(--space-5);
+    border-radius: var(--radius-control);
+    font-size: var(--text-base);
+    font-weight: var(--weight-bold);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .small .button {
+    min-height: 2.75rem;
+    padding: 0 var(--space-4);
+    font-size: 0.9375rem;
+  }
+
+  .primary {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .primary:hover {
+    filter: brightness(1.08);
+  }
+
+  .secondary {
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+  }
+
+  .secondary:hover {
+    border-color: var(--color-text-muted);
+  }
+
+  svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+</style>

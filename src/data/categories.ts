@@ -4,13 +4,13 @@ import { Category } from '../lib/types/commands.types';
 export const categories: CategoryDefinition[] = [
   {
     category: Category.Music,
-    title: 'Música',
+    title: { es: 'Música', en: 'Music' },
     anchor: 'category-music',
     commands: ['music', 'playlist'],
   },
   {
     category: Category.Games,
-    title: 'Juegos',
+    title: { es: 'Juegos', en: 'Games' },
     anchor: 'category-games',
     commands: [
       'valorant',
@@ -23,13 +23,13 @@ export const categories: CategoryDefinition[] = [
   },
   {
     category: Category.Deals,
-    title: 'Ofertas y entretenimiento',
+    title: { es: 'Ofertas y entretenimiento', en: 'Deals and entertainment' },
     anchor: 'category-deals',
     commands: ['deals', 'steam', 'freegames', 'justwatch', 'solotodo'],
   },
   {
     category: Category.Chile,
-    title: 'Chile',
+    title: { es: 'Chile', en: 'Chile' },
     anchor: 'category-chile',
     commands: [
       'rates',
@@ -44,7 +44,7 @@ export const categories: CategoryDefinition[] = [
   },
   {
     category: Category.Utilities,
-    title: 'Utilidades',
+    title: { es: 'Herramientas', en: 'Tools' },
     anchor: 'category-utilities',
     commands: ['status', 'domain', 'stock', 'crypto', 'card', 'poll', 'ping'],
   },

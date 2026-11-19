@@ -15,36 +15,35 @@ export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
 
 const COLORS = {
-  fog: '#e9edf0',
-  graphite: '#18232c',
-  graphiteRaised: '#223241',
-  graphiteLine: '#2e4052',
-  lapis: '#1f45a6',
-  lapisLight: '#8ea8f2',
-  slate: '#4a5866',
-  mist: '#a3b1be',
+  ink: '#1e2328',
+  inkRaised: '#2a3037',
+  bone: '#eef1f4',
+  muted: '#a7b0ba',
+  caramel: '#c98a2e',
+  caramelLight: '#e0a04a',
 };
 
-const FONT_WEIGHTS: OgFont['weight'][] = [400, 500, 800];
+const FONT_WEIGHTS: OgFont['weight'][] = [500, 800];
+
+const MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 5 100 100"><path d="M20 48 Q20 26 42 24 Q58 23 62 38 L84 42 Q92 44 92 52 Q92 62 82 62 L58 64 Q50 66 48 74 L46 86 L24 86 Q20 70 20 48 Z" fill="${COLORS.bone}"/><line x1="42" y1="30" x2="30" y2="62" stroke="${COLORS.caramelLight}" stroke-width="13" stroke-linecap="round"/><circle cx="54" cy="40" r="3.6" fill="${COLORS.ink}"/><circle cx="89" cy="47" r="4.2" fill="${COLORS.caramelLight}"/></svg>`;
 
 const require = createRequire(import.meta.url);
 
 /**
  * Reads the font files the image is drawn with. Satori cannot read `.woff2`, so it uses the
- * static Fontsource package of Schibsted Grotesk instead of the variable one the site serves.
- * Commit Mono is left out: its `ltag` table breaks the font parser of Satori.
+ * static Fontsource package of Bricolage Grotesque instead of the variable one the site serves.
  *
  * @returns The fonts, ready for Satori.
  */
 async function loadFonts(): Promise<OgFont[]> {
   return Promise.all(
     FONT_WEIGHTS.map(async weight => ({
-      name: 'Schibsted Grotesk',
+      name: 'Bricolage Grotesque',
       weight,
       style: 'normal' as const,
       data: await readFile(
         require.resolve(
-          `@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-${weight}-normal.woff`,
+          `@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-${weight}-normal.woff`,
         ),
       ),
     })),
@@ -66,110 +65,74 @@ function element(style: OgStyle, children?: OgChild | OgChild[]): OgElement {
 }
 
 /**
- * Lays out the share image: the wordmark, the headline and a palette like the one of the
- * hero, with the usages of the content.
+ * Lays out the share image like the banner of the bot in Discord: the dog and the name on
+ * the dark ground, what the bot does, and the caramel slash on the right.
  *
- * @param content - The number of commands and the usages to list.
+ * @param content - The number of commands.
  * @returns The tree of elements Satori draws.
  */
 export function buildOgTree(content: OgImageContent): OgElement {
-  const rows = content.usages.map((usage, index) =>
-    element(
-      {
-        display: 'flex',
-        padding: '14px 18px',
-        borderRadius: 8,
-        fontSize: 24,
-        overflow: 'hidden',
-        whiteSpace: 'nowrap',
-        textOverflow: 'ellipsis',
-        color: index === 0 ? COLORS.fog : COLORS.mist,
-        backgroundColor: index === 0 ? COLORS.graphiteRaised : COLORS.graphite,
-        borderLeft: `3px solid ${index === 0 ? COLORS.lapisLight : COLORS.graphite}`,
-      },
-      usage,
-    ),
-  );
+  const mark: OgElement = {
+    type: 'img',
+    props: {
+      src: `data:image/svg+xml;base64,${Buffer.from(MARK_SVG).toString('base64')}`,
+      width: 150,
+      height: 150,
+    },
+  };
 
   return element(
     {
       display: 'flex',
+      position: 'relative',
       width: '100%',
       height: '100%',
-      padding: 72,
-      gap: 56,
-      backgroundColor: COLORS.fog,
-      fontFamily: 'Schibsted Grotesk',
+      padding: '0 96px',
+      alignItems: 'center',
+      overflow: 'hidden',
+      backgroundColor: COLORS.ink,
+      fontFamily: 'Bricolage Grotesque',
     },
     [
-      element(
-        {
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          width: 600,
-          height: OG_IMAGE_HEIGHT - 144,
-          flexShrink: 0,
-        },
-        [
-          element({ display: 'flex', fontSize: 36, fontWeight: 800 }, [
-            element({ color: COLORS.lapis }, '/'),
-            element({ color: COLORS.graphite }, 'jarvis'),
-          ]),
-          element({ display: 'flex', flexDirection: 'column' }, [
-            element(
-              {
-                fontSize: 88,
-                fontWeight: 800,
-                lineHeight: 1,
-                letterSpacing: -2,
-                color: COLORS.graphite,
-              },
-              'El bot del servidor.',
-            ),
-            element(
-              {
-                marginTop: 24,
-                fontSize: 28,
-                lineHeight: 1.35,
-                color: COLORS.slate,
-              },
-              `${content.commandCount} comandos de música, juegos, datos de Chile y utilidades, con respuestas en español.`,
-            ),
-          ]),
-        ],
-      ),
-      element(
-        {
-          display: 'flex',
-          flexDirection: 'column',
-          width: 400,
-          flexShrink: 0,
-          alignSelf: 'center',
-          padding: 20,
-          borderRadius: 16,
-          backgroundColor: COLORS.graphite,
-          fontWeight: 500,
-        },
-        [
+      element({
+        position: 'absolute',
+        right: 40,
+        top: -120,
+        width: 40,
+        height: 900,
+        borderRadius: 20,
+        backgroundColor: COLORS.inkRaised,
+        transform: 'rotate(22deg)',
+      }),
+      element({
+        position: 'absolute',
+        right: -120,
+        top: -140,
+        width: 130,
+        height: 900,
+        borderRadius: 65,
+        backgroundColor: COLORS.caramel,
+        transform: 'rotate(22deg)',
+      }),
+      element({ display: 'flex', flexDirection: 'column', gap: 28 }, [
+        element({ display: 'flex', alignItems: 'center', gap: 24 }, [
+          mark,
           element(
             {
-              display: 'flex',
-              alignItems: 'center',
-              gap: 14,
-              padding: '6px 10px 20px',
-              marginBottom: 12,
-              borderBottom: `1px solid ${COLORS.graphiteLine}`,
-              fontSize: 28,
+              fontSize: 140,
+              fontWeight: 800,
+              letterSpacing: -5,
+              lineHeight: 1,
+              color: COLORS.bone,
             },
-            [
-              element({ color: COLORS.lapisLight, fontWeight: 800 }, '/'),
-              element({ color: COLORS.mist }, 'busca un comando'),
-            ],
+            'quiltro',
           ),
-          ...rows,
-        ],
-      ),
+        ]),
+        element(
+          { fontSize: 38, fontWeight: 500, color: COLORS.muted, maxWidth: 820 },
+          `Música, juegos y datos de Chile para tu servidor de Discord. ${content.commandCount} comandos, con respuestas en español.`,
+        ),
+      ]),
     ],
   );
 }
@@ -177,7 +140,7 @@ export function buildOgTree(content: OgImageContent): OgElement {
 /**
  * Draws the share image of the site (Open Graph).
  *
- * @param content - The number of commands and the usages to list.
+ * @param content - The number of commands.
  * @returns The PNG file.
  */
 export async function renderOgImage(

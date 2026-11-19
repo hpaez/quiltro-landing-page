@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest';
 import {
   filterEntries,
   normalize,
-  toPaletteEntries,
-} from '../../src/lib/palette';
+  searchTextOf,
+} from '../../src/lib/command-search';
+import type { FilterableEntry } from '../../src/lib/types/command-search.types';
 import type { CatalogSection } from '../../src/lib/types/commands.types';
 import { Category } from '../../src/lib/types/commands.types';
-import type { EmbedExample } from '../../src/lib/types/examples.types';
 
 const entry = (id: string, usage: string, description: string) => ({
   id,
@@ -18,7 +18,7 @@ const entry = (id: string, usage: string, description: string) => ({
 const catalog: CatalogSection[] = [
   {
     category: Category.Music,
-    title: 'Música',
+    title: { es: 'Música', en: 'Music' },
     anchor: 'category-music',
     commands: [
       {
@@ -37,7 +37,7 @@ const catalog: CatalogSection[] = [
   },
   {
     category: Category.Chile,
-    title: 'Chile',
+    title: { es: 'Chile', en: 'Chile' },
     anchor: 'category-chile',
     commands: [
       {
@@ -66,7 +66,7 @@ const catalog: CatalogSection[] = [
   },
   {
     category: Category.Utilities,
-    title: 'Utilidades',
+    title: { es: 'Herramientas', en: 'Tools' },
     anchor: 'category-utilities',
     commands: [
       {
@@ -80,17 +80,25 @@ const catalog: CatalogSection[] = [
   },
 ];
 
-const example = (entryId: string): EmbedExample => ({
-  entryId,
-  invocation: `/${entryId}`,
-  color: '#000000',
-  fields: [],
-});
+/**
+ * Lists the entries of a catalog the way the command list renders them.
+ *
+ * @param sections - The catalog.
+ * @returns The entries, in the order of the catalog.
+ */
+const toEntries = (sections: CatalogSection[]): FilterableEntry[] =>
+  sections.flatMap(section =>
+    section.commands.flatMap(command =>
+      command.entries.map(item => ({
+        id: item.id,
+        usage: item.usage,
+        command: command.name,
+        searchText: searchTextOf(item, command, section),
+      })),
+    ),
+  );
 
-const entries = toPaletteEntries(catalog, [
-  example('weather'),
-  example('music-play'),
-]);
+const entries = toEntries(catalog);
 const ids = (list: { id: string }[]) => list.map(item => item.id);
 
 describe('normalize', () => {
@@ -103,33 +111,18 @@ describe('normalize', () => {
   });
 });
 
-describe('toPaletteEntries', () => {
-  it('[ERROR] ignores examples of entries that do not exist', () => {
-    const list = toPaletteEntries(catalog, [example('teleton')]);
+describe('searchTextOf', () => {
+  it('[SUCCESS] joins the usage, the descriptions and the category in every language', () => {
+    const [music] = catalog;
+    const command = music?.commands[0];
+    const play = command?.entries[0];
+    if (!music || !command || !play) {
+      throw new Error('The test catalog changed');
+    }
 
-    expect(list.some(item => item.hasExample)).toBe(false);
-  });
-
-  it('[SUCCESS] lists the entries with an example first, in the order of the examples', () => {
-    expect(ids(entries)).toEqual([
-      'weather',
-      'music-play',
-      'music-pause',
-      'earthquake',
-      'status',
-    ]);
-  });
-
-  it('[SUCCESS] keeps the entry, its command, its category and a normalized search text', () => {
-    expect(entries[0]).toMatchObject({
-      id: 'weather',
-      usage: '/weather <search>',
-      command: 'weather',
-      categoryTitle: 'Chile',
-      hasExample: true,
-      searchText:
-        "weather <search> show today's weather for a city show today's weather for a city chile",
-    });
+    expect(searchTextOf(play, command, music)).toBe(
+      'music play <query> play a song or a playlist play music in your voice channel musica music',
+    );
   });
 });
 
@@ -149,6 +142,10 @@ describe('filterEntries', () => {
     ]);
   });
 
+  it('[SUCCESS] matches the category in English too', () => {
+    expect(ids(filterEntries(entries, 'tools'))).toEqual(['status']);
+  });
+
   it('[SUCCESS] matches the category in Spanish without accents', () => {
     expect(ids(filterEntries(entries, 'musica'))).toEqual([
       'music-play',
@@ -157,35 +154,32 @@ describe('filterEntries', () => {
   });
 
   it('[SUCCESS] ranks a command name match above a description match', () => {
-    const list = toPaletteEntries(
-      [
-        {
-          category: Category.Utilities,
-          title: 'Utilidades',
-          anchor: 'category-utilities',
-          commands: [
-            {
-              name: 'ping',
-              description: 'Replies with the weather of the bot',
-              entries: [
-                entry('ping', '/ping', 'Replies with the weather of the bot'),
-              ],
-            },
-            {
-              name: 'theweather',
-              description: 'Another one',
-              entries: [entry('theweather', '/theweather', 'Another one')],
-            },
-            {
-              name: 'weather',
-              description: 'Forecast',
-              entries: [entry('weather', '/weather', 'Forecast')],
-            },
-          ],
-        },
-      ],
-      [],
-    );
+    const list = toEntries([
+      {
+        category: Category.Utilities,
+        title: { es: 'Herramientas', en: 'Tools' },
+        anchor: 'category-utilities',
+        commands: [
+          {
+            name: 'ping',
+            description: 'Replies with the weather of the bot',
+            entries: [
+              entry('ping', '/ping', 'Replies with the weather of the bot'),
+            ],
+          },
+          {
+            name: 'theweather',
+            description: 'Another one',
+            entries: [entry('theweather', '/theweather', 'Another one')],
+          },
+          {
+            name: 'weather',
+            description: 'Forecast',
+            entries: [entry('weather', '/weather', 'Forecast')],
+          },
+        ],
+      },
+    ]);
 
     expect(ids(filterEntries(list, 'weather'))).toEqual([
       'weather',

@@ -1,0 +1,55 @@
+---
+/** Props of the isotype of Quiltro, the dog with the slash for an ear. */
+interface Props {
+  /** Side of the square, in pixels. */
+  size: number;
+  /** Whether the mark stands alone and needs its own accessible name. */
+  labelled?: boolean;
+  /** Class for the parent to place it. */
+  class?: string;
+}
+
+const { size, labelled = false, class: className } = Astro.props;
+---
+
+<svg
+  class:list={['mark', className]}
+  viewBox="6 5 100 100"
+  width={size}
+  height={size}
+  role={labelled ? 'img' : undefined}
+  aria-label={labelled ? 'Quiltro' : undefined}
+  aria-hidden={labelled ? undefined : 'true'}
+>
+  <path
+    class="head"
+    d="M20 48 Q20 26 42 24 Q58 23 62 38 L84 42 Q92 44 92 52 Q92 62 82 62 L58 64 Q50 66 48 74 L46 86 L24 86 Q20 70 20 48 Z"
+  ></path>
+  <line class="ear" x1="42" y1="30" x2="30" y2="62"></line>
+  <circle class="eye" cx="54" cy="40" r="3.6"></circle>
+  <circle class="nose" cx="89" cy="47" r="4.2"></circle>
+</svg>
+
+<style>
+  .mark {
+    flex-shrink: 0;
+  }
+
+  .head {
+    fill: var(--mark-head, var(--color-mark));
+  }
+
+  .ear {
+    stroke: var(--color-accent);
+    stroke-width: 13;
+    stroke-linecap: round;
+  }
+
+  .eye {
+    fill: var(--mark-eye, var(--color-mark-eye));
+  }
+
+  .nose {
+    fill: var(--color-accent);
+  }
+</style>

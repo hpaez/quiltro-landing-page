@@ -1,4 +1,4 @@
-import type { FilterableEntry } from '../lib/types/palette.types';
+import type { FilterableEntry } from '../lib/types/command-search.types';
 
 /**
  * Reads back what the filter needs from an entry rendered with `data-id`, `data-usage`,

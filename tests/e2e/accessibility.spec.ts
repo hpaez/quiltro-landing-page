@@ -27,13 +27,11 @@ test.describe('accessibility', () => {
     expect(await violations(page)).toEqual([]);
   });
 
-  test('[ERROR] the palette has no WCAG violations while searching with no results', async ({
+  test('[ERROR] the command list has no WCAG violations when nothing matches', async ({
     page,
   }) => {
     await page.goto('/');
-    await page
-      .getByRole('combobox', { name: 'Buscar un comando' })
-      .fill('karaoke');
+    await page.getByLabel('Find a command').fill('karaoke');
 
     expect(await violations(page)).toEqual([]);
   });
@@ -52,22 +50,22 @@ test.describe('accessibility', () => {
     }
   }
 
-  test('[SUCCESS] the home page has no WCAG violations', async ({ page }) => {
-    await page.goto('/');
+  for (const colorScheme of ['light', 'dark'] as const) {
+    for (const locale of ['es-CL', 'en-US']) {
+      test.describe(`the home page in ${locale}, ${colorScheme} theme`, () => {
+        test.use({ colorScheme, locale });
 
-    expect(await violations(page)).toEqual([]);
-  });
+        test('[SUCCESS] has no WCAG violations, with the list filtered, the arguments and a question open', async ({
+          page,
+        }) => {
+          await page.goto('/');
+          await page.locator('#list-input').fill('chile');
+          await page.locator('#rates summary').click();
+          await page.locator('#faq summary').first().click();
 
-  test('[SUCCESS] the home page has no WCAG violations with an entry without example, the list filtered and the arguments open', async ({
-    page,
-  }) => {
-    await page.goto('/');
-    await page
-      .getByRole('combobox', { name: 'Buscar un comando' })
-      .fill('card bank');
-    await page.getByLabel('Filtrar la lista').fill('chile');
-    await page.locator('#rates summary').click();
-
-    expect(await violations(page)).toEqual([]);
-  });
+          expect(await violations(page)).toEqual([]);
+        });
+      });
+    }
+  }
 });

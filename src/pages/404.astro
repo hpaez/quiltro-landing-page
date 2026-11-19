@@ -1,20 +1,32 @@
 ---
+import Translated from '../components/Translated.astro';
 import Base from '../layouts/Base.astro';
 ---
 
 <Base
-  title="Página no encontrada"
-  description="Esta dirección no corresponde a ninguna página de Jarvis."
+  title={{ es: 'Página no encontrada', en: 'Page not found' }}
+  description="This address is not a page of Quiltro."
   noIndex
 >
-  <section class="not-found" aria-labelledby="not-found-title">
+  <section class="not-found container" aria-labelledby="not-found-title">
     <p class="code" aria-hidden="true">
       /404
     </p>
-    <h1 id="not-found-title">Esta página no existe.</h1>
-    <p>Revisa la dirección o vuelve al inicio para ver todos los comandos.</p>
+    <h1 id="not-found-title">
+      <Translated
+        text={{ es: 'Esta página no existe.', en: 'This page does not exist.' }}
+      />
+    </h1>
+    <p>
+      <Translated
+        text={{
+          es: 'Revisa la dirección o vuelve al inicio para ver todos los comandos.',
+          en: 'Check the address or go back home to see every command.',
+        }}
+      />
+    </p>
     <a class="home" href="/">
-      Ir al inicio
+      <Translated text={{ es: 'Ir al inicio', en: 'Go home' }} />
     </a>
   </section>
 </Base>
@@ -28,7 +40,7 @@ import Base from '../layouts/Base.astro';
     font-family: var(--font-mono);
     font-size: var(--text-3xl);
     font-weight: var(--weight-bold);
-    color: var(--color-accent);
+    color: var(--color-link);
   }
 
   h1 {
@@ -42,17 +54,15 @@ import Base from '../layouts/Base.astro';
   }
 
   .home {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
     margin-top: var(--space-6);
-    padding: var(--space-3) var(--space-5);
+    padding: 0 var(--space-5);
     border-radius: var(--radius-control);
     background: var(--color-accent);
-    color: var(--color-text-inverse);
-    font-weight: var(--weight-medium);
+    color: var(--color-on-accent);
+    font-weight: var(--weight-bold);
     text-decoration: none;
-  }
-
-  .home:hover {
-    background: var(--color-graphite);
   }
 </style>
