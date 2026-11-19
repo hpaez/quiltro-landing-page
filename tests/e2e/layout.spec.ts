@@ -48,7 +48,7 @@ test.describe('layout', () => {
     await page.goto('/');
 
     await page.getByRole('link', { name: /^Chile/ }).click();
-    await expect(page).toHaveURL(/#chile$/);
+    await expect(page).toHaveURL(/#category-chile$/);
     await expect(
       page.getByRole('heading', { name: /^Chile/ }),
     ).toBeInViewport();

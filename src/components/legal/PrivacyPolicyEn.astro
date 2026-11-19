@@ -1,0 +1,224 @@
+---
+import ServiceTable from '../ServiceTable.astro';
+import { legalInfo } from '../../data/legal';
+import { legalPaths } from '../../data/ui';
+import { Locale } from '../../lib/types/locale.types';
+
+const email = legalInfo.contactEmail;
+---
+
+<p class="lead">
+  This policy explains what data Jarvis, the Discord bot, handles, what it uses
+  it for, who it shares it with and how you can have it deleted. It also covers
+  this site,
+  <a href="/">jarvis.hpaez.dev</a>.
+</p>
+<p>
+  The person responsible is {legalInfo.operator}, an individual based in Chile.
+  For any question or request about your data, write to{' '}
+  <a href={`mailto:${email}`}>{email}</a>.
+</p>
+
+<h2>1. In short</h2>
+<ul>
+  <li>
+    Jarvis does not read the messages in channels: it only receives the commands
+    you use.
+  </li>
+  <li>
+    It keeps little data: the music settings of each server, your playlists, the
+    song history of each server and the channels where it announces free games.
+  </li>
+  <li>
+    To answer, it sends what you type in a command to the service that has that
+    information; for example, the name of a city to Open-Meteo. It does not send
+    them your name or your Discord ID.
+  </li>
+  <li>
+    It does not sell data, use it for advertising or train AI models with it.
+  </li>
+  <li>
+    If Jarvis is removed from a server, it deletes that server's data on its
+    own.
+  </li>
+  <li>You can have your data deleted by writing to {email}.</li>
+</ul>
+
+<h2>2. What Jarvis receives from Discord</h2>
+<p>When you use a command, Discord gives Jarvis:</p>
+<ul>
+  <li>Your user ID and username.</li>
+  <li>The ID of the server and channel where you used the command.</li>
+  <li>The command and the options you typed.</li>
+</ul>
+<p>
+  Jarvis also knows which voice channel you are in, only to join your channel
+  when you ask for music and to leave when it is alone. Jarvis plays audio, but
+  it does not listen to or record what is said in voice channels.
+</p>
+<p>
+  Jarvis does not ask Discord for the content of server messages, the member
+  list or the online status of people. Discord does deliver the direct messages
+  you send it, but Jarvis neither processes nor keeps them: it only answers
+  commands.
+</p>
+
+<h2>3. What data it keeps and for how long</h2>
+<p>
+  Jarvis keeps this data in a database on its server. What you type in other
+  commands (for example in <code>/bip</code>, <code>/card</code>,{' '}
+  <code>/tracking</code> or <code>/weather</code>) is used to answer you and is
+  not kept.
+</p>
+<ul>
+  <li>
+    <strong>Music settings of the server</strong>: the server ID, the DJ role
+    and whether vote skip and SponsorBlock are on. Administrators pick them with{' '}
+    <code>/music setup</code>, and they are kept until they change them or ask
+    for them to be deleted.
+  </li>
+  <li>
+    <strong>Free game announcements</strong>: the IDs of the server and of the
+    channel where they are posted. Kept until they are turned off with{' '}
+    <code>/freegames</code> or someone asks for them to be deleted.
+  </li>
+  <li>
+    <strong>Your playlists</strong>: your user ID, the name of the playlist and,
+    for each song, the title, artist, link and length. Kept until you delete
+    them with <code>/playlist delete</code> or ask for them to be deleted.
+  </li>
+  <li>
+    <strong>Song history of the server</strong>: title, artist, link, length,
+    the ID of who asked for it and the date. Only the last 200 songs of each
+    server are kept; older ones are deleted automatically.
+  </li>
+  <li>
+    <strong>BIN cache</strong>: the first digits of a card looked up with{' '}
+    <code>/card</code> and the public data of its issuer (bank, network and
+    country), so the lookup is not repeated. Those digits identify the bank, not
+    a person.
+  </li>
+</ul>
+<p>
+  While music plays, the queue keeps in memory who asked for each song. That
+  information is lost when the queue empties or the bot restarts.
+</p>
+<p>
+  <strong>Backups.</strong> Jarvis makes a daily copy of the database and keeps
+  the 7 most recent ones. Anything deleted can therefore stay in the backups for
+  up to 7 days before it is gone.
+</p>
+<p>
+  <strong>Technical logs.</strong> The bot logs errors so they can be fixed. A
+  log entry may include the name of the command, technical IDs and, when a song
+  fails to load, the text that was searched. Logs rotate automatically: at most
+  30 MB are kept per service and the oldest part is overwritten.
+</p>
+<p>
+  <strong>When Jarvis is removed from a server</strong>, its music settings,
+  announcements and history are deleted right away; if the bot was offline, they
+  are deleted the next time it starts. Playlists are not deleted, because they
+  belong to each user and not to the server.
+</p>
+
+<h2>4. External services</h2>
+<p>
+  To answer, Jarvis calls third-party services with what you type in the
+  command. It does not send them your name or your Discord ID: the requests come
+  from the bot's server. Each service handles that data under its own privacy
+  policy.
+</p>
+<ServiceTable locale={Locale.En} />
+<p>
+  When a command fails, the error message may include a Giphy gif, looked up
+  with a fixed word that depends on the kind of error, without any data of
+  yours.
+</p>
+
+<h2>5. Cards</h2>
+<ul>
+  <li>
+    <code>/bip</code> sends the bip! card number you type to the Red Movilidad
+    portal to check the balance. The bot does not keep it and only you see the
+    answer. That portal offers no encrypted connection (HTTPS), so the number
+    travels unencrypted between the bot's server and the portal. Only look up
+    your own cards.
+  </li>
+  <li>
+    <code>/card</code> only needs the first digits of a card (the BIN). Never
+    type the full number of a card, its expiry date or its security code. The
+    test cards it shows are public and cannot be used to pay.
+  </li>
+</ul>
+
+<h2>6. What the data is used for</h2>
+<p>
+  The data is used only to make the commands work as you expect and to keep the
+  bot safe and stable. It is not sold, not shared for advertising and not used
+  to train AI models.
+</p>
+
+<h2>7. Where it is stored</h2>
+<p>
+  The database and its backups are on a virtual server rented from Vultr. Most
+  external services in section 4 run outside Chile, mainly in the United States,
+  so what you send them may be processed in other countries.
+</p>
+
+<h2>8. Security</h2>
+<p>
+  The server can only be reached with SSH keys, the database is not exposed to
+  the internet and the bot's credentials are not in its code. No system is
+  completely secure: if there were unauthorized access to the data, I will tell
+  Discord and the people affected.
+</p>
+
+<h2>9. Your rights</h2>
+<p>
+  You can ask to access your data, have it corrected or deleted, object to its
+  use or get a copy of it, under Chilean law and the law of your country. To do
+  so:
+</p>
+<ol>
+  <li>
+    Write to <a href={`mailto:${email}`}>{email}</a> with your Discord username
+    and ID (in Discord: Settings › Advanced › Developer Mode, then right-click
+    your name › Copy User ID).
+  </li>
+  <li>
+    If the request is about a server, include its ID and say that you manage it.
+  </li>
+  <li>I will answer within 30 days.</li>
+</ol>
+<p>
+  You can delete your playlists yourself with <code>/playlist delete</code>, and
+  administrators can turn off announcements with <code>/freegames</code>.
+</p>
+
+<h2>10. Minors</h2>
+<p>
+  To use Jarvis you must be at least the minimum age Discord requires in your
+  country. If you think Jarvis kept data of someone under that age, write to{' '}
+  {email} and I will delete it.
+</p>
+
+<h2>11. This website</h2>
+<p>
+  jarvis.hpaez.dev uses no cookies, no analytics and no third-party fonts or
+  scripts. It is served by Cloudflare, which receives your IP address and the
+  technical data of each visit to deliver the site and protect it from attacks,
+  under its own privacy policy.
+</p>
+
+<h2>12. Changes to this policy</h2>
+<p>
+  If this policy changes, I will publish the new version on this page with its
+  update date. If the change is significant, I will also announce it on the
+  site.
+</p>
+
+<h2>13. Contact</h2>
+<p>
+  {legalInfo.operator}: <a href={`mailto:${email}`}>{email}</a>. See also the
+  <a href={legalPaths.terms}>Terms of Service</a>.
+</p>

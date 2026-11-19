@@ -12,6 +12,11 @@
   display: none !important;
 }
 
+html[data-locale='es'] [data-i18n]:not([data-i18n='es']),
+html[data-locale='en'] [data-i18n]:not([data-i18n='en']) {
+  display: none !important;
+}
+
 html {
   color-scheme: light;
   -webkit-text-size-adjust: none;

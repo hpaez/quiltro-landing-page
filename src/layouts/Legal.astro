@@ -1,0 +1,111 @@
+---
+import Translated from '../components/Translated.astro';
+import { legalInfo } from '../data/legal';
+import { ui } from '../data/ui';
+import { formatLongDate } from '../lib/format-date';
+import type { LocalizedText } from '../lib/types/locale.types';
+import { Locale } from '../lib/types/locale.types';
+import Base from './Base.astro';
+
+/** Props of the layout of the terms of service and the privacy policy. */
+interface Props {
+  /** Title of the document, in every language. */
+  title: LocalizedText;
+  /** Meta description of the page. */
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const locales = Object.values(Locale);
+const updated: LocalizedText = {
+  es: formatLongDate(legalInfo.lastUpdated, Locale.Es),
+  en: formatLongDate(legalInfo.lastUpdated, Locale.En),
+};
+---
+
+<Base title={title} description={description} locales={locales}>
+  <article class="legal">
+    <header class="legal-head">
+      <h1>
+        <Translated text={title} locales={locales} />
+      </h1>
+      <p class="meta">
+        <Translated text={ui.lastUpdated} locales={locales} />:{' '}
+        <time datetime={legalInfo.lastUpdated}>
+          <Translated text={updated} locales={locales} />
+        </time>
+      </p>
+    </header>
+    {locales.map(locale => (
+      <div class="prose" lang={locale} data-i18n={locale}>
+        {locale === Locale.Es ? <slot name="es" /> : <slot name="en" />}
+      </div>
+    ))}
+  </article>
+</Base>
+
+<style>
+  .legal {
+    padding-block: var(--space-8) var(--space-9);
+  }
+
+  .legal-head {
+    padding-bottom: var(--space-5);
+    border-bottom: 2px solid var(--color-text);
+  }
+
+  h1 {
+    font-size: var(--text-3xl);
+    font-weight: var(--weight-black);
+    letter-spacing: -0.01em;
+  }
+
+  .meta {
+    margin-top: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .prose {
+    max-width: var(--measure);
+  }
+
+  .prose :global(h2) {
+    margin-top: var(--space-7);
+    font-size: var(--text-xl);
+    scroll-margin-top: var(--space-5);
+  }
+
+  .prose :global(h3) {
+    margin-top: var(--space-5);
+    font-size: var(--text-lg);
+  }
+
+  .prose :global(p),
+  .prose :global(ul),
+  .prose :global(ol),
+  .prose :global(.table-wrap) {
+    margin-top: var(--space-4);
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-left: var(--space-5);
+  }
+
+  .prose :global(li + li) {
+    margin-top: var(--space-2);
+  }
+
+  .prose :global(.lead) {
+    margin-top: var(--space-6);
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+  }
+
+  .prose :global(.note) {
+    padding: var(--space-4) var(--space-5);
+    border-left: 3px solid var(--color-accent);
+    background: #fff;
+  }
+</style>

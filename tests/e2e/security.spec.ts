@@ -26,6 +26,28 @@ test.describe('security headers', () => {
     await expect(page.getByText('/weather Santiago')).toBeVisible();
   });
 
+  test('[ERROR] the legal pages break no rule of the policy when the language changes', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      const violations: string[] = [];
+      Object.assign(window, { cspViolations: violations });
+      document.addEventListener('securitypolicyviolation', event => {
+        violations.push(`${event.violatedDirective} ${event.blockedURI}`);
+      });
+    });
+
+    await page.goto('/privacy-policy');
+    await page.getByRole('button', { name: 'Español' }).click();
+
+    const violations = await page.evaluate(
+      () => (window as unknown as { cspViolations: string[] }).cspViolations,
+    );
+
+    expect(violations).toEqual([]);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  });
+
   test('[SUCCESS] sends the security headers with every page', async ({
     request,
   }) => {

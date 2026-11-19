@@ -1,0 +1,14 @@
+---
+import PrivacyPolicyEn from '../components/legal/PrivacyPolicyEn.astro';
+import PrivacyPolicyEs from '../components/legal/PrivacyPolicyEs.astro';
+import { ui } from '../data/ui';
+import Legal from '../layouts/Legal.astro';
+---
+
+<Legal
+  title={ui.privacy}
+  description="What data Jarvis, the Discord bot, handles, what for, who it shares it with and how to have it deleted."
+>
+  <PrivacyPolicyEs slot="es" />
+  <PrivacyPolicyEn slot="en" />
+</Legal>

@@ -1,14 +1,60 @@
 ---
+import { legalInfo } from '../data/legal';
+import { legalPaths, ui } from '../data/ui';
+import { localeSettings } from '../lib/locale';
+import { toPublicPath } from '../lib/public-path';
+import { Locale } from '../lib/types/locale.types';
+import Translated from './Translated.astro';
+
+/** Props of the footer every page shares. */
+interface Props {
+  /** Languages the page is written in. */
+  locales: Locale[];
+}
+
+const { locales } = Astro.props;
+const translated = locales.length > 1;
+const locale = translated
+  ? (localeSettings.fallback as Locale)
+  : (locales[0] ?? Locale.Es);
+const navLabels = translated
+  ? {
+      'data-aria-label-es': ui.legalNavigation.es,
+      'data-aria-label-en': ui.legalNavigation.en,
+    }
+  : {};
 const year = new Date().getFullYear();
+const current = toPublicPath(Astro.url.pathname);
 ---
 
 <footer class="site-footer">
   <div class="inner">
     <p>
-      Jarvis es privado: vive en un solo servidor de Discord, para un grupo de
-      amigos.
+      <Translated text={ui.footerNote} locales={locales} />
     </p>
-    <p class="credit">© {year} Hugo Páez</p>
+    <nav aria-label={ui.legalNavigation[locale]} {...navLabels}>
+      <ul>
+        <li>
+          <a
+            href={legalPaths.terms}
+            aria-current={current === legalPaths.terms ? 'page' : undefined}
+          >
+            <Translated text={ui.terms} locales={locales} />
+          </a>
+        </li>
+        <li>
+          <a
+            href={legalPaths.privacy}
+            aria-current={current === legalPaths.privacy ? 'page' : undefined}
+          >
+            <Translated text={ui.privacy} locales={locales} />
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <p class="credit">
+      © {year} {legalInfo.operator}
+    </p>
   </div>
 </footer>
 
@@ -23,10 +69,33 @@ const year = new Date().getFullYear();
   .inner {
     display: flex;
     flex-wrap: wrap;
+    align-items: baseline;
     justify-content: space-between;
-    gap: var(--space-2) var(--space-5);
+    gap: var(--space-3) var(--space-6);
     max-width: var(--page-width);
     margin-inline: auto;
     padding: var(--space-6) var(--page-gutter);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: var(--color-text-muted);
+  }
+
+  a:hover {
+    color: var(--color-accent);
+  }
+
+  a[aria-current='page'] {
+    color: var(--color-text);
+    font-weight: var(--weight-medium);
   }
 </style>

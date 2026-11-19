@@ -2,36 +2,64 @@
 import { Font } from 'astro:assets';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import Translated from '../components/Translated.astro';
+import { ui } from '../data/ui';
+import { LOCALE_INIT_PATH, localeSettings } from '../lib/locale';
 import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from '../lib/og-image';
+import { toPublicPath } from '../lib/public-path';
+import type { LocalizedText } from '../lib/types/locale.types';
+import { Locale } from '../lib/types/locale.types';
 import '../styles/tokens.css';
 import '../styles/global.css';
 
 /** Props of the base layout every page uses. */
 interface Props {
-  /** Page title; the site name is appended unless it is the home page. */
-  title?: string;
+  /** Page title, in one text or in every language; the site name is appended unless it is the home page. */
+  title?: string | LocalizedText;
   /** Meta description, also used for Open Graph. */
   description?: string;
   /** Whether search engines should skip the page (404). */
   noIndex?: boolean;
+  /** Languages the page is written in. With more than one, the browser picks which one shows first. */
+  locales?: Locale[];
 }
+
+const OG_LOCALES: Record<Locale, string> = {
+  [Locale.Es]: 'es_CL',
+  [Locale.En]: 'en_US',
+};
 
 const siteName = 'Jarvis';
 const {
   title,
   description = 'Jarvis, el bot de Discord del servidor: música, juegos, datos de Chile y herramientas, con respuestas en español.',
   noIndex = false,
+  locales = [Locale.Es],
 } = Astro.props;
 
-const fullTitle = title ? `${title} · ${siteName}` : siteName;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const translated = locales.length > 1;
+const locale = translated
+  ? (localeSettings.fallback as Locale)
+  : (locales[0] ?? Locale.Es);
+const titleIn = (lang: Locale): string => {
+  const text = typeof title === 'string' ? title : title?.[lang];
+  return text ? `${text} · ${siteName}` : siteName;
+};
+const fullTitle = titleIn(locale);
+const titles = translated
+  ? Object.fromEntries(
+      locales.map(lang => [`data-title-${lang}`, titleIn(lang)]),
+    )
+  : {};
+const canonical = new URL(toPublicPath(Astro.url.pathname), Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={locale} data-locale={locale} {...titles}>
   <head>
     <meta charset="utf-8" />
+    {translated && <script is:inline src={LOCALE_INIT_PATH} />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -42,7 +70,12 @@ const ogImage = new URL('/og.png', Astro.site);
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteName} />
-    <meta property="og:locale" content="es_CL" />
+    <meta property="og:locale" content={OG_LOCALES[locale]} />
+    {locales
+      .filter(lang => lang !== locale)
+      .map(lang => (
+        <meta property="og:locale:alternate" content={OG_LOCALES[lang]} />
+      ))}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -60,14 +93,14 @@ const ogImage = new URL('/og.png', Astro.site);
     <slot name="head" />
   </head>
   <body>
-    <a class="skip-link" href="#contenido">
-      Saltar al contenido
+    <a class="skip-link" href="#content">
+      <Translated text={ui.skipToContent} locales={locales} />
     </a>
-    <Header />
-    <main id="contenido" tabindex="-1">
+    <Header locales={locales} />
+    <main id="content" tabindex="-1">
       <slot />
     </main>
-    <Footer />
+    <Footer locales={locales} />
   </body>
 </html>
 
