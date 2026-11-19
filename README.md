@@ -2,7 +2,7 @@
 
 # 🐕 Quiltro — landing page
 
-**What Quiltro is, how to add it to Discord and every slash command it has, at [jarvis.hpaez.dev](https://jarvis.hpaez.dev)**
+**What Quiltro is, how to add it to Discord and every slash command it has, at [quiltro.hpaez.dev](https://quiltro.hpaez.dev)**
 
 [![Quality Checks](https://github.com/hpaez/quiltro-landing-page/actions/workflows/quality-checks.yml/badge.svg)](https://github.com/hpaez/quiltro-landing-page/actions/workflows/quality-checks.yml)
 ![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
@@ -13,7 +13,7 @@
 
 ---
 
-A static site built with [Astro](https://astro.build). It has no backend: the command list is read from Discord at build time, from the commands [jarvis-bot](https://github.com/hpaez/jarvis-bot) already registered. The bot is called Quiltro; the repositories and the domain keep the old name for now.
+A static site built with [Astro](https://astro.build). It has no backend: the command list is read from Discord at build time, from the commands [quiltro-bot](https://github.com/hpaez/quiltro-bot) already registered.
 
 ## 🚀 Getting started
 
@@ -41,11 +41,11 @@ The site lists the commands the bot registered in Discord. `COMMANDS_SOURCE` pic
 | Source | Used by | Reads |
 | --- | --- | --- |
 | `fixture` (default) | `npm run dev`, the tests, the quality checks and the deploy | `tests/fixtures/commands.json`, a saved Discord response |
-| `discord` | `npm run fixture:update` | `GET /applications/{DISCORD_CLIENT_ID}/commands` with `DISCORD_TOKEN`; fails when a credential is missing or Discord does not answer |
+| `discord` | `npm run fixture:update` | `GET /applications/{DISCORD_CLIENT_ID}/commands` with an OAuth2 client credentials token; fails when a credential is missing or Discord does not answer |
 
 Every command needs a category in `src/data/categories.ts`, otherwise the build and the tests fail and name the command.
 
-To refresh the fixture with what Discord has now, copy `.env.example` to `.env`, fill in `DISCORD_TOKEN` and `DISCORD_CLIENT_ID` (the same ones quiltro-bot uses) and run:
+To refresh the fixture with what Discord has now, copy `.env.example` to `.env`, fill in `DISCORD_CLIENT_ID` and `DISCORD_CLIENT_SECRET` (**Developer Portal → OAuth2 → Client Secret** of the Quiltro application) and run:
 
 ```bash
 npm run fixture:update
@@ -106,8 +106,8 @@ It needs these repository secrets:
 
 | Secret | Value |
 | --- | --- |
-| `DISCORD_TOKEN` | Token of the bot, to read its commands |
 | `DISCORD_CLIENT_ID` | ID of the Discord application |
+| `DISCORD_CLIENT_SECRET` | OAuth2 client secret of the application. The deploy trades it for a short-lived token with the `applications.commands.update` scope to read the commands; the bot token is not needed here, since it gives full control of the bot |
 | `CLOUDFLARE_API_TOKEN` | API token with *Account › Workers Scripts › Edit* and *Zone › Workers Routes › Edit* on `hpaez.dev` |
 | `CLOUDFLARE_ACCOUNT_ID` | ID of the Cloudflare account |
 

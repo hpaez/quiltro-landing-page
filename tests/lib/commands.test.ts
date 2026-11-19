@@ -11,8 +11,8 @@ import {
 import { CommandsSource } from '../../src/lib/types/commands.types';
 
 const credentials = {
-  DISCORD_TOKEN: 'secret-token',
   DISCORD_CLIENT_ID: '1200000000000000000',
+  DISCORD_CLIENT_SECRET: 'client-secret',
 };
 const ping = {
   id: '1',
@@ -50,27 +50,41 @@ describe('readCommandsConfig', () => {
 
   it('[ERROR] asks for both credentials when Discord is the source and none are set', () => {
     expect(() => readCommandsConfig({ COMMANDS_SOURCE: 'discord' })).toThrow(
-      'COMMANDS_SOURCE is "discord" but DISCORD_TOKEN and DISCORD_CLIENT_ID are missing',
+      'COMMANDS_SOURCE is "discord" but DISCORD_CLIENT_ID and DISCORD_CLIENT_SECRET are missing',
     );
   });
 
-  it('[ERROR] treats a blank token as missing', () => {
+  it('[ERROR] treats a blank client secret as missing', () => {
     expect(() =>
       readCommandsConfig({
         ...credentials,
         COMMANDS_SOURCE: 'discord',
-        DISCORD_TOKEN: '  ',
+        DISCORD_CLIENT_SECRET: '  ',
       }),
-    ).toThrow('COMMANDS_SOURCE is "discord" but DISCORD_TOKEN is missing');
+    ).toThrow(
+      'COMMANDS_SOURCE is "discord" but DISCORD_CLIENT_SECRET is missing',
+    );
   });
 
-  it('[ERROR] asks for the application ID when only the token is set', () => {
+  it('[ERROR] asks for the application ID when only the client secret is set', () => {
     expect(() =>
       readCommandsConfig({
         COMMANDS_SOURCE: 'discord',
-        DISCORD_TOKEN: 'secret-token',
+        DISCORD_CLIENT_SECRET: 'client-secret',
       }),
     ).toThrow('COMMANDS_SOURCE is "discord" but DISCORD_CLIENT_ID is missing');
+  });
+
+  it('[ERROR] does not accept the bot token in place of the client secret', () => {
+    expect(() =>
+      readCommandsConfig({
+        COMMANDS_SOURCE: 'discord',
+        DISCORD_TOKEN: 'bot-token',
+        DISCORD_CLIENT_ID: '1200000000000000000',
+      }),
+    ).toThrow(
+      'COMMANDS_SOURCE is "discord" but DISCORD_CLIENT_SECRET is missing',
+    );
   });
 
   it('[SUCCESS] uses the fixture when no source is set, even with credentials', () => {
@@ -83,14 +97,14 @@ describe('readCommandsConfig', () => {
     expect(
       readCommandsConfig({
         COMMANDS_SOURCE: 'discord',
-        DISCORD_TOKEN: ' secret-token ',
-        DISCORD_CLIENT_ID: '1200000000000000000',
+        DISCORD_CLIENT_ID: ' 1200000000000000000 ',
+        DISCORD_CLIENT_SECRET: ' client-secret ',
       }),
     ).toEqual({
       source: CommandsSource.Discord,
       credentials: {
-        token: 'secret-token',
         applicationId: '1200000000000000000',
+        clientSecret: 'client-secret',
       },
     });
   });
@@ -131,19 +145,28 @@ describe('loadCommands', () => {
 
     await expect(
       loadCommands({ COMMANDS_SOURCE: 'discord' }, fetchFn),
-    ).rejects.toThrow('DISCORD_TOKEN and DISCORD_CLIENT_ID are missing');
+    ).rejects.toThrow(
+      'DISCORD_CLIENT_ID and DISCORD_CLIENT_SECRET are missing',
+    );
     expect(fetchFn).not.toHaveBeenCalled();
   });
 
   it('[SUCCESS] reads from Discord when it is the source', async () => {
     const fetchFn = vi
       .fn<typeof fetch>()
-      .mockResolvedValue(new Response(JSON.stringify([ping]), { status: 200 }));
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ access_token: 'bearer-token' }), {
+          status: 200,
+        }),
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify([ping]), { status: 200 }),
+      );
 
     await expect(
       loadCommands({ ...credentials, COMMANDS_SOURCE: 'discord' }, fetchFn),
     ).resolves.toEqual([ping]);
-    expect(fetchFn).toHaveBeenCalledOnce();
+    expect(fetchFn).toHaveBeenCalledTimes(2);
   });
 
   it('[SUCCESS] reads the fixture by default without calling Discord', async () => {

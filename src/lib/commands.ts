@@ -20,7 +20,7 @@ function isCommandsSource(value: string): value is CommandsSource {
 /**
  * Works out where to read the commands from, out of the environment.
  *
- * @param env - The environment variables (`COMMANDS_SOURCE`, `DISCORD_TOKEN`, `DISCORD_CLIENT_ID`).
+ * @param env - The environment variables (`COMMANDS_SOURCE`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`).
  * @returns The source, with the credentials when it is Discord.
  * @throws Error when `COMMANDS_SOURCE` is unknown, or it is `discord` and a credential is missing.
  */
@@ -37,14 +37,14 @@ export function readCommandsConfig(env: NodeJS.ProcessEnv): CommandsConfig {
     return { source: CommandsSource.Fixture };
   }
 
-  const token = env['DISCORD_TOKEN']?.trim();
   const applicationId = env['DISCORD_CLIENT_ID']?.trim();
+  const clientSecret = env['DISCORD_CLIENT_SECRET']?.trim();
   const missing = [
-    token ? undefined : 'DISCORD_TOKEN',
     applicationId ? undefined : 'DISCORD_CLIENT_ID',
+    clientSecret ? undefined : 'DISCORD_CLIENT_SECRET',
   ].filter(name => name !== undefined);
 
-  if (!token || !applicationId) {
+  if (!applicationId || !clientSecret) {
     throw new Error(
       `COMMANDS_SOURCE is "${CommandsSource.Discord}" but ${missing.join(' and ')} ${missing.length > 1 ? 'are' : 'is'} missing`,
     );
@@ -52,7 +52,7 @@ export function readCommandsConfig(env: NodeJS.ProcessEnv): CommandsConfig {
 
   return {
     source: CommandsSource.Discord,
-    credentials: { token, applicationId },
+    credentials: { applicationId, clientSecret },
   };
 }
 

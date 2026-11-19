@@ -38,15 +38,32 @@ jobs:
 
       - name: Fetch the commands registered in Discord
         env:
-          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
           DISCORD_CLIENT_ID: ${{ secrets.DISCORD_CLIENT_ID }}
+          DISCORD_CLIENT_SECRET: ${{ secrets.DISCORD_CLIENT_SECRET }}
         run: |
-          curl --fail-with-body --silent --show-error --proto '=https' \
-            --retry 3 --max-time 30 \
-            --header "Authorization: Bot ${DISCORD_TOKEN}" \
-            --header 'User-Agent: DiscordBot (https://quiltro.hpaez.dev, 1.0.0)' \
-            --output tests/fixtures/commands.json \
-            "https://discord.com/api/v10/applications/${DISCORD_CLIENT_ID}/commands"
+          basic=$(printf '%s:%s' "$DISCORD_CLIENT_ID" "$DISCORD_CLIENT_SECRET" | base64 -w0)
+          echo "::add-mask::$basic"
+          access_token=$(
+            printf 'header = "Authorization: Basic %s"\n' "$basic" \
+              | curl --config - --fail-with-body --silent --show-error --proto '=https' \
+                --retry 3 --max-time 30 \
+                --header 'User-Agent: DiscordBot (https://quiltro.hpaez.dev, 1.0.0)' \
+                --data-urlencode 'grant_type=client_credentials' \
+                --data-urlencode 'scope=applications.commands.update' \
+                'https://discord.com/api/v10/oauth2/token' \
+              | jq -r '.access_token // empty'
+          )
+          if [ -z "$access_token" ]; then
+            echo "Discord gave no access token. Check the DISCORD_CLIENT_ID and DISCORD_CLIENT_SECRET secrets."
+            exit 1
+          fi
+          echo "::add-mask::$access_token"
+          printf 'header = "Authorization: Bearer %s"\n' "$access_token" \
+            | curl --config - --fail-with-body --silent --show-error --proto '=https' \
+              --retry 3 --max-time 30 \
+              --header 'User-Agent: DiscordBot (https://quiltro.hpaez.dev, 1.0.0)' \
+              --output tests/fixtures/commands.json \
+              "https://discord.com/api/v10/applications/${DISCORD_CLIENT_ID}/commands"
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
