@@ -4,7 +4,7 @@ import type { DiscordCommand, DiscordCredentials } from './types/discord.types';
 import { DiscordCommandType } from './types/discord.types';
 
 const DISCORD_API_URL = 'https://discord.com/api/v10';
-const USER_AGENT = 'DiscordBot (https://jarvis.hpaez.dev, 1.0.0)';
+const USER_AGENT = 'DiscordBot (https://quiltro.hpaez.dev, 1.0.0)';
 
 /**
  * Validates a list of commands as Discord returns it and keeps only the slash commands.

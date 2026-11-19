@@ -720,7 +720,7 @@
     "id": "1300000000000000016",
     "type": 1,
     "name": "ping",
-    "description": "Checks that Jarvis is alive: replies with a random joke, the latency and sometimes a gif",
+    "description": "Checks that Quiltro is alive: replies with a random joke, the latency and sometimes a gif",
     "options": []
   },
   {

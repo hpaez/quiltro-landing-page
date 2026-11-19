@@ -1,7 +1,7 @@
 {
-  "name": "jarvis-landing-page",
+  "name": "quiltro-landing-page",
   "version": "1.0.0",
-  "description": "Landing page for Jarvis, a private multipurpose Discord bot: what it does and the full list of its slash commands.",
+  "description": "Landing page for Quiltro, a private multipurpose Discord bot: what it does and the full list of its slash commands.",
   "author": {
     "email": "hugopaezjimenez@gmail.com",
     "name": "Hugo Páez"
@@ -9,10 +9,10 @@
   "license": "MIT",
   "private": true,
   "type": "module",
-  "homepage": "https://jarvis.hpaez.dev",
+  "homepage": "https://quiltro.hpaez.dev",
   "repository": {
     "type": "git",
-    "url": "https://github.com/hpaez/jarvis-landing-page.git"
+    "url": "https://github.com/hpaez/quiltro-landing-page.git"
   },
   "scripts": {
     "dev": "astro dev",
@@ -30,10 +30,6 @@
     "test:e2e": "playwright test",
     "deploy": "wrangler deploy",
     "preview:worker": "wrangler dev --port 4321"
-  },
-  "overrides": {
-    "minimatch": "^11.0.1",
-    "fflate": "0.7.5"
   },
   "engines": {
     "node": ">=26.13.0"

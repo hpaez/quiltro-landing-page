@@ -8,7 +8,7 @@ import { DiscordOptionType } from '../../src/lib/types/discord.types';
 const ping: DiscordCommand = {
   id: '1',
   name: 'ping',
-  description: 'Checks that Jarvis is alive',
+  description: 'Checks that Quiltro is alive',
 };
 
 const earthquake: DiscordCommand = {
@@ -174,12 +174,12 @@ describe('buildCatalog', () => {
     expect(utilities?.commands).toEqual([
       {
         name: 'ping',
-        description: 'Checks that Jarvis is alive',
+        description: 'Checks that Quiltro is alive',
         entries: [
           {
             id: 'ping',
             usage: '/ping',
-            description: 'Checks that Jarvis is alive',
+            description: 'Checks that Quiltro is alive',
             arguments: [],
           },
         ],

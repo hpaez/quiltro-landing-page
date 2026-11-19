@@ -44,7 +44,7 @@ jobs:
           curl --fail-with-body --silent --show-error --proto '=https' \
             --retry 3 --max-time 30 \
             --header "Authorization: Bot ${DISCORD_TOKEN}" \
-            --header 'User-Agent: DiscordBot (https://jarvis.hpaez.dev, 1.0.0)' \
+            --header 'User-Agent: DiscordBot (https://quiltro.hpaez.dev, 1.0.0)' \
             --output tests/fixtures/commands.json \
             "https://discord.com/api/v10/applications/${DISCORD_CLIENT_ID}/commands"
 
@@ -72,5 +72,5 @@ jobs:
           {
             echo "### Deployed"
             echo
-            echo "https://jarvis.hpaez.dev ($GITHUB_EVENT_NAME, ${GITHUB_SHA::7})"
+            echo "https://quiltro.hpaez.dev ($GITHUB_EVENT_NAME, ${GITHUB_SHA::7})"
           } >> "$GITHUB_STEP_SUMMARY"

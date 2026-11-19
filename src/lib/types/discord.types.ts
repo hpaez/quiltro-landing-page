@@ -65,6 +65,6 @@ export interface DiscordCommand {
 export interface DiscordCredentials {
   /** Token of the bot. */
   token: string;
-  /** ID of the Discord application (`DISCORD_CLIENT_ID` in jarvis-bot). */
+  /** ID of the Discord application (`DISCORD_CLIENT_ID` in quiltro-bot). */
   applicationId: string;
 }
