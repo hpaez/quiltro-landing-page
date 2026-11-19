@@ -2,7 +2,7 @@
 
 # 🐕 Quiltro — landing page
 
-**What Quiltro is, how to add it to Discord and every slash command it has, at [quiltro.hpaez.dev](https://quiltro.hpaez.dev)**
+**What Quiltro is, how to add it to Discord and every slash command it has, at [jarvis.hpaez.dev](https://jarvis.hpaez.dev)**
 
 [![Quality Checks](https://github.com/hpaez/quiltro-landing-page/actions/workflows/quality-checks.yml/badge.svg)](https://github.com/hpaez/quiltro-landing-page/actions/workflows/quality-checks.yml)
 ![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
@@ -13,7 +13,7 @@
 
 ---
 
-A static site built with [Astro](https://astro.build). It has no backend: the command list is read from Discord at build time, from the commands [quiltro-bot](https://github.com/hpaez/quiltro-bot) already registered.
+A static site built with [Astro](https://astro.build). It has no backend: the command list is read from Discord at build time, from the commands [jarvis-bot](https://github.com/hpaez/jarvis-bot) already registered. The bot is called Quiltro; the repositories and the domain keep the old name for now.
 
 ## 🚀 Getting started
 
