@@ -54,15 +54,6 @@ export const externalServices: ExternalService[] = [
     },
   },
   {
-    name: 'Google Gemini',
-    url: 'https://ai.google.dev',
-    commands: ['ask'],
-    receives: {
-      es: 'El texto de tu pregunta. Ver la sección sobre /ask.',
-      en: 'The text of your question. See the section about /ask.',
-    },
-  },
-  {
     name: 'HenrikDev Systems',
     url: 'https://docs.henrikdev.xyz',
     commands: ['valorant'],

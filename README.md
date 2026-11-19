@@ -64,7 +64,9 @@ Tests live in `tests/`, mirroring `src/`. The browser tests in `tests/e2e/` run 
 
 ## ⚖️ Legal pages
 
-The terms of service and the privacy policy live at `/terminos` and `/privacidad`, and in English at `/en/terms` and `/en/privacy`; the Discord Developer Portal links to them. The contact address, the update date and the table of external services the bot calls come from `src/data/legal.ts`.
+The terms of service and the privacy policy live at `/terms-of-service` and `/privacy-policy`; the Discord Developer Portal links to them. Each page holds both languages: the text of each one is in `src/components/legal/` (`*Es.astro`, `*En.astro`), and the shared labels are in `src/data/ui.ts`. The contact address, the update date and the table of external services the bot calls come from `src/data/legal.ts`.
+
+The page opens in the language the visitor chose before, or else in the first language of the browser that the site has (English when there is none). `/locale-init.js` picks it in the `<head>`, before the page paints; it is a file and not an inline script because the Content Security Policy allows none. The Español/English switch changes the language without loading the page again and keeps the choice in `localStorage`. Without JavaScript the pages show in English.
 
 When a command is added to the bot or starts calling a new service, add it to `externalServices` (or to `localCommands` when it sends nothing the user types to anyone): a test fails when a command of the fixture is missing from the privacy policy. Change `lastUpdated` whenever the content of the pages changes.
 

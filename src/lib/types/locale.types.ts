@@ -1,4 +1,4 @@
-/** Language of a page of the site. */
+/** Language of the site. */
 export enum Locale {
   Es = 'es',
   En = 'en',
@@ -12,40 +12,42 @@ export interface LocalizedText {
   en: string;
 }
 
-/** Texts of the parts every page shares, in one language. */
+/** Texts of the parts every page shares. */
 export interface UiText {
-  /** Value of the `lang` attribute of the page. */
-  htmlLang: string;
-  /** Open Graph locale (`es_CL`). */
-  ogLocale: string;
   /** Text of the link that skips to the content. */
-  skipToContent: string;
+  skipToContent: LocalizedText;
   /** Accessible name of the main navigation. */
-  mainNavigation: string;
+  mainNavigation: LocalizedText;
   /** Link to the list of commands. */
-  commands: string;
+  commands: LocalizedText;
+  /** Accessible name of the language switch. */
+  language: LocalizedText;
   /** Accessible name of the footer navigation. */
-  legalNavigation: string;
+  legalNavigation: LocalizedText;
   /** Link to the terms of service. */
-  terms: string;
+  terms: LocalizedText;
   /** Link to the privacy policy. */
-  privacy: string;
+  privacy: LocalizedText;
   /** Short line about the bot in the footer. */
-  footerNote: string;
+  footerNote: LocalizedText;
+  /** Label before the date a legal document last changed. */
+  lastUpdated: LocalizedText;
 }
 
-/** The same page in another language. */
-export interface AlternatePage {
-  /** Language of the other page. */
-  locale: Locale;
-  /** Path of the other page (`/en/privacy`). */
-  href: string;
-}
-
-/** Paths of the legal pages in one language. */
+/** Paths of the legal documents. */
 export interface LegalPaths {
   /** Path of the terms of service. */
   terms: string;
   /** Path of the privacy policy. */
   privacy: string;
+}
+
+/** What the browser needs to pick the language of a page. */
+export interface LocaleSettings {
+  /** Key of `localStorage` that keeps the language the person chose. */
+  storageKey: string;
+  /** Languages the page is written in. */
+  supported: string[];
+  /** Language when neither the person nor the browser picks one of `supported`. */
+  fallback: string;
 }

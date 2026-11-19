@@ -1,86 +1,122 @@
 import { expect, test } from '@playwright/test';
 
-const PAGES = [
+const DOCUMENTS = [
   {
-    path: '/terminos',
-    lang: 'es',
-    title: 'Términos de servicio',
-    other: '/en/terms',
+    path: '/terms-of-service',
+    es: 'Términos de servicio',
+    en: 'Terms of Service',
   },
   {
-    path: '/privacidad',
-    lang: 'es',
-    title: 'Política de privacidad',
-    other: '/en/privacy',
-  },
-  {
-    path: '/en/terms',
-    lang: 'en',
-    title: 'Terms of Service',
-    other: '/terminos',
-  },
-  {
-    path: '/en/privacy',
-    lang: 'en',
-    title: 'Privacy Policy',
-    other: '/privacidad',
+    path: '/privacy-policy',
+    es: 'Política de privacidad',
+    en: 'Privacy Policy',
   },
 ];
 
-test.describe('legal pages', () => {
-  for (const legal of PAGES) {
-    test(`[ERROR] ${legal.path} does not scroll sideways at 320 px`, async ({
-      page,
-    }) => {
+for (const document of DOCUMENTS) {
+  test.describe(`${document.path} with a browser in Spanish`, () => {
+    test.use({ locale: 'es-CL' });
+
+    test(`[ERROR] does not scroll sideways at 320 px`, async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 900 });
-      await page.goto(legal.path);
+      await page.goto(document.path);
 
       const overflow = await page.evaluate(
         () =>
-          document.documentElement.scrollWidth -
-          document.documentElement.clientWidth,
+          window.document.documentElement.scrollWidth -
+          window.document.documentElement.clientWidth,
       );
 
       expect(overflow).toBe(0);
     });
 
-    test(`[SUCCESS] ${legal.path} is in its language and links to the other one`, async ({
+    test('[SUCCESS] opens in Spanish', async ({ page }) => {
+      await page.goto(document.path);
+
+      await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+      await expect(page).toHaveTitle(`${document.es} · Jarvis`);
+      await expect(
+        page.getByRole('heading', { level: 1, name: document.es }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole('heading', { level: 1, name: document.en }),
+      ).toBeHidden();
+      await expect(
+        page.getByRole('button', { name: 'Español' }),
+      ).toHaveAttribute('aria-pressed', 'true');
+    });
+
+    test('[SUCCESS] switches to English without leaving the page, and remembers it', async ({
       page,
     }) => {
-      await page.goto(legal.path);
+      await page.goto(document.path);
 
-      await expect(page.locator('html')).toHaveAttribute('lang', legal.lang);
+      await page.getByRole('button', { name: 'English' }).click();
+
+      await expect(page).toHaveURL(new RegExp(`${document.path}$`));
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+      await expect(page).toHaveTitle(`${document.en} · Jarvis`);
       await expect(
-        page.getByRole('heading', { level: 1, name: legal.title }),
+        page.getByRole('heading', { level: 1, name: document.en }),
       ).toBeVisible();
       await expect(
-        page.locator(`link[rel="alternate"][href$="${legal.other}"]`),
-      ).toHaveCount(1);
-      await expect(page.locator(`main a[href="${legal.other}"]`)).toBeVisible();
+        page.getByRole('navigation', { name: 'Legal documents' }),
+      ).toBeVisible();
+
+      await page.reload();
+
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    });
+  });
+
+  test.describe(`${document.path} with a browser in another language`, () => {
+    test.use({ locale: 'fr-FR' });
+
+    test('[SUCCESS] opens in English', async ({ page }) => {
+      await page.goto(document.path);
+
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en');
       await expect(
-        page.locator('a[href="mailto:contacto@hpaez.dev"]').first(),
+        page.getByRole('heading', { level: 1, name: document.en }),
+      ).toBeVisible();
+      await expect(
+        page.locator('a[href="mailto:contacto@hpaez.dev"]:visible').first(),
       ).toBeVisible();
     });
-  }
+  });
+}
 
-  test('[SUCCESS] the footer of the home page links to both documents', async ({
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false, locale: 'es-CL' });
+
+  test('[ERROR] shows the documents in English and hides the switch', async ({
     page,
   }) => {
-    await page.goto('/');
-    const footer = page.getByRole('contentinfo');
+    await page.goto('/privacy-policy');
 
-    await footer.getByRole('link', { name: 'Términos de servicio' }).click();
-    await expect(page).toHaveURL(/\/terminos$/);
-
-    await page
-      .getByRole('contentinfo')
-      .getByRole('link', { name: 'Política de privacidad' })
-      .click();
-    await expect(page).toHaveURL(/\/privacidad$/);
     await expect(
-      page
-        .getByRole('contentinfo')
-        .getByRole('link', { name: 'Política de privacidad' }),
-    ).toHaveAttribute('aria-current', 'page');
+      page.getByRole('heading', { level: 1, name: 'Privacy Policy' }),
+    ).toBeVisible();
+    await expect(page.getByRole('button', { name: 'English' })).toBeHidden();
   });
+});
+
+test('[SUCCESS] the footer of the home page links to both documents', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const footer = page.getByRole('contentinfo');
+
+  await footer.getByRole('link', { name: 'Términos de servicio' }).click();
+  await expect(page).toHaveURL(/\/terms-of-service$/);
+
+  await page
+    .getByRole('contentinfo')
+    .getByRole('link', { name: /Política de privacidad|Privacy Policy/ })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/\/privacy-policy$/);
+  await expect(
+    page.getByRole('contentinfo').locator('a[aria-current="page"]'),
+  ).toHaveAttribute('href', '/privacy-policy');
 });

@@ -1,0 +1,80 @@
+---
+import { ui } from '../data/ui';
+import { LOCALE_NAMES, localeSettings } from '../lib/locale';
+import type { Locale } from '../lib/types/locale.types';
+
+/** Props of the buttons that change the language of the page. */
+interface Props {
+  /** Languages the page is written in. */
+  locales: Locale[];
+}
+
+const { locales } = Astro.props;
+const fallback = localeSettings.fallback as Locale;
+---
+
+<div
+  class="locale-switch"
+  role="group"
+  aria-label={ui.language[fallback]}
+  data-aria-label-es={ui.language.es}
+  data-aria-label-en={ui.language.en}
+  data-locale-switch
+  hidden
+>
+  {locales.map(locale => (
+    <button
+      type="button"
+      lang={locale}
+      data-locale-option={locale}
+      aria-pressed={locale === fallback ? 'true' : 'false'}
+    >
+      {LOCALE_NAMES[locale]}
+    </button>
+  ))}
+</div>
+
+<script>
+  import { localeSettings } from '../lib/locale';
+  import { setupLocaleSwitch } from '../scripts/locale';
+
+  setupLocaleSwitch(document, localeSettings);
+</script>
+
+<style>
+  .locale-switch {
+    display: inline-flex;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    overflow: hidden;
+  }
+
+  button {
+    padding: var(--space-1) var(--space-3);
+    border: 0;
+    background: transparent;
+    color: var(--color-text-muted);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+  }
+
+  button + button {
+    border-left: 1px solid var(--color-border);
+  }
+
+  button:hover {
+    color: var(--color-text);
+  }
+
+  button[aria-pressed='true'] {
+    background: var(--color-surface-inverse);
+    color: var(--color-text-inverse);
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+</style>

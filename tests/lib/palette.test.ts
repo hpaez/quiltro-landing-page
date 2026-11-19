@@ -19,7 +19,7 @@ const catalog: CatalogSection[] = [
   {
     category: Category.Music,
     title: 'Música',
-    anchor: 'musica',
+    anchor: 'category-music',
     commands: [
       {
         name: 'music',
@@ -38,7 +38,7 @@ const catalog: CatalogSection[] = [
   {
     category: Category.Chile,
     title: 'Chile',
-    anchor: 'chile',
+    anchor: 'category-chile',
     commands: [
       {
         name: 'weather',
@@ -67,7 +67,7 @@ const catalog: CatalogSection[] = [
   {
     category: Category.Utilities,
     title: 'Utilidades',
-    anchor: 'utilidades',
+    anchor: 'category-utilities',
     commands: [
       {
         name: 'status',
@@ -162,7 +162,7 @@ describe('filterEntries', () => {
         {
           category: Category.Utilities,
           title: 'Utilidades',
-          anchor: 'utilidades',
+          anchor: 'category-utilities',
           commands: [
             {
               name: 'ping',

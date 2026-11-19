@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { externalServices, legalInfo } from '../../src/data/legal';
 import { legalPaths, ui } from '../../src/data/ui';
 import { readFixtureCommands } from '../../src/lib/commands';
+import type { LocalizedText } from '../../src/lib/types/locale.types';
 import { Locale } from '../../src/lib/types/locale.types';
 
 describe('legal data', () => {
@@ -55,11 +56,21 @@ describe('legal data', () => {
     ).toBe(legalInfo.lastUpdated);
   });
 
-  it('[SUCCESS] has the texts and legal paths of every language', () => {
-    for (const locale of Object.values(Locale)) {
-      expect(ui[locale].htmlLang).toBe(locale);
-      expect(legalPaths[locale].terms).toMatch(/^\//);
-      expect(legalPaths[locale].privacy).toMatch(/^\//);
-    }
+  it('[SUCCESS] has every shared text in every language', () => {
+    const texts = Object.entries(ui) as [string, LocalizedText][];
+    const missing = texts.flatMap(([key, text]) =>
+      Object.values(Locale)
+        .filter(locale => !text[locale].trim())
+        .map(locale => `${key}.${locale}`),
+    );
+
+    expect(missing).toEqual([]);
+  });
+
+  it('[SUCCESS] serves the documents at English paths', () => {
+    expect(legalPaths).toEqual({
+      terms: '/terms-of-service',
+      privacy: '/privacy-policy',
+    });
   });
 });

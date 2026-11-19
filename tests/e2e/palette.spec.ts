@@ -83,6 +83,6 @@ test.describe('without JavaScript', () => {
     await page.goto('/');
 
     await expect(page.getByText('Sonando ahora')).toBeVisible();
-    await expect(page.locator('#comandos [data-entry]')).toHaveCount(52);
+    await expect(page.locator('#commands [data-entry]')).toHaveCount(51);
   });
 });

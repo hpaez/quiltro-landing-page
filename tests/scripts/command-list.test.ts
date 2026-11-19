@@ -21,7 +21,7 @@ function renderList(): HTMLElement {
         <span data-list-status></span>
       </div>
       <p data-list-empty hidden></p>
-      <section id="musica" data-category-block>
+      <section id="category-music" data-category-block>
         <article id="music" data-command-block>
           <ul>
             ${entry('music-play', 'music', '/music play <query>', 'music play <query> play a song musica')}
@@ -29,7 +29,7 @@ function renderList(): HTMLElement {
           </ul>
         </article>
       </section>
-      <section id="chile" data-category-block>
+      <section id="category-chile" data-category-block>
         <article id="weather" data-command-block>
           ${entry('weather', 'weather', '/weather <search>', 'weather <search> weather of a city chile')}
         </article>
@@ -129,7 +129,7 @@ describe('setupCommandList', () => {
 
     expect(list.entries()).toEqual(['fuel']);
     expect(list.commands()).toEqual(['fuel']);
-    expect(list.categories()).toEqual(['chile']);
+    expect(list.categories()).toEqual(['category-chile']);
     expect(list.status.textContent).toBe('1 resultado');
     expect(list.empty.hidden).toBe(true);
   });

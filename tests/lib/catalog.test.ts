@@ -89,25 +89,25 @@ const definitions: CategoryDefinition[] = [
   {
     category: Category.Music,
     title: 'Música',
-    anchor: 'musica',
+    anchor: 'category-music',
     commands: ['music'],
   },
   {
     category: Category.Chile,
     title: 'Chile',
-    anchor: 'chile',
+    anchor: 'category-chile',
     commands: ['earthquake', 'teleton'],
   },
   {
     category: Category.Games,
     title: 'Juegos',
-    anchor: 'juegos',
+    anchor: 'category-games',
     commands: ['valorant'],
   },
   {
     category: Category.Utilities,
     title: 'Utilidades',
-    anchor: 'utilidades',
+    anchor: 'category-utilities',
     commands: ['ping'],
   },
 ];
@@ -131,7 +131,7 @@ describe('buildCatalog', () => {
       {
         category: Category.Deals,
         title: 'Ofertas',
-        anchor: 'ofertas',
+        anchor: 'category-deals',
         commands: ['ping', 'music'],
       },
     ];
@@ -147,9 +147,9 @@ describe('buildCatalog', () => {
     expect(
       catalog.map(section => [section.category, section.title, section.anchor]),
     ).toEqual([
-      [Category.Music, 'Música', 'musica'],
-      [Category.Chile, 'Chile', 'chile'],
-      [Category.Utilities, 'Utilidades', 'utilidades'],
+      [Category.Music, 'Música', 'category-music'],
+      [Category.Chile, 'Chile', 'category-chile'],
+      [Category.Utilities, 'Utilidades', 'category-utilities'],
     ]);
   });
 

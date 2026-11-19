@@ -5,13 +5,13 @@ export const categories: CategoryDefinition[] = [
   {
     category: Category.Music,
     title: 'Música',
-    anchor: 'musica',
+    anchor: 'category-music',
     commands: ['music', 'playlist'],
   },
   {
     category: Category.Games,
     title: 'Juegos',
-    anchor: 'juegos',
+    anchor: 'category-games',
     commands: [
       'valorant',
       'cs2',
@@ -24,13 +24,13 @@ export const categories: CategoryDefinition[] = [
   {
     category: Category.Deals,
     title: 'Ofertas y entretenimiento',
-    anchor: 'ofertas',
+    anchor: 'category-deals',
     commands: ['deals', 'steam', 'freegames', 'justwatch', 'solotodo'],
   },
   {
     category: Category.Chile,
     title: 'Chile',
-    anchor: 'chile',
+    anchor: 'category-chile',
     commands: [
       'rates',
       'fuel',
@@ -45,16 +45,7 @@ export const categories: CategoryDefinition[] = [
   {
     category: Category.Utilities,
     title: 'Utilidades',
-    anchor: 'utilidades',
-    commands: [
-      'status',
-      'domain',
-      'stock',
-      'crypto',
-      'card',
-      'ask',
-      'poll',
-      'ping',
-    ],
+    anchor: 'category-utilities',
+    commands: ['status', 'domain', 'stock', 'crypto', 'card', 'poll', 'ping'],
   },
 ];

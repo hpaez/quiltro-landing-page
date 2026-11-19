@@ -13,6 +13,9 @@ export default defineConfig({
     syntaxHighlight: false,
   },
   vite: {
+    build: {
+      assetsInlineLimit: 0,
+    },
     ssr: {
       external: ['satori', '@resvg/resvg-js'],
     },

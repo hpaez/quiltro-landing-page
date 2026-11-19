@@ -1,17 +1,29 @@
 ---
 import { ui } from '../data/ui';
+import { localeSettings } from '../lib/locale';
 import { toPublicPath } from '../lib/public-path';
 import { Locale } from '../lib/types/locale.types';
+import LocaleSwitch from './LocaleSwitch.astro';
+import Translated from './Translated.astro';
 
 /** Props of the header every page shares. */
 interface Props {
-  /** Language of the page. */
-  locale?: Locale;
+  /** Languages the page is written in. */
+  locales: Locale[];
 }
 
-const { locale = Locale.Es } = Astro.props;
-const text = ui[locale];
+const { locales } = Astro.props;
+const translated = locales.length > 1;
+const locale = translated
+  ? (localeSettings.fallback as Locale)
+  : (locales[0] ?? Locale.Es);
 const isHome = toPublicPath(Astro.url.pathname) === '/';
+const navLabels = translated
+  ? {
+      'data-aria-label-es': ui.mainNavigation.es,
+      'data-aria-label-en': ui.mainNavigation.en,
+    }
+  : {};
 ---
 
 <header class="site-header">
@@ -22,9 +34,14 @@ const isHome = toPublicPath(Astro.url.pathname) === '/';
       </span>
       jarvis
     </a>
-    <nav aria-label={text.mainNavigation}>
-      <a href="/#comandos">{text.commands}</a>
-    </nav>
+    <div class="actions">
+      <nav aria-label={ui.mainNavigation[locale]} {...navLabels}>
+        <a href="/#commands">
+          <Translated text={ui.commands} locales={locales} />
+        </a>
+      </nav>
+      {translated && <LocaleSwitch locales={locales} />}
+    </div>
   </div>
 </header>
 
@@ -35,12 +52,20 @@ const isHome = toPublicPath(Astro.url.pathname) === '/';
 
   .inner {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-4);
+    gap: var(--space-3) var(--space-4);
     max-width: var(--page-width);
     margin-inline: auto;
     padding: var(--space-4) var(--page-gutter);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
   }
 
   .wordmark {

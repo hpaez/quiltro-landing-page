@@ -1,56 +1,46 @@
 ---
+import Translated from '../components/Translated.astro';
 import { legalInfo } from '../data/legal';
+import { ui } from '../data/ui';
 import { formatLongDate } from '../lib/format-date';
-import type { AlternatePage } from '../lib/types/locale.types';
+import type { LocalizedText } from '../lib/types/locale.types';
 import { Locale } from '../lib/types/locale.types';
 import Base from './Base.astro';
 
 /** Props of the layout of the terms of service and the privacy policy. */
 interface Props {
-  /** Title of the document. */
-  title: string;
+  /** Title of the document, in every language. */
+  title: LocalizedText;
   /** Meta description of the page. */
   description: string;
-  /** Language of the page. */
-  locale: Locale;
-  /** The same document in the other language. */
-  alternate: AlternatePage;
 }
 
-const { title, description, locale, alternate } = Astro.props;
-const updated = formatLongDate(legalInfo.lastUpdated, locale);
-const labels =
-  locale === Locale.Es
-    ? { updated: 'Última actualización', other: 'Read in English' }
-    : { updated: 'Last updated', other: 'Leer en español' };
+const { title, description } = Astro.props;
+const locales = Object.values(Locale);
+const updated: LocalizedText = {
+  es: formatLongDate(legalInfo.lastUpdated, Locale.Es),
+  en: formatLongDate(legalInfo.lastUpdated, Locale.En),
+};
 ---
 
-<Base
-  title={title}
-  description={description}
-  locale={locale}
-  alternate={alternate}
->
+<Base title={title} description={description} locales={locales}>
   <article class="legal">
     <header class="legal-head">
-      <h1>{title}</h1>
+      <h1>
+        <Translated text={title} locales={locales} />
+      </h1>
       <p class="meta">
-        {labels.updated}:{' '}
-        <time datetime={legalInfo.lastUpdated}>{updated}</time>
-      </p>
-      <p class="meta">
-        <a
-          href={alternate.href}
-          hreflang={alternate.locale}
-          lang={alternate.locale}
-        >
-          {labels.other}
-        </a>
+        <Translated text={ui.lastUpdated} locales={locales} />:{' '}
+        <time datetime={legalInfo.lastUpdated}>
+          <Translated text={updated} locales={locales} />
+        </time>
       </p>
     </header>
-    <div class="prose">
-      <slot />
-    </div>
+    {locales.map(locale => (
+      <div class="prose" lang={locale} data-i18n={locale}>
+        {locale === Locale.Es ? <slot name="es" /> : <slot name="en" />}
+      </div>
+    ))}
   </article>
 </Base>
 

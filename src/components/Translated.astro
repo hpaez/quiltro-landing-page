@@ -1,0 +1,20 @@
+---
+import type { Locale, LocalizedText } from '../lib/types/locale.types';
+
+/** Props of a short text shown in the language of the page. */
+interface Props {
+  /** The text in every language. */
+  text: LocalizedText;
+  /** Languages the page is written in; the first one when there is only one. */
+  locales: Locale[];
+}
+
+const { text, locales } = Astro.props;
+const [only] = locales;
+---
+
+{locales.length === 1 && only
+  ? text[only]
+  : locales.map(locale => (
+      <span lang={locale} data-i18n={locale} set:text={text[locale]} />
+    ))}

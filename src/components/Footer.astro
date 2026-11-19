@@ -1,41 +1,53 @@
 ---
 import { legalInfo } from '../data/legal';
 import { legalPaths, ui } from '../data/ui';
+import { localeSettings } from '../lib/locale';
 import { toPublicPath } from '../lib/public-path';
 import { Locale } from '../lib/types/locale.types';
+import Translated from './Translated.astro';
 
 /** Props of the footer every page shares. */
 interface Props {
-  /** Language of the page. */
-  locale?: Locale;
+  /** Languages the page is written in. */
+  locales: Locale[];
 }
 
-const { locale = Locale.Es } = Astro.props;
-const text = ui[locale];
-const paths = legalPaths[locale];
+const { locales } = Astro.props;
+const translated = locales.length > 1;
+const locale = translated
+  ? (localeSettings.fallback as Locale)
+  : (locales[0] ?? Locale.Es);
+const navLabels = translated
+  ? {
+      'data-aria-label-es': ui.legalNavigation.es,
+      'data-aria-label-en': ui.legalNavigation.en,
+    }
+  : {};
 const year = new Date().getFullYear();
 const current = toPublicPath(Astro.url.pathname);
 ---
 
 <footer class="site-footer">
   <div class="inner">
-    <p>{text.footerNote}</p>
-    <nav aria-label={text.legalNavigation}>
+    <p>
+      <Translated text={ui.footerNote} locales={locales} />
+    </p>
+    <nav aria-label={ui.legalNavigation[locale]} {...navLabels}>
       <ul>
         <li>
           <a
-            href={paths.terms}
-            aria-current={current === paths.terms ? 'page' : undefined}
+            href={legalPaths.terms}
+            aria-current={current === legalPaths.terms ? 'page' : undefined}
           >
-            {text.terms}
+            <Translated text={ui.terms} locales={locales} />
           </a>
         </li>
         <li>
           <a
-            href={paths.privacy}
-            aria-current={current === paths.privacy ? 'page' : undefined}
+            href={legalPaths.privacy}
+            aria-current={current === legalPaths.privacy ? 'page' : undefined}
           >
-            {text.privacy}
+            <Translated text={ui.privacy} locales={locales} />
           </a>
         </li>
       </ul>

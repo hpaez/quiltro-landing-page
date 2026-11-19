@@ -1,0 +1,126 @@
+---
+import { legalInfo } from '../../data/legal';
+import { legalPaths } from '../../data/ui';
+
+const email = legalInfo.contactEmail;
+---
+
+<p class="lead">
+  These terms are the conditions for inviting and using Jarvis, the Discord bot,
+  and this site,
+  <a href="/">jarvis.hpaez.dev</a>. Jarvis is made and run by{' '}
+  {legalInfo.operator}, in Chile.
+</p>
+
+<h2>1. Acceptance</h2>
+<p>
+  By inviting Jarvis to a server or using its commands you accept these terms
+  and the
+  <a href={legalPaths.privacy}>Privacy Policy</a>. Discord's
+  <a href="https://discord.com/terms">Terms of Service</a> and
+  <a href="https://discord.com/guidelines">Community Guidelines</a> also apply.
+  If you do not agree, do not use the bot.
+</p>
+
+<h2>2. The service</h2>
+<p>
+  Jarvis is a free bot with commands for music, games, deals, Chilean data and
+  utilities. I may add, change or remove commands, and the bot may stop being
+  available at any time: for maintenance, because of failures of its own or of
+  the services it calls, or because I decide to shut it down.
+</p>
+
+<h2>3. Who can use it</h2>
+<ul>
+  <li>
+    You must be at least the minimum age Discord requires in your country.
+  </li>
+  <li>
+    Whoever invites Jarvis to a server must be allowed to do so, and is
+    responsible for setting who can use each command in that server.
+  </li>
+</ul>
+
+<h2>4. Acceptable use</h2>
+<p>You may not use Jarvis to:</p>
+<ul>
+  <li>Break the law, Discord's terms or the rights of other people.</li>
+  <li>
+    Send commands in bulk, automate them or try to overload the bot or the
+    services it calls.
+  </li>
+  <li>
+    Try to access the bot, its server or other people's data without permission.
+  </li>
+  <li>
+    Look up bip! cards that are not yours, or type full payment card numbers in{' '}
+    <code>/card</code>.
+  </li>
+  <li>
+    Play music in a way that breaks the terms of YouTube, SoundCloud or Spotify,
+    or copyright. The music you ask for is your responsibility.
+  </li>
+</ul>
+<p>
+  If someone does not follow these terms, I may block their access to the bot or
+  remove it from a server.
+</p>
+
+<h2>5. Third-party information</h2>
+<p>
+  Jarvis's answers come from external services (listed in the
+  <a href={legalPaths.privacy}>Privacy Policy</a>) and may be incomplete,
+  outdated or wrong. They are for information only:
+</p>
+<ul>
+  <li>
+    <code>/earthquake</code> is not a warning system. In an emergency, follow
+    the official channels of SENAPRED and the Centro Sismológico Nacional.
+  </li>
+  <li>
+    Prices of fuel, products, games, stocks and currencies, and economic
+    indicators, may be out of date and are not financial advice.
+  </li>
+</ul>
+
+<h2>6. Trademarks</h2>
+<p>
+  Jarvis is not affiliated with or endorsed by Discord, Google, YouTube,
+  Spotify, SoundCloud, Riot Games, Valve, FACEIT, Blizzard, Electronic Arts,
+  Pearl Abyss, Arrowhead, Epic Games, Red Movilidad or any of the services it
+  calls. Their names, logos and images belong to their owners and are shown only
+  to identify the information.
+</p>
+
+<h2>7. Liability</h2>
+<p>
+  Jarvis is provided free of charge and "as is", with no warranty of
+  availability, accuracy or fitness for a particular purpose. To the extent the
+  law allows, I am not liable for damages that result from using the bot, from
+  it being unavailable or from the information it gives. Nothing here limits the
+  rights that Chilean law gives you and that cannot be waived.
+</p>
+
+<h2>8. Termination</h2>
+<p>
+  You can stop using Jarvis or remove it from your server at any time, and ask
+  for your data to be deleted as the Privacy Policy explains.
+</p>
+
+<h2>9. Changes to these terms</h2>
+<p>
+  If these terms change, I will publish the new version on this page with its
+  update date. If you keep using Jarvis after a change, you accept the new
+  terms.
+</p>
+
+<h2>10. Governing law</h2>
+<p>
+  These terms are governed by the laws of Chile, and any dispute will be settled
+  by Chilean courts.
+</p>
+
+<h2>11. Contact</h2>
+<p>
+  {legalInfo.operator}: <a href={`mailto:${email}`}>{email}</a>.
+</p>
