@@ -61,5 +61,5 @@ description = "Audit production dependencies only for known vulnerabilities (nee
 run = "npm run audit:prod"
 
 [tasks.fixture-update]
-description = "Save the commands Discord has now in tests/fixtures/commands.json (needs DISCORD_TOKEN and DISCORD_CLIENT_ID in .env)"
+description = "Save the commands Discord has now in tests/fixtures/commands.json (needs DISCORD_CLIENT_ID and DISCORD_CLIENT_SECRET in .env)"
 run = "npm run fixture:update"

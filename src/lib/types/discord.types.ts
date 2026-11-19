@@ -61,10 +61,20 @@ export interface DiscordCommand {
   options?: DiscordCommandOption[];
 }
 
-/** What the site needs to read the commands of the bot from Discord. */
+/**
+ * What the site needs to read the commands of the bot from Discord: the OAuth2
+ * credentials of the application, not the token of the bot, which would give
+ * full control of the bot.
+ */
 export interface DiscordCredentials {
-  /** Token of the bot. */
-  token: string;
   /** ID of the Discord application (`DISCORD_CLIENT_ID` in quiltro-bot). */
   applicationId: string;
+  /** OAuth2 client secret of the application. */
+  clientSecret: string;
+}
+
+/** The part of the answer of `POST /oauth2/token` the site uses. */
+export interface DiscordAccessToken {
+  /** Bearer token for the owner of the application. */
+  access_token: string;
 }

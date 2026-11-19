@@ -9,9 +9,10 @@ import {
 } from '../../src/lib/types/discord.types';
 
 const credentials = {
-  token: 'secret-token',
   applicationId: '1200000000000000000',
+  clientSecret: 'client-secret',
 };
+const ACCESS_TOKEN = 'bearer-token';
 
 const ping = {
   id: '1',
@@ -51,15 +52,29 @@ const music = {
   ],
 };
 
-/** Builds a fetch that answers with `body` and `status`. */
+/** Builds a response with `body` and `status`. */
+const response = (body: unknown, status = 200): Response =>
+  new Response(JSON.stringify(body), {
+    status,
+    statusText: status === 200 ? 'OK' : 'Unauthorized',
+  });
+
+/**
+ * Builds a fetch that first gives an access token and then answers the list of
+ * commands with `body` and `status`.
+ */
 function answer(body: unknown, status = 200) {
-  return vi.fn<typeof fetch>().mockResolvedValue(
-    new Response(JSON.stringify(body), {
-      status,
-      statusText: status === 200 ? 'OK' : 'Unauthorized',
-    }),
-  );
+  return vi
+    .fn<typeof fetch>()
+    .mockResolvedValueOnce(
+      response({ access_token: ACCESS_TOKEN, token_type: 'Bearer' }),
+    )
+    .mockResolvedValueOnce(response(body, status));
 }
+
+/** Builds a fetch whose token request is answered with `body` and `status`. */
+const tokenAnswer = (body: unknown, status = 200) =>
+  vi.fn<typeof fetch>().mockResolvedValueOnce(response(body, status));
 
 describe('parseDiscordCommands', () => {
   it('[ERROR] rejects a body that is not a list', () => {
@@ -122,6 +137,31 @@ describe('parseDiscordCommands', () => {
 });
 
 describe('fetchDiscordCommands', () => {
+  it('[ERROR] fails with the status when Discord does not give a token', async () => {
+    const fetchFn = tokenAnswer({ error: 'invalid_client' }, 401);
+
+    await expect(fetchDiscordCommands(credentials, fetchFn)).rejects.toThrow(
+      'Discord answered 401 Unauthorized when asked for a token of application 1200000000000000000',
+    );
+    expect(fetchFn).toHaveBeenCalledOnce();
+  });
+
+  it('[ERROR] fails when the answer of the token has no token', async () => {
+    await expect(
+      fetchDiscordCommands(credentials, tokenAnswer({ token_type: 'Bearer' })),
+    ).rejects.toThrow(
+      'Discord gave no access token for application 1200000000000000000',
+    );
+  });
+
+  it('[ERROR] never puts the client secret in the error', async () => {
+    const fetchFn = tokenAnswer({ error: 'invalid_client' }, 401);
+
+    await expect(
+      fetchDiscordCommands(credentials, fetchFn),
+    ).rejects.not.toThrow('client-secret');
+  });
+
   it('[ERROR] fails with the status when Discord does not answer OK', async () => {
     const fetchFn = answer({ message: '401: Unauthorized', code: 0 }, 401);
 
@@ -130,12 +170,12 @@ describe('fetchDiscordCommands', () => {
     );
   });
 
-  it('[ERROR] never puts the token in the error', async () => {
+  it('[ERROR] never puts the access token in the error', async () => {
     const fetchFn = answer({ message: '401: Unauthorized', code: 0 }, 401);
 
     await expect(
       fetchDiscordCommands(credentials, fetchFn),
-    ).rejects.not.toThrow('secret-token');
+    ).rejects.not.toThrow(ACCESS_TOKEN);
   });
 
   it('[ERROR] fails when the answer is not a list of commands', async () => {
@@ -144,16 +184,37 @@ describe('fetchDiscordCommands', () => {
     ).rejects.toThrow('The list of commands is not what Discord returns');
   });
 
-  it('[SUCCESS] calls the commands endpoint of the application with the bot token', async () => {
+  it('[SUCCESS] asks for a token with the client credentials and the narrowest scope', async () => {
     const fetchFn = answer([ping]);
 
     await fetchDiscordCommands(credentials, fetchFn);
 
-    expect(fetchFn).toHaveBeenCalledWith(
+    expect(fetchFn).toHaveBeenNthCalledWith(
+      1,
+      'https://discord.com/api/v10/oauth2/token',
+      {
+        method: 'POST',
+        headers: {
+          'Authorization': `Basic ${Buffer.from('1200000000000000000:client-secret').toString('base64')}`,
+          'Content-Type': 'application/x-www-form-urlencoded',
+          'User-Agent': 'DiscordBot (https://quiltro.hpaez.dev, 1.0.0)',
+        },
+        body: 'grant_type=client_credentials&scope=applications.commands.update',
+      },
+    );
+  });
+
+  it('[SUCCESS] calls the commands endpoint of the application with the access token', async () => {
+    const fetchFn = answer([ping]);
+
+    await fetchDiscordCommands(credentials, fetchFn);
+
+    expect(fetchFn).toHaveBeenNthCalledWith(
+      2,
       'https://discord.com/api/v10/applications/1200000000000000000/commands',
       {
         headers: {
-          'Authorization': 'Bot secret-token',
+          'Authorization': `Bearer ${ACCESS_TOKEN}`,
           'User-Agent': 'DiscordBot (https://quiltro.hpaez.dev, 1.0.0)',
         },
       },
