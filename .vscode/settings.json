@@ -1,6 +1,6 @@
 {
   "cSpell.language": "en,es",
-  "cSpell.words": ["astro", "hpaez", "jarvis"],
+  "cSpell.words": ["astro", "hpaez", "quiltro"],
   "eslint.validate": ["javascript", "typescript", "astro"],
   "prettier.documentSelectors": ["**/*.astro"],
   "[astro]": {

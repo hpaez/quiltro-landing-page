@@ -18,14 +18,14 @@ const ping = {
   id: '1',
   type: 1,
   name: 'ping',
-  description: 'Checks that Jarvis is alive',
+  description: 'Checks that Quiltro is alive',
 };
 
 const folders: string[] = [];
 
 /** Creates a temporary project folder with `content` as the fixture. */
 async function projectWithFixture(content: string): Promise<string> {
-  const root = await mkdtemp(join(tmpdir(), 'jarvis-landing-'));
+  const root = await mkdtemp(join(tmpdir(), 'quiltro-landing-'));
   folders.push(root);
   await mkdir(join(root, 'tests', 'fixtures'), { recursive: true });
   await writeFile(join(root, FIXTURE_PATH), content);
@@ -98,7 +98,7 @@ describe('readCommandsConfig', () => {
 
 describe('readFixtureCommands', () => {
   it('[ERROR] fails when the fixture is missing', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'jarvis-landing-'));
+    const root = await mkdtemp(join(tmpdir(), 'quiltro-landing-'));
     folders.push(root);
 
     await expect(readFixtureCommands(root)).rejects.toThrow('ENOENT');

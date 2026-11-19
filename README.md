@@ -4,7 +4,7 @@
 
 **What Quiltro is, how to add it to Discord and every slash command it has, at [jarvis.hpaez.dev](https://jarvis.hpaez.dev)**
 
-[![Quality Checks](https://github.com/hpaez/jarvis-landing-page/actions/workflows/quality-checks.yml/badge.svg)](https://github.com/hpaez/jarvis-landing-page/actions/workflows/quality-checks.yml)
+[![Quality Checks](https://github.com/hpaez/quiltro-landing-page/actions/workflows/quality-checks.yml/badge.svg)](https://github.com/hpaez/quiltro-landing-page/actions/workflows/quality-checks.yml)
 ![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
@@ -45,7 +45,7 @@ The site lists the commands the bot registered in Discord. `COMMANDS_SOURCE` pic
 
 Every command needs a category in `src/data/categories.ts`, otherwise the build and the tests fail and name the command.
 
-To refresh the fixture with what Discord has now, copy `.env.example` to `.env`, fill in `DISCORD_TOKEN` and `DISCORD_CLIENT_ID` (the same ones jarvis-bot uses) and run:
+To refresh the fixture with what Discord has now, copy `.env.example` to `.env`, fill in `DISCORD_TOKEN` and `DISCORD_CLIENT_ID` (the same ones quiltro-bot uses) and run:
 
 ```bash
 npm run fixture:update
@@ -94,13 +94,13 @@ The quality checks also run `npm audit signatures`, which verifies the registry 
 
 ## 🌍 Deployment
 
-The site is a Cloudflare Worker that only serves the static build (`wrangler.jsonc`), at [jarvis.hpaez.dev](https://jarvis.hpaez.dev) as a Custom Domain: Cloudflare creates the DNS record and the certificate. `public/_headers` adds the security headers (CSP, HSTS, `nosniff`, no framing) and caches the hashed files in `_astro/` for a year; unknown addresses get `404.html` with a 404 status.
+The site is a Cloudflare Worker that only serves the static build (`wrangler.jsonc`), at [quiltro.hpaez.dev](https://quiltro.hpaez.dev) as a Custom Domain: Cloudflare creates the DNS record and the certificate. `public/_headers` adds the security headers (CSP, HSTS, `nosniff`, no framing) and caches the hashed files in `_astro/` for a year; unknown addresses get `404.html` with a 404 status.
 
 `.github/workflows/deploy.yml` fetches the commands with `curl` into `tests/fixtures/commands.json`, builds from that file and runs `wrangler deploy`. The bot token only exists in the `curl` step: the build runs hundreds of npm packages and none of them gets to read it. The build still validates the response and fails if a command has no category. The workflow runs:
 
 - when a change reaches `main`,
 - every day at 04:23 (Chile summer time), to pick up commands changed in the bot,
-- by hand: `gh workflow run deploy.yml -R hpaez/jarvis-landing-page`.
+- by hand: `gh workflow run deploy.yml -R hpaez/quiltro-landing-page`.
 
 It needs these repository secrets:
 

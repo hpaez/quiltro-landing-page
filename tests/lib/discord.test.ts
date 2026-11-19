@@ -19,7 +19,7 @@ const ping = {
   version: '1',
   type: DiscordCommandType.ChatInput,
   name: 'ping',
-  description: 'Checks that Jarvis is alive',
+  description: 'Checks that Quiltro is alive',
   contexts: [0, 1, 2],
   integration_types: [0, 1],
   default_member_permissions: null,
@@ -88,7 +88,7 @@ describe('parseDiscordCommands', () => {
         id: '1',
         type: DiscordCommandType.ChatInput,
         name: 'ping',
-        description: 'Checks that Jarvis is alive',
+        description: 'Checks that Quiltro is alive',
       },
     ]);
   });
@@ -154,7 +154,7 @@ describe('fetchDiscordCommands', () => {
       {
         headers: {
           'Authorization': 'Bot secret-token',
-          'User-Agent': 'DiscordBot (https://jarvis.hpaez.dev, 1.0.0)',
+          'User-Agent': 'DiscordBot (https://quiltro.hpaez.dev, 1.0.0)',
         },
       },
     );
