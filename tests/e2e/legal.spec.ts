@@ -34,7 +34,7 @@ for (const document of DOCUMENTS) {
       await page.goto(document.path);
 
       await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-      await expect(page).toHaveTitle(`${document.es} · Jarvis`);
+      await expect(page).toHaveTitle(`${document.es} · Quiltro`);
       await expect(
         page.getByRole('heading', { level: 1, name: document.es }),
       ).toBeVisible();
@@ -42,7 +42,7 @@ for (const document of DOCUMENTS) {
         page.getByRole('heading', { level: 1, name: document.en }),
       ).toBeHidden();
       await expect(
-        page.getByRole('button', { name: 'Español' }),
+        page.getByRole('button', { name: 'ES', exact: true }),
       ).toHaveAttribute('aria-pressed', 'true');
     });
 
@@ -51,11 +51,11 @@ for (const document of DOCUMENTS) {
     }) => {
       await page.goto(document.path);
 
-      await page.getByRole('button', { name: 'English' }).click();
+      await page.getByRole('button', { name: 'EN', exact: true }).click();
 
       await expect(page).toHaveURL(new RegExp(`${document.path}$`));
       await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-      await expect(page).toHaveTitle(`${document.en} · Jarvis`);
+      await expect(page).toHaveTitle(`${document.en} · Quiltro`);
       await expect(
         page.getByRole('heading', { level: 1, name: document.en }),
       ).toBeVisible();
@@ -97,7 +97,9 @@ test.describe('without JavaScript', () => {
     await expect(
       page.getByRole('heading', { level: 1, name: 'Privacy Policy' }),
     ).toBeVisible();
-    await expect(page.getByRole('button', { name: 'English' })).toBeHidden();
+    await expect(
+      page.getByRole('button', { name: 'EN', exact: true }),
+    ).toBeHidden();
   });
 });
 
@@ -107,12 +109,12 @@ test('[SUCCESS] the footer of the home page links to both documents', async ({
   await page.goto('/');
   const footer = page.getByRole('contentinfo');
 
-  await footer.getByRole('link', { name: 'Términos de servicio' }).click();
+  await footer.getByRole('link', { name: 'Terms of Service' }).click();
   await expect(page).toHaveURL(/\/terms-of-service$/);
 
   await page
     .getByRole('contentinfo')
-    .getByRole('link', { name: /Política de privacidad|Privacy Policy/ })
+    .getByRole('link', { name: 'Privacy Policy' })
     .first()
     .click();
   await expect(page).toHaveURL(/\/privacy-policy$/);

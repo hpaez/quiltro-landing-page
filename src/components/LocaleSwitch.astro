@@ -1,15 +1,8 @@
 ---
 import { ui } from '../data/ui';
 import { LOCALE_NAMES, localeSettings } from '../lib/locale';
-import type { Locale } from '../lib/types/locale.types';
+import { Locale } from '../lib/types/locale.types';
 
-/** Props of the buttons that change the language of the page. */
-interface Props {
-  /** Languages the page is written in. */
-  locales: Locale[];
-}
-
-const { locales } = Astro.props;
 const fallback = localeSettings.fallback as Locale;
 ---
 
@@ -22,14 +15,15 @@ const fallback = localeSettings.fallback as Locale;
   data-locale-switch
   hidden
 >
-  {locales.map(locale => (
+  {Object.values(Locale).map(locale => (
     <button
       type="button"
       lang={locale}
       data-locale-option={locale}
       aria-pressed={locale === fallback ? 'true' : 'false'}
+      title={LOCALE_NAMES[locale]}
     >
-      {LOCALE_NAMES[locale]}
+      {locale.toUpperCase()}
     </button>
   ))}
 </div>
@@ -50,13 +44,15 @@ const fallback = localeSettings.fallback as Locale;
   }
 
   button {
-    padding: var(--space-1) var(--space-3);
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0 var(--space-3);
     border: 0;
     background: transparent;
     color: var(--color-text-muted);
     font: inherit;
     font-size: var(--text-sm);
-    font-weight: var(--weight-medium);
+    font-weight: var(--weight-bold);
     cursor: pointer;
   }
 
@@ -74,7 +70,6 @@ const fallback = localeSettings.fallback as Locale;
   }
 
   button:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: -2px;
+    outline-offset: -3px;
   }
 </style>

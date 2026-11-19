@@ -88,25 +88,25 @@ const music: DiscordCommand = {
 const definitions: CategoryDefinition[] = [
   {
     category: Category.Music,
-    title: 'Música',
+    title: { es: 'Música', en: 'Music' },
     anchor: 'category-music',
     commands: ['music'],
   },
   {
     category: Category.Chile,
-    title: 'Chile',
+    title: { es: 'Chile', en: 'Chile' },
     anchor: 'category-chile',
     commands: ['earthquake', 'teleton'],
   },
   {
     category: Category.Games,
-    title: 'Juegos',
+    title: { es: 'Juegos', en: 'Games' },
     anchor: 'category-games',
     commands: ['valorant'],
   },
   {
     category: Category.Utilities,
-    title: 'Utilidades',
+    title: { es: 'Utilidades', en: 'Tools' },
     anchor: 'category-utilities',
     commands: ['ping'],
   },
@@ -130,7 +130,7 @@ describe('buildCatalog', () => {
       ...definitions,
       {
         category: Category.Deals,
-        title: 'Ofertas',
+        title: { es: 'Ofertas', en: 'Deals' },
         anchor: 'category-deals',
         commands: ['ping', 'music'],
       },
@@ -147,9 +147,13 @@ describe('buildCatalog', () => {
     expect(
       catalog.map(section => [section.category, section.title, section.anchor]),
     ).toEqual([
-      [Category.Music, 'Música', 'category-music'],
-      [Category.Chile, 'Chile', 'category-chile'],
-      [Category.Utilities, 'Utilidades', 'category-utilities'],
+      [Category.Music, { es: 'Música', en: 'Music' }, 'category-music'],
+      [Category.Chile, { es: 'Chile', en: 'Chile' }, 'category-chile'],
+      [
+        Category.Utilities,
+        { es: 'Utilidades', en: 'Tools' },
+        'category-utilities',
+      ],
     ]);
   });
 

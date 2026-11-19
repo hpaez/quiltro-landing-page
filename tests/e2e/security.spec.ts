@@ -13,17 +13,20 @@ test.describe('security headers', () => {
     });
 
     await page.goto('/');
-    await page
-      .getByRole('combobox', { name: 'Buscar un comando' })
-      .fill('weather');
-    await page.getByLabel('Filtrar la lista').fill('chile');
+    await page.getByLabel('Find a command').fill('chile');
+    await page.getByRole('button', { name: 'Dark theme' }).click();
+    await page.getByRole('button', { name: 'ES', exact: true }).click();
 
     const violations = await page.evaluate(
       () => (window as unknown as { cspViolations: string[] }).cspViolations,
     );
 
     expect(violations).toEqual([]);
-    await expect(page.getByText('/weather Santiago')).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('.embed[data-embed="weather"]')).toHaveCSS(
+      'border-left-color',
+      'rgb(251, 191, 36)',
+    );
   });
 
   test('[ERROR] the legal pages break no rule of the policy when the language changes', async ({
@@ -38,7 +41,7 @@ test.describe('security headers', () => {
     });
 
     await page.goto('/privacy-policy');
-    await page.getByRole('button', { name: 'Español' }).click();
+    await page.getByRole('button', { name: 'ES', exact: true }).click();
 
     const violations = await page.evaluate(
       () => (window as unknown as { cspViolations: string[] }).cspViolations,

@@ -1,8 +1,8 @@
 <div align="center">
 
-# 🤖 Jarvis — landing page
+# 🐕 Quiltro — landing page
 
-**What Jarvis is and every slash command it has, at [jarvis.hpaez.dev](https://jarvis.hpaez.dev)**
+**What Quiltro is, how to add it to Discord and every slash command it has, at [jarvis.hpaez.dev](https://jarvis.hpaez.dev)**
 
 [![Quality Checks](https://github.com/hpaez/jarvis-landing-page/actions/workflows/quality-checks.yml/badge.svg)](https://github.com/hpaez/jarvis-landing-page/actions/workflows/quality-checks.yml)
 ![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
@@ -13,7 +13,7 @@
 
 ---
 
-A static site built with [Astro](https://astro.build). It has no backend: the command list is read from Discord at build time, from the commands [jarvis-bot](https://github.com/hpaez/jarvis-bot) already registered. The site is in Spanish, like the bot's replies; command names stay in English.
+A static site built with [Astro](https://astro.build). It has no backend: the command list is read from Discord at build time, from the commands [jarvis-bot](https://github.com/hpaez/jarvis-bot) already registered. The bot is called Quiltro; the repositories and the domain keep the old name for now.
 
 ## 🚀 Getting started
 
@@ -25,6 +25,14 @@ npm run dev
 ```
 
 The dev server runs at <http://localhost:4321>.
+
+## 🎨 Design
+
+- **Brand**: the isotype is a dog in profile whose floppy ear is the `/` of slash commands (`src/components/Mark.astro`, `public/favicon.svg`). Its colors follow the theme.
+- **Type**: Bricolage Grotesque for everything, JetBrains Mono for commands, both self-hosted from Fontsource.
+- **Themes**: light and dark tokens live in `src/styles/tokens.css`. The site follows `prefers-color-scheme`; the theme button saves an explicit choice in `localStorage` (`quiltro.theme`), which `/site-init.js` restores before the page paints.
+- **Languages**: every page is in Spanish and English. Texts are `{ es, en }` objects rendered by `Translated.astro`, and CSS shows the language in `<html data-locale>`. The language comes from the visitor's earlier choice, else from the browser (English when it has neither); the ES/EN switch changes it without reloading. Command descriptions come from Discord in English; the bot's replies are in Spanish.
+- **Install links**: `src/data/bot.ts` holds the public application ID and the permissions the bot asks for (view channels, send messages and embeds, in threads too, connect and speak); `src/lib/invite.ts` builds the server and user install links.
 
 ## 📋 Command data
 
@@ -60,13 +68,13 @@ npm run fixture:update
 
 With [mise](https://mise.jdx.dev), `mise run check` runs everything a PR must pass.
 
-Tests live in `tests/`, mirroring `src/`. The browser tests in `tests/e2e/` run with Playwright on desktop and mobile: an [axe](https://github.com/dequelabs/axe-core) WCAG 2.2 AA check of every page and state, the palette with the keyboard and without JavaScript, the anchors and no sideways scroll from 320 px up. Every test title starts with `[ERROR]` or `[SUCCESS]`, and in each `describe` the error tests come first.
+Tests live in `tests/`, mirroring `src/`. The browser tests in `tests/e2e/` run with Playwright on desktop and mobile: an [axe](https://github.com/dequelabs/axe-core) WCAG 2.2 AA check of every page in both themes and languages, the command filter, the theme and language switches, the install links, the pages without JavaScript, the anchors and no sideways scroll from 320 px up. Every test title starts with `[ERROR]` or `[SUCCESS]`, and in each `describe` the error tests come first.
 
 ## ⚖️ Legal pages
 
 The terms of service and the privacy policy live at `/terms-of-service` and `/privacy-policy`; the Discord Developer Portal links to them. Each page holds both languages: the text of each one is in `src/components/legal/` (`*Es.astro`, `*En.astro`), and the shared labels are in `src/data/ui.ts`. The contact address, the update date and the table of external services the bot calls come from `src/data/legal.ts`.
 
-The page opens in the language the visitor chose before, or else in the first language of the browser that the site has (English when there is none). `/locale-init.js` picks it in the `<head>`, before the page paints; it is a file and not an inline script because the Content Security Policy allows none. The Español/English switch changes the language without loading the page again and keeps the choice in `localStorage`. Without JavaScript the pages show in English.
+They use the same layout, languages and themes as the rest of the site (see Design). `/site-init.js` is a file and not an inline script because the Content Security Policy allows none. Without JavaScript the pages show in English and follow the theme of the system.
 
 When a command is added to the bot or starts calling a new service, add it to `externalServices` (or to `localCommands` when it sends nothing the user types to anyone): a test fails when a command of the fixture is missing from the privacy policy. Change `lastUpdated` whenever the content of the pages changes.
 

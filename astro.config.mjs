@@ -23,16 +23,16 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.local(),
-      name: 'Schibsted Grotesk',
+      name: 'Bricolage Grotesque',
       cssVariable: '--font-sans',
       fallbacks: ['system-ui', 'sans-serif'],
       options: {
         variants: [
           {
             src: [
-              '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2',
+              '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2',
             ],
-            weight: '400 900',
+            weight: '200 800',
             style: 'normal',
           },
         ],
@@ -40,23 +40,23 @@ export default defineConfig({
     },
     {
       provider: fontProviders.local(),
-      name: 'Commit Mono',
+      name: 'JetBrains Mono',
       cssVariable: '--font-mono',
       fallbacks: ['ui-monospace', 'monospace'],
       options: {
         variants: [
           {
             src: [
-              '@fontsource/commit-mono/files/commit-mono-latin-400-normal.woff2',
+              '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2',
             ],
             weight: 400,
             style: 'normal',
           },
           {
             src: [
-              '@fontsource/commit-mono/files/commit-mono-latin-700-normal.woff2',
+              '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2',
             ],
-            weight: 700,
+            weight: 500,
             style: 'normal',
           },
         ],

@@ -18,10 +18,20 @@ export interface UiText {
   skipToContent: LocalizedText;
   /** Accessible name of the main navigation. */
   mainNavigation: LocalizedText;
+  /** Link to the features. */
+  features: LocalizedText;
   /** Link to the list of commands. */
   commands: LocalizedText;
+  /** Link to the frequent questions. */
+  faq: LocalizedText;
   /** Accessible name of the language switch. */
   language: LocalizedText;
+  /** Accessible name of the theme button. */
+  darkTheme: LocalizedText;
+  /** Button that adds the bot to a server. */
+  addToServer: LocalizedText;
+  /** Button that adds the bot to the user's apps. */
+  addToApps: LocalizedText;
   /** Accessible name of the footer navigation. */
   legalNavigation: LocalizedText;
   /** Link to the terms of service. */
@@ -50,4 +60,18 @@ export interface LocaleSettings {
   supported: string[];
   /** Language when neither the person nor the browser picks one of `supported`. */
   fallback: string;
+}
+
+/** Color theme of the site. */
+export enum Theme {
+  Light = 'light',
+  Dark = 'dark',
+}
+
+/** What the browser needs to restore the theme the person chose. */
+export interface ThemeSettings {
+  /** Key of `localStorage` that keeps the theme the person chose. */
+  storageKey: string;
+  /** Themes the site has. */
+  supported: string[];
 }

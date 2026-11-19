@@ -7,6 +7,12 @@ export interface OgElementProps {
   style?: OgStyle;
   /** Content of the element. */
   children?: OgChild | OgChild[];
+  /** Address of the picture, for an `img`. */
+  src?: string;
+  /** Width of the picture, for an `img`. */
+  width?: number;
+  /** Height of the picture, for an `img`. */
+  height?: number;
 }
 
 /** An element of the share image, in the object form Satori takes instead of JSX. */
@@ -24,8 +30,6 @@ export type OgChild = OgElement | string;
 export interface OgImageContent {
   /** How many commands the bot has. */
   commandCount: number;
-  /** Usages to list in the palette of the image, the first one active (`/music play <query>`). */
-  usages: string[];
 }
 
 /** A font file Satori draws the text with. */
@@ -35,7 +39,7 @@ export interface OgFont {
   /** Contents of the `.woff` file. */
   data: Buffer;
   /** Weight of the file. */
-  weight: 400 | 500 | 800;
+  weight: 500 | 800;
   /** Style of the file. */
   style: 'normal';
 }

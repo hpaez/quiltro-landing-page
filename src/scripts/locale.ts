@@ -1,10 +1,14 @@
 import type { LocaleSettings } from '../lib/types/locale.types';
 
+export const LOCALE_CHANGE_EVENT = 'quiltro:locale';
+
+const LOCALIZED_ATTRIBUTES = ['aria-label', 'placeholder'];
+
 /**
  * Picks the language of the page before it paints: the one the person chose
  * before, or else the first language of the browser the page is written in.
- * It runs inline in the `<head>`, so it must not use anything from outside
- * itself.
+ * It runs from a file in the `<head>`, so it must not use anything from
+ * outside itself.
  *
  * @param settings - Languages of the page and where the choice is kept.
  */
@@ -27,8 +31,8 @@ export function initLocale(settings: LocaleSettings): void {
 
 /**
  * Shows a page in a language: the texts of the other languages are hidden by
- * CSS, and this updates what CSS cannot reach (the title, the accessible
- * names and the state of the switch).
+ * CSS, and this updates what CSS cannot reach (the title, the attributes that
+ * hold text and the state of the switch), then tells the scripts of the page.
  *
  * @param doc - The document.
  * @param locale - The language to show.
@@ -43,13 +47,11 @@ export function applyLocale(doc: Document, locale: string): void {
     doc.title = title;
   }
 
-  for (const element of doc.querySelectorAll<HTMLElement>(
-    `[data-aria-label-${locale}]`,
-  )) {
-    element.setAttribute(
-      'aria-label',
-      element.getAttribute(`data-aria-label-${locale}`) ?? '',
-    );
+  for (const attribute of LOCALIZED_ATTRIBUTES) {
+    const source = `data-${attribute}-${locale}`;
+    for (const element of doc.querySelectorAll<HTMLElement>(`[${source}]`)) {
+      element.setAttribute(attribute, element.getAttribute(source) ?? '');
+    }
   }
 
   for (const option of doc.querySelectorAll<HTMLButtonElement>(
@@ -60,6 +62,8 @@ export function applyLocale(doc: Document, locale: string): void {
       String(option.dataset.localeOption === locale),
     );
   }
+
+  doc.dispatchEvent(new CustomEvent(LOCALE_CHANGE_EVENT, { detail: locale }));
 }
 
 /**

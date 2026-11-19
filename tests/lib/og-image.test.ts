@@ -7,16 +7,12 @@ import {
 } from '../../src/lib/og-image';
 import type { OgChild } from '../../src/lib/types/og-image.types';
 
-const content = {
-  commandCount: 29,
-  usages: [
-    '/music play <query>',
-    '/weather <search>',
-    '/rates [amount] [from] [to]',
-  ],
-};
-
-/** Collects every text of a tree of the share image, in order. */
+/**
+ * Collects every text of a tree of the share image, in order.
+ *
+ * @param node - The tree, or a part of it.
+ * @returns The texts.
+ */
 function texts(node: OgChild): string[] {
   if (typeof node === 'string') {
     return [node];
@@ -30,32 +26,53 @@ function texts(node: OgChild): string[] {
   return (Array.isArray(children) ? children : [children]).flatMap(texts);
 }
 
+/**
+ * Finds the pictures of a tree of the share image.
+ *
+ * @param node - The tree, or a part of it.
+ * @returns The addresses of its pictures.
+ */
+function pictures(node: OgChild): string[] {
+  if (typeof node === 'string') {
+    return [];
+  }
+  const own = node.type === 'img' && node.props.src ? [node.props.src] : [];
+  const { children } = node.props;
+  const nested =
+    children === undefined
+      ? []
+      : (Array.isArray(children) ? children : [children]).flatMap(pictures);
+
+  return [...own, ...nested];
+}
+
 describe('buildOgTree', () => {
-  it('[ERROR] still draws the image with an empty palette', () => {
-    const tree = buildOgTree({ commandCount: 0, usages: [] });
-
-    expect(texts(tree)).toContain('busca un comando');
-    expect(texts(tree).some(text => text.startsWith('/music'))).toBe(false);
-  });
-
-  it('[SUCCESS] says how many commands the bot has', () => {
-    expect(texts(buildOgTree(content))).toContain(
-      '29 comandos de música, juegos, datos de Chile y utilidades, con respuestas en español.',
+  it('[ERROR] still writes the line about the commands with none', () => {
+    expect(texts(buildOgTree({ commandCount: 0 })).join(' ')).toContain(
+      '0 comandos',
     );
   });
 
-  it('[SUCCESS] lists the usages in order after the search box', () => {
-    const all = texts(buildOgTree(content));
+  it('[SUCCESS] names the bot and says how many commands it has', () => {
+    const all = texts(buildOgTree({ commandCount: 28 }));
 
-    expect(all.slice(all.indexOf('busca un comando') + 1)).toEqual(
-      content.usages,
-    );
+    expect(all).toContain('quiltro');
+    expect(all.join(' ')).toContain('28 comandos, con respuestas en español.');
+  });
+
+  it('[SUCCESS] draws the isotype from an inline SVG', () => {
+    const [mark] = pictures(buildOgTree({ commandCount: 28 }));
+
+    expect(mark).toMatch(/^data:image\/svg\+xml;base64,/);
+    expect(
+      Buffer.from(mark?.split(',')[1] ?? '', 'base64').toString(),
+    ).toContain('<svg');
   });
 });
 
 describe('renderOgImage', () => {
   it('[SUCCESS] draws a PNG of 1200 × 630', async () => {
-    const png = await renderOgImage(content);
+    const png = await renderOgImage({ commandCount: 28 });
     const view = new DataView(png.buffer);
 
     expect([...png.slice(0, 8)]).toEqual([

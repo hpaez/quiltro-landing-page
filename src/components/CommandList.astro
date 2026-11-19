@@ -1,7 +1,9 @@
 ---
-import { searchTextOf } from '../lib/palette';
+import { searchTextOf } from '../lib/command-search';
 import type { CatalogSection } from '../lib/types/commands.types';
+import type { LocalizedText } from '../lib/types/locale.types';
 import ArgumentList from './ArgumentList.astro';
+import Translated from './Translated.astro';
 
 /** Props of the reference list with every command. */
 interface Props {
@@ -14,25 +16,47 @@ const commandCount = catalog.reduce(
   (total, section) => total + section.commands.length,
   0,
 );
-const plural = (count: number, one: string, many: string): string =>
-  `${count} ${count === 1 ? one : many}`;
+const plural = (
+  count: number,
+  es: [string, string],
+  en: [string, string],
+): LocalizedText => ({
+  es: `${count} ${count === 1 ? es[0] : es[1]}`,
+  en: `${count} ${count === 1 ? en[0] : en[1]}`,
+});
+const argumentCount = (count: number): LocalizedText =>
+  plural(count, ['argumento', 'argumentos'], ['argument', 'arguments']);
 ---
 
 <section
   id="commands"
-  class="reference"
+  class="reference container"
   aria-labelledby="commands-title"
   data-command-list
 >
   <header class="head">
-    <h2 id="commands-title">Todos los comandos</h2>
-    <p class="intro">
-      Los {commandCount} comandos de Jarvis, agrupados por tema. Lo que va entre{' '}
-      <code>&lt;&gt;</code> es obligatorio; lo que va entre <code>[]</code>,
-      opcional.
-    </p>
+    <div class="heading">
+      <h2 id="commands-title">
+        <Translated
+          text={{
+            es: `Los ${commandCount} comandos`,
+            en: `All ${commandCount} commands`,
+          }}
+        />
+      </h2>
+      <p class="intro">
+        <Translated
+          text={{
+            es: 'Lo que va entre <> es obligatorio y lo que va entre [], opcional. Las descripciones vienen de Discord, en inglés.',
+            en: 'What goes between <> is required and what goes between [] is optional.',
+          }}
+        />
+      </p>
+    </div>
     <div class="filter" hidden data-list-filter>
-      <label for="list-input">Filtrar la lista</label>
+      <label for="list-input">
+        <Translated text={{ es: 'Buscar un comando', en: 'Find a command' }} />
+      </label>
       <div class="filter-field">
         <input
           id="list-input"
@@ -40,84 +64,92 @@ const plural = (count: number, one: string, many: string): string =>
           autocomplete="off"
           autocapitalize="off"
           spellcheck="false"
-          placeholder="nombre, tema o palabra"
+          placeholder="weather, fuel, valorant…"
           data-list-input
         />
         <span class="status" aria-live="polite" data-list-status></span>
       </div>
     </div>
-    <nav class="jump" aria-label="Categorías">
-      <ul>
-        {catalog.map(section => (
-          <li>
-            <a href={`#${section.anchor}`}>
-              {section.title}
-              <span class="jump-count">{section.commands.length}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
   </header>
+
+  <nav
+    class="jump"
+    aria-label="Categories"
+    data-aria-label-es="Categorías"
+    data-aria-label-en="Categories"
+  >
+    <ul>
+      {catalog.map(section => (
+        <li>
+          <a href={`#${section.anchor}`}>
+            <Translated text={section.title} />
+            <span class="jump-count">{section.commands.length}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
 
   <p class="empty" hidden data-list-empty></p>
 
-  {catalog.map(section => (
-    <section
-      id={section.anchor}
-      class="category"
-      aria-labelledby={`${section.anchor}-title`}
-      data-category-block
-    >
-      <h3 id={`${section.anchor}-title`}>
-        {section.title}
-        <span class="category-count">
-          {plural(section.commands.length, 'comando', 'comandos')}
-        </span>
-      </h3>
-      {section.commands.map(command => {
-        const [single] = command.entries.length === 1 ? command.entries : [];
+  <div class="categories">
+    {catalog.map(section => (
+      <section
+        id={section.anchor}
+        class="category"
+        aria-labelledby={`${section.anchor}-title`}
+        data-category-block
+      >
+        <h3 id={`${section.anchor}-title`}>
+          <Translated text={section.title} />
+          <span class="category-count">
+            <Translated
+              text={plural(
+                section.commands.length,
+                ['comando', 'comandos'],
+                ['command', 'commands'],
+              )}
+            />
+          </span>
+        </h3>
+        {section.commands.map(command => {
+          const [single] = command.entries.length === 1 ? command.entries : [];
 
-        if (single) {
-          return (
-            <article id={command.name} class="command" data-command-block>
-              <div
-                class="entry-single"
-                data-entry
-                data-id={single.id}
-                data-usage={single.usage}
-                data-command={command.name}
-                data-search={searchTextOf(single, command, section)}
-              >
-                <h4 class="name">
-                  <code>{single.usage}</code>
-                </h4>
-                <div class="body">
+          if (single) {
+            return (
+              <article id={command.name} class="command" data-command-block>
+                <div
+                  class="entry-single"
+                  data-entry
+                  data-id={single.id}
+                  data-usage={single.usage}
+                  data-command={command.name}
+                  data-search={searchTextOf(single, command, section)}
+                >
+                  <h4 class="name">
+                    <code>{single.usage}</code>
+                  </h4>
                   <p class="description">{single.description}</p>
                   {single.arguments.length > 0 && (
                     <details>
                       <summary>
-                        {plural(
-                          single.arguments.length,
-                          'argumento',
-                          'argumentos',
-                        )}
+                        <Translated
+                          text={argumentCount(single.arguments.length)}
+                        />
                       </summary>
                       <ArgumentList arguments={single.arguments} />
                     </details>
                   )}
                 </div>
-              </div>
-            </article>
-          );
-        }
+              </article>
+            );
+          }
 
-        return (
-          <article id={command.name} class="command" data-command-block>
-            <h4 class="name">
-              <code>/{command.name}</code>
-            </h4>
-            <div class="body">
+          return (
+            <article id={command.name} class="command" data-command-block>
+              <h4 class="name">
+                <code>/{command.name}</code>
+              </h4>
               <p class="description">{command.description}</p>
               <ul class="subcommands">
                 {command.entries.map(entry => (
@@ -135,11 +167,9 @@ const plural = (count: number, one: string, many: string): string =>
                     {entry.arguments.length > 0 && (
                       <details>
                         <summary>
-                          {plural(
-                            entry.arguments.length,
-                            'argumento',
-                            'argumentos',
-                          )}
+                          <Translated
+                            text={argumentCount(entry.arguments.length)}
+                          />
                         </summary>
                         <ArgumentList arguments={entry.arguments} />
                       </details>
@@ -147,12 +177,12 @@ const plural = (count: number, one: string, many: string): string =>
                   </li>
                 ))}
               </ul>
-            </div>
-          </article>
-        );
-      })}
-    </section>
-  ))}
+            </article>
+          );
+        })}
+      </section>
+    ))}
+  </div>
 </section>
 
 <script>
@@ -167,15 +197,26 @@ const plural = (count: number, one: string, many: string): string =>
 
 <style>
   .reference {
-    padding-block: var(--space-8) var(--space-9);
-    border-top: 1px solid var(--color-border);
+    padding-block: var(--space-9);
     scroll-margin-top: var(--space-4);
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-5) var(--space-7);
+  }
+
+  .heading {
+    flex: 1 1 28rem;
   }
 
   h2 {
     font-size: var(--text-3xl);
     font-weight: var(--weight-black);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.03em;
   }
 
   .intro {
@@ -183,13 +224,8 @@ const plural = (count: number, one: string, many: string): string =>
     color: var(--color-text-muted);
   }
 
-  .intro code {
-    color: var(--color-text);
-  }
-
   .filter {
-    margin-top: var(--space-6);
-    max-width: 32rem;
+    flex: 0 1 22rem;
   }
 
   .filter label {
@@ -201,11 +237,12 @@ const plural = (count: number, one: string, many: string): string =>
     display: flex;
     align-items: center;
     gap: var(--space-3);
+    min-height: 2.75rem;
     margin-top: var(--space-2);
-    padding: var(--space-2) var(--space-3);
+    padding: 0 var(--space-3);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-control);
-    background: #fff;
+    background: var(--color-surface);
   }
 
   .filter-field:focus-within {
@@ -240,19 +277,30 @@ const plural = (count: number, one: string, many: string): string =>
   .jump ul {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2) var(--space-5);
-    margin-top: var(--space-5);
+    gap: var(--space-2);
+    margin: var(--space-6) 0 0;
     padding: 0;
     list-style: none;
   }
 
   .jump a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding: 0 var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    color: var(--color-text);
     font-weight: var(--weight-medium);
+    text-decoration: none;
+  }
+
+  .jump a:hover {
+    border-color: var(--color-text-muted);
   }
 
   .jump-count {
-    display: inline-block;
-    margin-left: var(--space-1);
     font-size: var(--text-sm);
     color: var(--color-text-muted);
   }
@@ -262,8 +310,19 @@ const plural = (count: number, one: string, many: string): string =>
     color: var(--color-text-muted);
   }
 
+  .categories {
+    columns: 2 26rem;
+    column-gap: var(--space-5);
+    margin-top: var(--space-6);
+  }
+
   .category {
-    margin-top: var(--space-8);
+    break-inside: avoid;
+    margin-bottom: var(--space-5);
+    padding: var(--space-5) var(--space-5) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
     scroll-margin-top: var(--space-5);
   }
 
@@ -271,8 +330,6 @@ const plural = (count: number, one: string, many: string): string =>
     display: flex;
     align-items: baseline;
     gap: var(--space-3);
-    padding-bottom: var(--space-3);
-    border-bottom: 2px solid var(--color-text);
     font-size: var(--text-xl);
   }
 
@@ -282,27 +339,21 @@ const plural = (count: number, one: string, many: string): string =>
     color: var(--color-text-muted);
   }
 
-  .command,
-  .entry-single {
-    display: grid;
-    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
-    gap: var(--space-2) var(--space-6);
-  }
-
-  .entry-single {
-    display: contents;
-  }
-
   .command {
-    padding-block: var(--space-5);
+    padding-block: var(--space-4);
     border-bottom: 1px solid var(--color-border);
     scroll-margin-top: var(--space-5);
   }
 
-  .command:target {
-    background: linear-gradient(var(--color-quartz), var(--color-quartz)) left /
-      3px 100% no-repeat;
-    padding-left: var(--space-4);
+  .command:last-child {
+    border-bottom: 0;
+  }
+
+  .command:target,
+  .subcommand:target {
+    border-radius: var(--radius-control);
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
   }
 
   .name {
@@ -311,15 +362,17 @@ const plural = (count: number, one: string, many: string): string =>
     overflow-wrap: anywhere;
   }
 
-  .body > .description {
-    color: var(--color-text);
+  .description {
+    margin-top: var(--space-1);
+    color: var(--color-text-muted);
   }
 
   .subcommands {
     display: grid;
-    gap: var(--space-4);
-    margin-top: var(--space-4);
-    padding: 0;
+    gap: var(--space-3);
+    margin: var(--space-3) 0 0;
+    padding: 0 0 0 var(--space-4);
+    border-left: 2px solid var(--color-border);
     list-style: none;
   }
 
@@ -329,12 +382,11 @@ const plural = (count: number, one: string, many: string): string =>
 
   .usage {
     overflow-wrap: anywhere;
+    font-weight: var(--weight-medium);
   }
 
   .subcommand .description {
-    margin-top: var(--space-1);
     font-size: 0.9375rem;
-    color: var(--color-text-muted);
   }
 
   details {
@@ -345,7 +397,7 @@ const plural = (count: number, one: string, many: string): string =>
     width: fit-content;
     font-size: var(--text-sm);
     font-weight: var(--weight-medium);
-    color: var(--color-accent);
+    color: var(--color-link);
     cursor: pointer;
   }
 
@@ -356,11 +408,5 @@ const plural = (count: number, one: string, many: string): string =>
   details :global(.arguments) {
     padding-left: var(--space-4);
     border-left: 1px solid var(--color-border);
-  }
-
-  @media (max-width: 48rem) {
-    .command {
-      grid-template-columns: minmax(0, 1fr);
-    }
   }
 </style>

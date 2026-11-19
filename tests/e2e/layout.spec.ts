@@ -27,7 +27,7 @@ test.describe('layout', () => {
 
     expect(response?.status()).toBe(404);
     await expect(
-      page.getByRole('heading', { name: 'Esta página no existe.' }),
+      page.getByRole('heading', { name: 'This page does not exist.' }),
     ).toBeVisible();
   });
 
@@ -35,7 +35,7 @@ test.describe('layout', () => {
     await page.goto('/');
     await page.keyboard.press('Tab');
 
-    const skip = page.getByRole('link', { name: 'Saltar al contenido' });
+    const skip = page.getByRole('link', { name: 'Skip to content' });
     await expect(skip).toBeFocused();
     await skip.press('Enter');
 
@@ -49,9 +49,7 @@ test.describe('layout', () => {
 
     await page.getByRole('link', { name: /^Chile/ }).click();
     await expect(page).toHaveURL(/#category-chile$/);
-    await expect(
-      page.getByRole('heading', { name: /^Chile/ }),
-    ).toBeInViewport();
+    await expect(page.locator('#category-chile h3')).toBeInViewport();
 
     await page.goto('/#music-play');
     await expect(page.locator('#music-play')).toBeInViewport();

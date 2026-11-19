@@ -1,85 +1,317 @@
 ---
 import CommandList from '../components/CommandList.astro';
-import CommandPalette from '../components/CommandPalette.astro';
+import DiscordReply from '../components/DiscordReply.astro';
+import InstallButtons from '../components/InstallButtons.astro';
+import Mark from '../components/Mark.astro';
+import Translated from '../components/Translated.astro';
 import { categories } from '../data/categories';
 import { examples } from '../data/examples';
+import { features, home, questions } from '../data/home';
 import Base from '../layouts/Base.astro';
 import { buildCatalog } from '../lib/catalog';
 import { loadCommands } from '../lib/commands';
-import { toPaletteEntries } from '../lib/palette';
+import type { EmbedExample } from '../lib/types/examples.types';
+import type { LocalizedText } from '../lib/types/locale.types';
 
 const catalog = buildCatalog(await loadCommands(), categories);
 const commandCount = catalog.reduce(
   (total, section) => total + section.commands.length,
   0,
 );
-const paletteEntries = toPaletteEntries(catalog, examples);
+const lede: LocalizedText = {
+  es: home.lede.es.replace('{count}', String(commandCount)),
+  en: home.lede.en.replace('{count}', String(commandCount)),
+};
+const exampleOf = (id: string): EmbedExample => {
+  const example = examples.find(item => item.entryId === id);
+  if (!example) {
+    throw new Error(`There is no example reply for ${id}`);
+  }
+  return example;
+};
+const HERO_EXAMPLE = 'weather';
 ---
 
-<Base>
+<Base title={home.pageTitle} appendSiteName={false}>
   <link slot="head" rel="stylesheet" href="/embed-colors.css" />
-  <section class="hero" aria-labelledby="intro-title">
+
+  <section class="hero container" aria-labelledby="hero-title">
     <div class="intro">
-      <h1 id="intro-title">El bot del servidor.</h1>
+      <h1 id="hero-title">
+        <Translated text={home.headline} />
+      </h1>
       <p class="lede">
-        Escribe <kbd>/</kbd> en Discord y Jarvis responde con alguno de sus{' '}
-        {commandCount} comandos: música, partidas, datos de Chile y herramientas
-        para el día a día. Los comandos están en inglés; las respuestas, en
-        español.
+        <Translated text={lede} />
       </p>
-      <p class="hint">Pruébalo aquí: busca un comando y mira qué responde.</p>
+      <InstallButtons withApps />
+      <p class="note">
+        <Translated text={home.heroNote} />
+      </p>
     </div>
-    <CommandPalette entries={paletteEntries} examples={examples} />
+    <div class="showcase">
+      <DiscordReply example={exampleOf(HERO_EXAMPLE)} />
+    </div>
   </section>
+
+  <section id="features" class="features" aria-labelledby="features-title">
+    <div class="container features-inner">
+      <h2 id="features-title">
+        <Translated text={home.featuresTitle} />
+      </h2>
+      {features.map((feature, index) => (
+        <article
+          id={feature.id}
+          class:list={['feature', { flipped: index % 2 === 1 }]}
+        >
+          <div class="feature-text">
+            <h3>
+              <Translated text={feature.title} />
+            </h3>
+            <p>
+              <Translated text={feature.text} />
+            </p>
+            <ul class="chips">
+              {feature.commands.map(command => (
+                <li>
+                  <code>/{command}</code>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="feature-reply">
+            <DiscordReply example={exampleOf(feature.exampleId)} />
+          </div>
+        </article>
+      ))}
+      <p class="replies-note">
+        <Translated text={home.repliesNote} />
+      </p>
+    </div>
+  </section>
+
   <CommandList catalog={catalog} />
+
+  <section id="faq" class="faq container" aria-labelledby="faq-title">
+    <h2 id="faq-title">
+      <Translated text={home.faqTitle} />
+    </h2>
+    <div class="questions">
+      {questions.map(item => (
+        <details>
+          <summary>
+            <Translated text={item.question} />
+          </summary>
+          <p>
+            <Translated text={item.answer} />
+          </p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="closing" aria-labelledby="closing-title">
+    <div class="container closing-inner">
+      <div class="closing-text">
+        <Mark size={72} class="closing-mark" />
+        <p id="closing-title">
+          <Translated text={home.closing} />
+        </p>
+      </div>
+      <InstallButtons />
+    </div>
+  </section>
 </Base>
 
 <style>
   .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: var(--space-7);
-    padding-block: var(--space-8);
+    padding-block: var(--space-9);
   }
 
-  @media (min-width: 64rem) {
-    .hero {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      align-items: start;
-      padding-block: var(--space-9) var(--space-8);
-    }
+  .intro {
+    display: flex;
+    flex: 1 1 26rem;
+    flex-direction: column;
+    gap: var(--space-5);
+    min-width: 0;
+  }
 
-    .intro {
-      padding-top: var(--space-6);
-    }
+  .showcase {
+    flex: 1 1 28rem;
+    min-width: 0;
   }
 
   h1 {
-    font-size: var(--text-display);
+    max-width: 17ch;
+    font-size: clamp(2.5rem, 1.5rem + 3.2vw, 4.25rem);
     font-weight: var(--weight-black);
     line-height: var(--leading-tight);
-    letter-spacing: -0.02em;
-    max-width: 14ch;
+    letter-spacing: -0.035em;
   }
 
   .lede {
-    margin-top: var(--space-5);
+    max-width: 34em;
     font-size: var(--text-lg);
     color: var(--color-text-muted);
-    max-width: 52ch;
   }
 
-  .hint {
-    margin-top: var(--space-5);
-    font-weight: var(--weight-medium);
+  .note {
+    max-width: 34em;
+    font-size: 0.9375rem;
+    color: var(--color-text-muted);
   }
 
-  kbd {
-    padding: 0.05em 0.4em;
-    border: 1px solid var(--color-border);
-    border-bottom-width: 2px;
-    border-radius: var(--radius-control);
-    color: var(--color-accent);
+  .features {
+    border-block: 1px solid var(--color-border);
+    background: var(--color-surface);
+    scroll-margin-top: var(--space-4);
+  }
+
+  .features-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-block: var(--space-9);
+  }
+
+  h2 {
+    max-width: 18em;
+    font-size: var(--text-3xl);
+    font-weight: var(--weight-black);
+    line-height: var(--leading-snug);
+    letter-spacing: -0.03em;
+  }
+
+  .feature {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-7);
+    scroll-margin-top: var(--space-5);
+  }
+
+  .feature.flipped {
+    flex-direction: row-reverse;
+  }
+
+  .feature-text {
+    display: flex;
+    flex: 1 1 22rem;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+
+  .feature-text h3 {
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-black);
+    letter-spacing: -0.02em;
+  }
+
+  .feature-text p {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+  }
+
+  .feature-reply {
+    flex: 1 1 26rem;
+    min-width: 0;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chips code {
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    border-radius: 8px;
+    background: var(--color-surface-2);
+    color: var(--color-text);
+  }
+
+  .replies-note {
+    margin-top: calc(var(--space-6) * -1);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .faq {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6) var(--space-7);
+    padding-bottom: var(--space-9);
+    scroll-margin-top: var(--space-4);
+  }
+
+  .faq h2 {
+    flex: 1 1 16rem;
+  }
+
+  .questions {
+    flex: 3 1 32rem;
+    min-width: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .questions details {
+    padding-block: var(--space-5);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .questions summary {
+    font-size: var(--text-lg);
     font-weight: var(--weight-bold);
+    cursor: pointer;
+  }
+
+  .questions p {
+    margin-top: var(--space-3);
+    color: var(--color-text-muted);
+  }
+
+  .closing {
+    background: var(--color-surface-inverse);
+    color: var(--color-text-inverse);
+    --mark-head: var(--color-text-inverse);
+    --mark-eye: var(--color-surface-inverse);
+  }
+
+  .closing-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    padding-block: var(--space-8);
+  }
+
+  .closing-text {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  .closing-text p {
+    max-width: 16em;
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-black);
+    line-height: var(--leading-snug);
+    letter-spacing: -0.02em;
+  }
+
+  @media (max-width: 30rem) {
+    :global(.closing-mark) {
+      width: 48px;
+      height: 48px;
+    }
   }
 </style>

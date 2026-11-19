@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { setupCommandList } from '../../src/scripts/command-list';
+import { applyLocale } from '../../src/scripts/locale';
 
 /** Renders an entry like CommandList.astro does. */
 function entry(
@@ -87,6 +88,10 @@ describe('setupCommandList', () => {
     document.body.innerHTML = '';
   });
 
+  afterEach(() => {
+    document.documentElement.lang = '';
+  });
+
   it('[ERROR] leaves the filter hidden when a part of the list is missing', () => {
     document.body.innerHTML =
       '<section data-command-list><div data-list-filter hidden></div></section>';
@@ -171,5 +176,31 @@ describe('setupCommandList', () => {
     list.input.dispatchEvent(event);
 
     expect(event.defaultPrevented).toBe(false);
+  });
+
+  it('[SUCCESS] talks in English when the page is in English', () => {
+    document.documentElement.lang = 'en';
+    const list = parts(renderList());
+
+    type(list.input, 'karaoke');
+
+    expect(list.status.textContent).toBe('0 results');
+    expect(list.empty.textContent).toBe(
+      'No command matches “karaoke”. Try another word.',
+    );
+
+    type(list.input, 'gas');
+
+    expect(list.status.textContent).toBe('1 result');
+  });
+
+  it('[SUCCESS] says it again in the new language when the page changes language', () => {
+    document.documentElement.lang = 'es';
+    const list = parts(renderList());
+    type(list.input, 'weather');
+
+    applyLocale(document, 'en');
+
+    expect(list.status.textContent).toBe('1 result');
   });
 });
