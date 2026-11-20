@@ -1,28 +1,23 @@
+import { t } from '../i18n/i18n';
+import { parseLocale } from '../i18n/locales';
 import { filterEntries } from '../lib/command-search';
 import { LOCALE_CHANGE_EVENT } from './locale';
 import { readEntry } from './read-entry';
 import type { ListItem, ListMessages } from './types/command-list.types';
 
-const SPANISH: ListMessages = {
-  count: count => (count === 1 ? '1 resultado' : `${count} resultados`),
-  empty: query =>
-    `Ningún comando coincide con «${query}». Prueba con el nombre en inglés o con otra palabra.`,
-};
-
-const MESSAGES: Record<string, ListMessages> = {
-  es: SPANISH,
-  en: {
-    count: count => (count === 1 ? '1 result' : `${count} results`),
-    empty: query => `No command matches “${query}”. Try another word.`,
-  },
-};
-
 /**
  * @param doc - The document.
  * @returns The texts of the filter in the language the page shows.
  */
-const messagesOf = (doc: Document): ListMessages =>
-  MESSAGES[doc.documentElement.lang] ?? SPANISH;
+function messagesOf(doc: Document): ListMessages {
+  const locale = parseLocale(doc.documentElement.dataset['locale']);
+
+  return {
+    count: count =>
+      t({ id: 'commands.resultCount', params: { count }, locale }),
+    empty: query => t({ id: 'commands.noResults', params: { query }, locale }),
+  };
+}
 
 /**
  * Says how many entries match, or nothing when there is no query.

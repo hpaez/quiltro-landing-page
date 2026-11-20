@@ -6,9 +6,10 @@ const LOCALIZED_ATTRIBUTES = ['aria-label', 'placeholder'];
 
 /**
  * Picks the language of the page before it paints: the one the person chose
- * before, or else the first language of the browser the page is written in.
- * It runs from a file in the `<head>`, so it must not use anything from
- * outside itself.
+ * before, or else the first language of the browser the site speaks. A tag the
+ * site has as it is (`es-ES`) wins; otherwise its base language picks the
+ * variant (`es-CL` and `es` give `es-419`). It runs from a file in the
+ * `<head>`, so it must not use anything from outside itself.
  *
  * @param settings - Languages of the page and where the choice is kept.
  */
@@ -20,10 +21,18 @@ export function initLocale(settings: LocaleSettings): void {
     saved = '';
   }
 
+  const pick = (tag: string): string | undefined => {
+    const exact = settings.supported.find(
+      locale => locale.toLowerCase() === tag.toLowerCase(),
+    );
+    return exact ?? settings.byBase[(tag.split('-')[0] ?? '').toLowerCase()];
+  };
+
   const chosen =
     [saved, ...navigator.languages]
-      .map(tag => (tag.split('-')[0] ?? '').toLowerCase())
-      .find(tag => settings.supported.includes(tag)) ?? settings.fallback;
+      .filter(tag => tag !== '')
+      .map(pick)
+      .find(locale => locale !== undefined) ?? settings.fallback;
 
   document.documentElement.lang = chosen;
   document.documentElement.dataset.locale = chosen;
@@ -42,13 +51,14 @@ export function applyLocale(doc: Document, locale: string): void {
   root.lang = locale;
   root.dataset.locale = locale;
 
-  const title = root.getAttribute(`data-title-${locale}`);
+  const suffix = locale.toLowerCase();
+  const title = root.getAttribute(`data-title-${suffix}`);
   if (title) {
     doc.title = title;
   }
 
   for (const attribute of LOCALIZED_ATTRIBUTES) {
-    const source = `data-${attribute}-${locale}`;
+    const source = `data-${attribute}-${suffix}`;
     for (const element of doc.querySelectorAll<HTMLElement>(`[${source}]`)) {
       element.setAttribute(attribute, element.getAttribute(source) ?? '');
     }

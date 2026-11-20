@@ -1,9 +1,5 @@
-import { Locale } from './types/locale.types';
-
-const INTL_LOCALES: Record<Locale, string> = {
-  [Locale.Es]: 'es-CL',
-  [Locale.En]: 'en-US',
-};
+import { LOCALES } from '../i18n/locales';
+import type { Locale } from '../i18n/types/i18n.types';
 
 /**
  * Writes a calendar date in words, in the language of the page. The date is read as UTC so
@@ -25,7 +21,7 @@ export function formatLongDate(isoDate: string, locale: Locale): string {
     throw new Error(`"${isoDate}" is not a YYYY-MM-DD date`);
   }
 
-  return new Intl.DateTimeFormat(INTL_LOCALES[locale], {
+  return new Intl.DateTimeFormat(LOCALES[locale].intlLocale, {
     day: 'numeric',
     month: 'long',
     year: 'numeric',

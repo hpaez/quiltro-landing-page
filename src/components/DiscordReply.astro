@@ -1,74 +1,86 @@
 ---
-import { home } from '../data/home';
-import type { EmbedExample } from '../lib/types/examples.types';
+import { examplesOf, groupByValue, localize, t } from '../i18n/i18n';
 import Mark from './Mark.astro';
 import RichLine from './RichLine.astro';
-import Translated from './Translated.astro';
 
-/** Props of an example reply, drawn like a message in Discord. */
+/** Props of an example reply, drawn like a message in Discord, in every language. */
 interface Props {
-  /** The example to show. */
-  example: EmbedExample;
+  /** Catalog entry whose example to show (`weather`). */
+  entryId: string;
 }
 
-const { example } = Astro.props;
-const command = example.invocation
-  .split(' ')
-  .slice(0, example.entryId.split('-').length)
-  .join(' ');
+const { entryId } = Astro.props;
+const groups = groupByValue(
+  localize(locale => {
+    const example = examplesOf(locale).find(item => item.entryId === entryId);
+    if (!example) {
+      throw new Error(`There is no example reply for ${entryId} in ${locale}`);
+    }
+    return example;
+  }),
+);
 ---
 
-<figure class="reply">
-  <p class="invocation">
-    <span class="user-avatar" aria-hidden="true"></span>
-    <span class="user">camila</span>
-    <Translated text={home.usedCommand} />
-    <code>{command}</code>
-  </p>
-  <div class="message">
-    <span class="avatar">
-      <Mark size={28} />
-    </span>
-    <div class="content">
-      <p class="bot">
-        <span class="name">Quiltro</span>
-        <span class="tag">APP</span>
+{groups.map(({ lang, marker, locales: [locale], value: example }) => {
+  const command = example.invocation
+    .split(' ')
+    .slice(0, example.entryId.split('-').length)
+    .join(' ');
+
+  return (
+    <figure class="reply" lang={lang} data-i18n={marker}>
+      <p class="invocation">
+        <span class="user-avatar" aria-hidden="true"></span>
+        <span class="user">camila</span>
+        {locale && t({ id: 'home.usedCommand', locale })}
+        <code>{command}</code>
       </p>
-      <article class="embed" data-embed={example.entryId}>
-        {example.author && <p class="author">{example.author}</p>}
-        {example.title && <h3 class="title">{example.title}</h3>}
-        {example.description && (
-          <p class="description">
-            {example.description.map((line, index) => (
-              <>
-                {index > 0 && <br />}
-                <RichLine line={line} />
-              </>
-            ))}
+      <div class="message">
+        <span class="avatar">
+          <Mark size={28} />
+        </span>
+        <div class="content">
+          <p class="bot">
+            <span class="name">Quiltro</span>
+            <span class="tag">APP</span>
           </p>
-        )}
-        {example.fields.length > 0 && (
-          <dl class="fields">
-            {example.fields.map(field => (
-              <div class:list={['field', { inline: field.inline }]}>
-                <dt>{field.name}</dt>
-                <dd>
-                  {field.value.map((line, index) => (
-                    <>
-                      {index > 0 && <br />}
-                      <RichLine line={line} />
-                    </>
-                  ))}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        )}
-        {example.footer && <p class="footer">{example.footer}</p>}
-      </article>
-    </div>
-  </div>
-</figure>
+          <article class="embed" data-embed={example.entryId}>
+            {example.author && <p class="author">{example.author}</p>}
+            {example.title && <h3 class="title">{example.title}</h3>}
+            {example.description && (
+              <p class="description">
+                {example.description.map((line, index) => (
+                  <>
+                    {index > 0 && <br />}
+                    <RichLine line={line} />
+                  </>
+                ))}
+              </p>
+            )}
+            {example.fields.length > 0 && (
+              <dl class="fields">
+                {example.fields.map(field => (
+                  <div class:list={['field', { inline: field.inline }]}>
+                    <dt>{field.name}</dt>
+                    <dd>
+                      {field.value.map((line, index) => (
+                        <>
+                          {index > 0 && <br />}
+                          <RichLine line={line} />
+                        </>
+                      ))}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {example.footer && <p class="footer">{example.footer}</p>}
+          </article>
+        </div>
+      </div>
+    </figure>
+  );
+})}
 
 <style>
   .reply {

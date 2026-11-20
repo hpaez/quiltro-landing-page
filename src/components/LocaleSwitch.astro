@@ -1,29 +1,24 @@
 ---
-import { ui } from '../data/ui';
-import { LOCALE_NAMES, localeSettings } from '../lib/locale';
-import { Locale } from '../lib/types/locale.types';
-
-const fallback = localeSettings.fallback as Locale;
+import { DEFAULT_LOCALE, LOCALE_LIST } from '../i18n/locales';
+import { localizedAttributes, translations } from '../i18n/i18n';
 ---
 
 <div
   class="locale-switch"
   role="group"
-  aria-label={ui.language[fallback]}
-  data-aria-label-es={ui.language.es}
-  data-aria-label-en={ui.language.en}
+  {...localizedAttributes('aria-label', translations({ id: 'nav.language' }))}
   data-locale-switch
   hidden
 >
-  {Object.values(Locale).map(locale => (
+  {LOCALE_LIST.map(info => (
     <button
       type="button"
-      lang={locale}
-      data-locale-option={locale}
-      aria-pressed={locale === fallback ? 'true' : 'false'}
-      title={LOCALE_NAMES[locale]}
+      lang={info.locale}
+      data-locale-option={info.locale}
+      aria-pressed={info.locale === DEFAULT_LOCALE ? 'true' : 'false'}
+      title={info.label}
     >
-      {locale.toUpperCase()}
+      {info.short}
     </button>
   ))}
 </div>

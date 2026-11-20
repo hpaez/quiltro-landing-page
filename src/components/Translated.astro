@@ -1,16 +1,35 @@
 ---
-import type { LocalizedText } from '../lib/types/locale.types';
-import { Locale } from '../lib/types/locale.types';
+import { groupByValue, translations } from '../i18n/i18n';
+import type {
+  LocalizedText,
+  MessageKey,
+  MessageParams,
+} from '../i18n/types/i18n.types';
 
-/** Props of a short text shown in the language of the page. */
+/**
+ * Props of a short text shown in the language of the page: a key of the catalogs, or a text
+ * already written in every language (such as a description that comes from Discord).
+ */
 interface Props {
-  /** The text in every language. */
-  text: LocalizedText;
+  /** Key of the text in the catalogs. */
+  id?: MessageKey;
+  /** Values of its `{name}` placeholders. */
+  params?: MessageParams;
+  /** The text in every language, when it does not come from the catalogs. */
+  text?: LocalizedText;
 }
 
-const { text } = Astro.props;
+const { id, params, text } = Astro.props;
+const values =
+  text ?? (id ? translations({ id, ...(params && { params }) }) : undefined);
+
+if (!values) {
+  throw new Error('Translated needs an id or a text');
+}
+
+const groups = groupByValue(values);
 ---
 
-{Object.values(Locale).map(locale => (
-  <span lang={locale} data-i18n={locale} set:text={text[locale]} />
+{groups.map(group => (
+  <span lang={group.lang} data-i18n={group.marker} set:text={group.value} />
 ))}

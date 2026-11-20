@@ -1,19 +1,16 @@
 import { initLocale } from '../scripts/locale';
 import { initTheme } from '../scripts/theme';
+import { DEFAULT_LOCALE, LOCALE_BY_BASE, LOCALE_LIST } from '../i18n/locales';
 import type { LocaleSettings, ThemeSettings } from './types/locale.types';
-import { Locale, Theme } from './types/locale.types';
-
-export const LOCALE_NAMES: Record<Locale, string> = {
-  [Locale.Es]: 'Español',
-  [Locale.En]: 'English',
-};
+import { Theme } from './types/locale.types';
 
 export const SITE_INIT_PATH = '/site-init.js';
 
 export const localeSettings: LocaleSettings = {
   storageKey: 'quiltro.locale',
-  supported: Object.values(Locale),
-  fallback: Locale.En,
+  supported: LOCALE_LIST.map(info => info.locale),
+  byBase: { ...LOCALE_BY_BASE },
+  fallback: DEFAULT_LOCALE,
 };
 
 export const themeSettings: ThemeSettings = {

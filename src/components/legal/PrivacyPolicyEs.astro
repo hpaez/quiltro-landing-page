@@ -1,8 +1,7 @@
 ---
 import ServiceTable from '../ServiceTable.astro';
-import { legalInfo } from '../../data/legal';
-import { legalPaths } from '../../data/ui';
-import { Locale } from '../../lib/types/locale.types';
+import { legalInfo, legalPaths } from '../../data/legal';
+import { Locale } from '../../i18n/types/i18n.types';
 
 const email = legalInfo.contactEmail;
 ---
@@ -26,9 +25,9 @@ const email = legalInfo.contactEmail;
     usas.
   </li>
   <li>
-    Guarda pocos datos: los ajustes de música de cada servidor, tus playlists,
-    el historial de canciones de cada servidor y los canales donde anuncia
-    juegos gratis.
+    Guarda pocos datos: el idioma y los ajustes de música de cada servidor, tus
+    playlists, el historial de canciones de cada servidor y los canales donde
+    anuncia juegos gratis.
   </li>
   <li>
     Para responder, envía lo que escribes en un comando al servicio que tiene
@@ -72,6 +71,12 @@ const email = legalInfo.contactEmail;
   para responderte y no se guarda.
 </p>
 <ul>
+  <li>
+    <strong>Idioma del servidor</strong>: el ID del servidor y el idioma en que
+    responde Quiltro. Lo eligen los administradores con
+    <code>/config language</code> y se guarda hasta que lo cambien o pidan que
+    se borre.
+  </li>
   <li>
     <strong>Ajustes de música del servidor</strong>: el ID del servidor, el rol
     de DJ y si están activas la votación para saltar y SponsorBlock. Los eligen
@@ -120,10 +125,10 @@ const email = legalInfo.contactEmail;
   se guardan como máximo 30 MB por servicio y lo más antiguo se sobrescribe.
 </p>
 <p>
-  <strong>Al sacar a Quiltro de un servidor</strong>, sus ajustes de música,
-  anuncios e historial se borran de inmediato; si el bot estaba apagado, se
-  borran la próxima vez que se inicie. Las playlists no se borran, porque son de
-  cada usuario y no del servidor.
+  <strong>Al sacar a Quiltro de un servidor</strong>, su idioma, sus ajustes de
+  música, anuncios e historial se borran de inmediato; si el bot estaba apagado,
+  se borran la próxima vez que se inicie. Las playlists no se borran, porque son
+  de cada usuario y no del servidor.
 </p>
 
 <h2>4. Servicios externos</h2>
@@ -133,7 +138,7 @@ const email = legalInfo.contactEmail;
   del servidor del bot. Cada servicio trata esos datos según su propia política
   de privacidad.
 </p>
-<ServiceTable locale={Locale.Es} />
+<ServiceTable locale={Locale.SpanishLatam} />
 <p>
   Cuando un comando falla, el mensaje de error puede traer un gif de Giphy, que
   se busca con una palabra fija según el tipo de error, sin datos tuyos.

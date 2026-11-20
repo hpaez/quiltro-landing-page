@@ -10,7 +10,8 @@ import type { LocaleSettings } from '../../src/lib/types/locale.types';
 
 const settings: LocaleSettings = {
   storageKey: 'quiltro.locale',
-  supported: ['es', 'en'],
+  supported: ['en', 'es-ES', 'es-419'],
+  byBase: { en: 'en', es: 'es-419' },
   fallback: 'en',
 };
 
@@ -23,19 +24,19 @@ function browserLanguages(...languages: string[]): void {
   vi.spyOn(navigator, 'languages', 'get').mockReturnValue(languages);
 }
 
-/** Renders a page in two languages, like Base.astro and LocaleSwitch.astro do. */
+/** Renders a page in two of its languages, like Base.astro and LocaleSwitch.astro do. */
 function renderPage(): void {
   const root = document.documentElement;
   root.lang = 'en';
   root.dataset.locale = 'en';
-  root.setAttribute('data-title-es', 'Política de privacidad · Quiltro');
+  root.setAttribute('data-title-es-419', 'Política de privacidad · Quiltro');
   root.setAttribute('data-title-en', 'Privacy Policy · Quiltro');
   document.title = 'Privacy Policy · Quiltro';
   document.body.innerHTML = `
-    <nav aria-label="Main" data-aria-label-es="Principal" data-aria-label-en="Main"></nav>
-    <input placeholder="find" data-placeholder-es="buscar" data-placeholder-en="find" />
+    <nav aria-label="Main" data-aria-label-es-419="Principal" data-aria-label-en="Main"></nav>
+    <input placeholder="find" data-placeholder-es-419="buscar" data-placeholder-en="find" />
     <div data-locale-switch hidden>
-      <button data-locale-option="es" aria-pressed="false">Español</button>
+      <button data-locale-option="es-419" aria-pressed="false">Español</button>
       <button data-locale-option="en" aria-pressed="true">English</button>
     </div>
   `;
@@ -57,7 +58,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.unstubAllGlobals();
   document.documentElement.removeAttribute('data-locale');
-  document.documentElement.removeAttribute('data-title-es');
+  document.documentElement.removeAttribute('data-title-es-419');
   document.documentElement.removeAttribute('data-title-en');
 });
 
@@ -77,7 +78,7 @@ describe('initLocale', () => {
 
     initLocale(settings);
 
-    expect(document.documentElement.dataset.locale).toBe('es');
+    expect(document.documentElement.dataset.locale).toBe('es-419');
   });
 
   it('[ERROR] uses the browser when the storage cannot be read', () => {
@@ -90,7 +91,7 @@ describe('initLocale', () => {
 
     initLocale(settings);
 
-    expect(document.documentElement.dataset.locale).toBe('es');
+    expect(document.documentElement.dataset.locale).toBe('es-419');
   });
 
   it('[SUCCESS] takes the first language of the browser the page has', () => {
@@ -98,8 +99,35 @@ describe('initLocale', () => {
 
     initLocale(settings);
 
-    expect(document.documentElement.lang).toBe('es');
-    expect(document.documentElement.dataset.locale).toBe('es');
+    expect(document.documentElement.lang).toBe('es-419');
+    expect(document.documentElement.dataset.locale).toBe('es-419');
+  });
+
+  it('[SUCCESS] takes a variant the site has as it is', () => {
+    browserLanguages('es-ES', 'en-US');
+
+    initLocale(settings);
+
+    expect(document.documentElement.lang).toBe('es-ES');
+  });
+
+  it('[SUCCESS] gives Latin American Spanish to any other Spanish', () => {
+    for (const tag of ['es-MX', 'es-AR', 'es', 'ES-cl']) {
+      browserLanguages(tag);
+
+      initLocale(settings);
+
+      expect(document.documentElement.dataset.locale).toBe('es-419');
+    }
+  });
+
+  it('[SUCCESS] moves a choice saved before the variants existed to Latin American Spanish', () => {
+    localStorage.setItem(settings.storageKey, 'es');
+    browserLanguages('en-US');
+
+    initLocale(settings);
+
+    expect(document.documentElement.dataset.locale).toBe('es-419');
   });
 
   it('[SUCCESS] prefers the language the person chose before', () => {
@@ -115,9 +143,9 @@ describe('initLocale', () => {
 describe('applyLocale', () => {
   it('[ERROR] keeps the title when the page has none for that language', () => {
     renderPage();
-    document.documentElement.removeAttribute('data-title-es');
+    document.documentElement.removeAttribute('data-title-es-419');
 
-    applyLocale(document, 'es');
+    applyLocale(document, 'es-419');
 
     expect(document.title).toBe('Privacy Policy · Quiltro');
   });
@@ -125,10 +153,10 @@ describe('applyLocale', () => {
   it('[SUCCESS] updates the language, the title, the accessible names and the switch', () => {
     renderPage();
 
-    applyLocale(document, 'es');
+    applyLocale(document, 'es-419');
 
-    expect(document.documentElement.lang).toBe('es');
-    expect(document.documentElement.dataset.locale).toBe('es');
+    expect(document.documentElement.lang).toBe('es-419');
+    expect(document.documentElement.dataset.locale).toBe('es-419');
     expect(document.title).toBe('Política de privacidad · Quiltro');
     expect(document.querySelector('nav')?.getAttribute('aria-label')).toBe(
       'Principal',
@@ -136,8 +164,22 @@ describe('applyLocale', () => {
     expect(document.querySelector('input')?.getAttribute('placeholder')).toBe(
       'buscar',
     );
-    expect(option('es').getAttribute('aria-pressed')).toBe('true');
+    expect(option('es-419').getAttribute('aria-pressed')).toBe('true');
     expect(option('en').getAttribute('aria-pressed')).toBe('false');
+  });
+
+  it('[SUCCESS] reads the texts of a variant from its lowercase attributes', () => {
+    renderPage();
+    document.documentElement.setAttribute(
+      'data-title-es-es',
+      'Política de privacidad (ES) · Quiltro',
+    );
+
+    applyLocale(document, 'es-ES');
+
+    expect(document.documentElement.lang).toBe('es-ES');
+    expect(document.title).toBe('Política de privacidad (ES) · Quiltro');
+    document.documentElement.removeAttribute('data-title-es-es');
   });
 
   it('[SUCCESS] tells the scripts of the page which language it shows now', () => {
@@ -147,9 +189,9 @@ describe('applyLocale', () => {
       heard.push((event as CustomEvent<string>).detail);
     });
 
-    applyLocale(document, 'es');
+    applyLocale(document, 'es-419');
 
-    expect(heard).toEqual(['es']);
+    expect(heard).toEqual(['es-419']);
   });
 });
 
@@ -163,9 +205,9 @@ describe('setupLocaleSwitch', () => {
     });
     setupLocaleSwitch(document, settings);
 
-    option('es').click();
+    option('es-419').click();
 
-    expect(document.documentElement.dataset.locale).toBe('es');
+    expect(document.documentElement.dataset.locale).toBe('es-419');
   });
 
   it('[ERROR] uses the fallback when the page says no language', () => {
@@ -179,14 +221,14 @@ describe('setupLocaleSwitch', () => {
 
   it('[SUCCESS] shows the switch, in sync with the language picked before paint', () => {
     renderPage();
-    document.documentElement.dataset.locale = 'es';
+    document.documentElement.dataset.locale = 'es-419';
 
     setupLocaleSwitch(document, settings);
 
     expect(
       document.querySelector<HTMLElement>('[data-locale-switch]')?.hidden,
     ).toBe(false);
-    expect(option('es').getAttribute('aria-pressed')).toBe('true');
+    expect(option('es-419').getAttribute('aria-pressed')).toBe('true');
     expect(document.title).toBe('Política de privacidad · Quiltro');
   });
 
@@ -194,9 +236,9 @@ describe('setupLocaleSwitch', () => {
     renderPage();
     setupLocaleSwitch(document, settings);
 
-    option('es').click();
+    option('es-419').click();
 
-    expect(document.documentElement.dataset.locale).toBe('es');
-    expect(localStorage.getItem(settings.storageKey)).toBe('es');
+    expect(document.documentElement.dataset.locale).toBe('es-419');
+    expect(localStorage.getItem(settings.storageKey)).toBe('es-419');
   });
 });

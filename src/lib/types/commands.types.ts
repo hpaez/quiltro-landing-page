@@ -1,4 +1,4 @@
-import type { LocalizedText } from './locale.types';
+import type { LocalizedText, MessageKey } from '../../i18n/types/i18n.types';
 import type { DiscordCredentials } from './discord.types';
 
 /** Where the build reads the commands from. */
@@ -37,8 +37,8 @@ export type CommandsConfig = DiscordCommandsConfig | FixtureCommandsConfig;
 export interface CategoryDefinition {
   /** The category. */
   category: Category;
-  /** Heading of the category on the site, in every language. */
-  title: LocalizedText;
+  /** Key of the heading of the category on the site. */
+  title: MessageKey;
   /** Anchor of the category on the page (`category-music`); it must not match a command name. */
   anchor: string;
   /** Names of the commands in the category, without the slash. */
@@ -49,12 +49,12 @@ export interface CategoryDefinition {
 export interface CatalogArgument {
   /** Name of the argument (`query`). */
   name: string;
-  /** Description of the argument. */
-  description: string;
+  /** Description of the argument, in every language. */
+  description: LocalizedText;
   /** Whether the user must fill it in. */
   required: boolean;
-  /** Names of the fixed values the user picks from, when the argument has them. */
-  choices?: string[];
+  /** Names of the fixed values the user picks from, in every language, when the argument has them. */
+  choices?: LocalizedText[];
 }
 
 /** One way to use a command: the command itself, or one of its subcommands. */
@@ -63,8 +63,8 @@ export interface CatalogEntry {
   id: string;
   /** How to type it, with required arguments in `<>` and optional ones in `[]` (`/music play <query>`). */
   usage: string;
-  /** What it does. */
-  description: string;
+  /** What it does, in every language. */
+  description: LocalizedText;
   /** Its arguments, required ones first. */
   arguments: CatalogArgument[];
 }
@@ -73,8 +73,8 @@ export interface CatalogEntry {
 export interface CatalogCommand {
   /** Name of the command, without the slash (`music`). */
   name: string;
-  /** What the command does. */
-  description: string;
+  /** What the command does, in every language. */
+  description: LocalizedText;
   /** The command itself when it has no subcommands, otherwise one entry per subcommand. */
   entries: CatalogEntry[];
 }

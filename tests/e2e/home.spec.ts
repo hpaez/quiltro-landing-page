@@ -15,7 +15,7 @@ test.describe('home page', () => {
     await input.press('Escape');
     await expect(input).toHaveValue('');
     await expect(page.locator('#commands [data-entry]:visible')).toHaveCount(
-      51,
+      52,
     );
   });
 
@@ -109,8 +109,9 @@ test.describe('without JavaScript', () => {
   }) => {
     await page.goto('/');
 
-    await expect(page.getByText('Sonando ahora')).toBeVisible();
-    await expect(page.locator('#commands [data-entry]')).toHaveCount(51);
+    await expect(page.getByText('Now playing')).toBeVisible();
+    await expect(page.getByText('Sonando ahora')).toBeHidden();
+    await expect(page.locator('#commands [data-entry]')).toHaveCount(52);
     await expect(
       page.locator('.hero').getByRole('link', { name: 'Add to Discord' }),
     ).toBeVisible();

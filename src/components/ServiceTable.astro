@@ -1,28 +1,21 @@
 ---
 import { externalServices } from '../data/legal';
-import { Locale } from '../lib/types/locale.types';
+import { t } from '../i18n/i18n';
+import type { Locale } from '../i18n/types/i18n.types';
 
 /** Props of the table of external services the bot sends data to. */
 interface Props {
-  /** Language of the page. */
+  /** Language of the document the table is in. */
   locale: Locale;
 }
 
 const { locale } = Astro.props;
-const headings =
-  locale === Locale.Es
-    ? {
-        caption: 'Servicios externos que consulta Quiltro',
-        service: 'Servicio',
-        commands: 'Comandos',
-        receives: 'Qué recibe',
-      }
-    : {
-        caption: 'External services Quiltro calls',
-        service: 'Service',
-        commands: 'Commands',
-        receives: 'What it receives',
-      };
+const headings = {
+  caption: t({ id: 'legal.servicesCaption', locale }),
+  service: t({ id: 'legal.service', locale }),
+  commands: t({ id: 'legal.commands', locale }),
+  receives: t({ id: 'legal.receives', locale }),
+};
 ---
 
 <div class="table-wrap">
@@ -40,7 +33,7 @@ const headings =
         <tr>
           <th scope="row">
             <a href={service.url} rel="noopener noreferrer">
-              {service.name}
+              {t({ id: `legal.services.${service.id}.name`, locale })}
             </a>
           </th>
           <td data-label={headings.commands}>
@@ -51,7 +44,9 @@ const headings =
               </>
             ))}
           </td>
-          <td data-label={headings.receives}>{service.receives[locale]}</td>
+          <td data-label={headings.receives}>
+            {t({ id: `legal.services.${service.id}.receives`, locale })}
+          </td>
         </tr>
       ))}
     </tbody>

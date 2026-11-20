@@ -1,6 +1,5 @@
 ---
 import { botInfo } from '../data/bot';
-import { ui } from '../data/ui';
 import { buildInviteUrl } from '../lib/invite';
 import { InstallType } from '../lib/types/bot.types';
 import Translated from './Translated.astro';
@@ -21,14 +20,14 @@ const { withApps = false, size = 'large' } = Astro.props;
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
       <path d="M12 5v14M5 12h14"></path>
     </svg>
-    <Translated text={ui.addToServer} />
+    <Translated id="nav.addToServer" />
   </a>
   {withApps && (
     <a
       class="button secondary"
       href={buildInviteUrl(botInfo, InstallType.User)}
     >
-      <Translated text={ui.addToApps} />
+      <Translated id="nav.addToApps" />
     </a>
   )}
 </div>

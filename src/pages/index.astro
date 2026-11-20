@@ -5,58 +5,45 @@ import InstallButtons from '../components/InstallButtons.astro';
 import Mark from '../components/Mark.astro';
 import Translated from '../components/Translated.astro';
 import { categories } from '../data/categories';
-import { examples } from '../data/examples';
-import { features, home, questions } from '../data/home';
+import { features, questions } from '../data/home';
+import { translations } from '../i18n/i18n';
 import Base from '../layouts/Base.astro';
 import { buildCatalog } from '../lib/catalog';
 import { loadCommands } from '../lib/commands';
-import type { EmbedExample } from '../lib/types/examples.types';
-import type { LocalizedText } from '../lib/types/locale.types';
 
 const catalog = buildCatalog(await loadCommands(), categories);
 const commandCount = catalog.reduce(
   (total, section) => total + section.commands.length,
   0,
 );
-const lede: LocalizedText = {
-  es: home.lede.es.replace('{count}', String(commandCount)),
-  en: home.lede.en.replace('{count}', String(commandCount)),
-};
-const exampleOf = (id: string): EmbedExample => {
-  const example = examples.find(item => item.entryId === id);
-  if (!example) {
-    throw new Error(`There is no example reply for ${id}`);
-  }
-  return example;
-};
 const HERO_EXAMPLE = 'weather';
 ---
 
-<Base title={home.pageTitle} appendSiteName={false}>
+<Base title={translations({ id: 'meta.homeTitle' })} appendSiteName={false}>
   <link slot="head" rel="stylesheet" href="/embed-colors.css" />
 
   <section class="hero container" aria-labelledby="hero-title">
     <div class="intro">
       <h1 id="hero-title">
-        <Translated text={home.headline} />
+        <Translated id="home.headline" />
       </h1>
       <p class="lede">
-        <Translated text={lede} />
+        <Translated id="home.lede" params={{ count: commandCount }} />
       </p>
       <InstallButtons withApps />
       <p class="note">
-        <Translated text={home.heroNote} />
+        <Translated id="home.heroNote" />
       </p>
     </div>
     <div class="showcase">
-      <DiscordReply example={exampleOf(HERO_EXAMPLE)} />
+      <DiscordReply entryId={HERO_EXAMPLE} />
     </div>
   </section>
 
   <section id="features" class="features" aria-labelledby="features-title">
     <div class="container features-inner">
       <h2 id="features-title">
-        <Translated text={home.featuresTitle} />
+        <Translated id="home.featuresTitle" />
       </h2>
       {features.map((feature, index) => (
         <article
@@ -65,10 +52,10 @@ const HERO_EXAMPLE = 'weather';
         >
           <div class="feature-text">
             <h3>
-              <Translated text={feature.title} />
+              <Translated id={feature.title} />
             </h3>
             <p>
-              <Translated text={feature.text} />
+              <Translated id={feature.text} />
             </p>
             <ul class="chips">
               {feature.commands.map(command => (
@@ -79,12 +66,12 @@ const HERO_EXAMPLE = 'weather';
             </ul>
           </div>
           <div class="feature-reply">
-            <DiscordReply example={exampleOf(feature.exampleId)} />
+            <DiscordReply entryId={feature.exampleId} />
           </div>
         </article>
       ))}
       <p class="replies-note">
-        <Translated text={home.repliesNote} />
+        <Translated id="home.repliesNote" />
       </p>
     </div>
   </section>
@@ -93,16 +80,16 @@ const HERO_EXAMPLE = 'weather';
 
   <section id="faq" class="faq container" aria-labelledby="faq-title">
     <h2 id="faq-title">
-      <Translated text={home.faqTitle} />
+      <Translated id="home.faqTitle" />
     </h2>
     <div class="questions">
       {questions.map(item => (
         <details>
           <summary>
-            <Translated text={item.question} />
+            <Translated id={item.question} />
           </summary>
           <p>
-            <Translated text={item.answer} />
+            <Translated id={item.answer} />
           </p>
         </details>
       ))}
@@ -114,7 +101,7 @@ const HERO_EXAMPLE = 'weather';
       <div class="closing-text">
         <Mark size={72} class="closing-mark" />
         <p id="closing-title">
-          <Translated text={home.closing} />
+          <Translated id="home.closing" />
         </p>
       </div>
       <InstallButtons />

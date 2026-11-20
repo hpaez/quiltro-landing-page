@@ -49,7 +49,7 @@ function pictures(node: OgChild): string[] {
 describe('buildOgTree', () => {
   it('[ERROR] still writes the line about the commands with none', () => {
     expect(texts(buildOgTree({ commandCount: 0 })).join(' ')).toContain(
-      '0 comandos',
+      '0 commands',
     );
   });
 
@@ -57,7 +57,7 @@ describe('buildOgTree', () => {
     const all = texts(buildOgTree({ commandCount: 28 }));
 
     expect(all).toContain('quiltro');
-    expect(all.join(' ')).toContain('28 comandos, con respuestas en español.');
+    expect(all.join(' ')).toContain('28 commands, in English and Spanish.');
   });
 
   it('[SUCCESS] draws the isotype from an inline SVG', () => {

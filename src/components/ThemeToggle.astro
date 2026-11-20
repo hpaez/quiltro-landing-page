@@ -1,17 +1,11 @@
 ---
-import { ui } from '../data/ui';
-import { localeSettings } from '../lib/locale';
-import type { Locale } from '../lib/types/locale.types';
-
-const fallback = localeSettings.fallback as Locale;
+import { localizedAttributes, translations } from '../i18n/i18n';
 ---
 
 <button
   type="button"
   class="theme-toggle"
-  aria-label={ui.darkTheme[fallback]}
-  data-aria-label-es={ui.darkTheme.es}
-  data-aria-label-en={ui.darkTheme.en}
+  {...localizedAttributes('aria-label', translations({ id: 'nav.darkTheme' }))}
   aria-pressed="false"
   data-theme-toggle
   hidden

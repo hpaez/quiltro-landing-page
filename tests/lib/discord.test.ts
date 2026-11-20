@@ -104,8 +104,43 @@ describe('parseDiscordCommands', () => {
         type: DiscordCommandType.ChatInput,
         name: 'ping',
         description: 'Checks that Quiltro is alive',
+        description_localizations: null,
       },
     ]);
+  });
+
+  it('[SUCCESS] keeps the translations of the descriptions and the choices', () => {
+    const [command] = parseDiscordCommands([
+      {
+        ...ping,
+        description_localizations: { 'es-419': 'Revisa que Quiltro esté vivo' },
+        options: [
+          {
+            type: DiscordOptionType.String,
+            name: 'mode',
+            description: 'Mode',
+            description_localizations: { 'es-ES': 'Modo' },
+            choices: [
+              {
+                name: 'Fast',
+                name_localizations: { 'es-419': 'Rápido' },
+                value: 'fast',
+              },
+            ],
+          },
+        ],
+      },
+    ]);
+
+    expect(command?.description_localizations).toEqual({
+      'es-419': 'Revisa que Quiltro esté vivo',
+    });
+    expect(command?.options?.[0]?.description_localizations).toEqual({
+      'es-ES': 'Modo',
+    });
+    expect(command?.options?.[0]?.choices?.[0]?.name_localizations).toEqual({
+      'es-419': 'Rápido',
+    });
   });
 
   it('[SUCCESS] keeps nested subcommands and their arguments', () => {
@@ -211,7 +246,7 @@ describe('fetchDiscordCommands', () => {
 
     expect(fetchFn).toHaveBeenNthCalledWith(
       2,
-      'https://discord.com/api/v10/applications/1200000000000000000/commands',
+      'https://discord.com/api/v10/applications/1200000000000000000/commands?with_localizations=true',
       {
         headers: {
           'Authorization': `Bearer ${ACCESS_TOKEN}`,

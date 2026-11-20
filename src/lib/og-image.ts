@@ -10,6 +10,8 @@ import type {
   OgImageContent,
   OgStyle,
 } from './types/og-image.types';
+import { t } from '../i18n/i18n';
+import { DEFAULT_LOCALE } from '../i18n/locales';
 
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
@@ -130,7 +132,11 @@ export function buildOgTree(content: OgImageContent): OgElement {
         ]),
         element(
           { fontSize: 38, fontWeight: 500, color: COLORS.muted, maxWidth: 820 },
-          `Música, juegos y datos de Chile para tu servidor de Discord. ${content.commandCount} comandos, con respuestas en español.`,
+          t({
+            id: 'og.tagline',
+            params: { count: content.commandCount },
+            locale: DEFAULT_LOCALE,
+          }),
         ),
       ]),
     ],

@@ -24,7 +24,8 @@ export function normalize(text: string): string {
 
 /**
  * Builds the text the filters match an entry against: its usage and description, the
- * description of its command and the title of its category in every language, normalized.
+ * description of its command and the title of its category, all in every language and each text
+ * once, normalized.
  *
  * @param entry - The entry.
  * @param command - The command it belongs to.
@@ -36,15 +37,14 @@ export function searchTextOf(
   command: CatalogCommand,
   section: CatalogSection,
 ): string {
-  return normalize(
-    [
-      entry.usage,
-      entry.description,
-      command.description,
-      section.title.es,
-      section.title.en,
-    ].join(' '),
-  );
+  const texts = new Set([
+    entry.usage,
+    ...Object.values(entry.description),
+    ...Object.values(command.description),
+    ...Object.values(section.title),
+  ]);
+
+  return normalize([...texts].join(' '));
 }
 
 /**

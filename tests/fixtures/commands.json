@@ -4,11 +4,19 @@
     "type": 1,
     "name": "airquality",
     "description": "Show how the air is in a city, estimated by the Open-Meteo air quality model",
+    "description_localizations": {
+      "es-ES": "Muestra cómo está el aire en una ciudad, según el modelo de calidad del aire de Open-Meteo",
+      "es-419": "Muestra cómo está el aire en una ciudad, según el modelo de calidad del aire de Open-Meteo"
+    },
     "options": [
       {
         "type": 3,
         "name": "search",
         "description": "City or commune (e.g. Santiago)",
+        "description_localizations": {
+          "es-ES": "Ciudad o comuna (ej. Santiago)",
+          "es-419": "Ciudad o comuna (ej. Santiago)"
+        },
         "required": true,
         "autocomplete": true
       }
@@ -19,37 +27,67 @@
     "type": 1,
     "name": "battlefield",
     "description": "Battlefield stats, servers, players online, platoons and BFBan (gametools.network)",
+    "description_localizations": {
+      "es-ES": "Stats de Battlefield, servidores, jugadores online, pelotones y BFBan (gametools.network)",
+      "es-419": "Stats de Battlefield, servidores, jugadores online, pelotones y BFBan (gametools.network)"
+    },
     "options": [
       {
         "type": 3,
         "name": "search",
         "description": "Name to search: a player, a server or a platoon (leave empty to see the players online)",
-        "required": false
+        "description_localizations": {
+          "es-ES": "Nombre a buscar: jugador, servidor o pelotón (vacío para ver los jugadores online)",
+          "es-419": "Nombre a buscar: jugador, servidor o pelotón (vacío para ver los jugadores online)"
+        }
       },
       {
         "type": 3,
         "name": "type",
         "description": "What to show (the stats of a player by default)",
-        "required": false,
+        "description_localizations": {
+          "es-ES": "Qué mostrar (por defecto, las stats de un jugador)",
+          "es-419": "Qué mostrar (por defecto, las stats de un jugador)"
+        },
         "choices": [
           {
             "name": "Player stats",
+            "name_localizations": {
+              "es-ES": "Stats de un jugador",
+              "es-419": "Stats de un jugador"
+            },
             "value": "stats"
           },
           {
             "name": "Servers by name",
+            "name_localizations": {
+              "es-ES": "Servidores por nombre",
+              "es-419": "Servidores por nombre"
+            },
             "value": "servers"
           },
           {
             "name": "Platoon and its members",
+            "name_localizations": {
+              "es-ES": "Pelotón y sus miembros",
+              "es-419": "Pelotón y sus miembros"
+            },
             "value": "platoon"
           },
           {
             "name": "BFBan check of a player",
+            "name_localizations": {
+              "es-ES": "Revisar a un jugador en BFBan",
+              "es-419": "Revisar a un jugador en BFBan"
+            },
             "value": "ban"
           },
           {
             "name": "Players online right now",
+            "name_localizations": {
+              "es-ES": "Jugadores online ahora",
+              "es-419": "Jugadores online ahora"
+            },
             "value": "status"
           }
         ]
@@ -58,7 +96,10 @@
         "type": 3,
         "name": "game",
         "description": "Game (Battlefield 1 by default; every game for the players online)",
-        "required": false,
+        "description_localizations": {
+          "es-ES": "Juego (por defecto Battlefield 1; todos para los jugadores online)",
+          "es-419": "Juego (por defecto Battlefield 1; todos para los jugadores online)"
+        },
         "choices": [
           {
             "name": "Battlefield 6",
@@ -89,11 +130,19 @@
     "type": 1,
     "name": "bip",
     "description": "Show the balance of a bip! card (only you see the answer)",
+    "description_localizations": {
+      "es-ES": "Muestra el saldo de una tarjeta bip! (solo tú ves la respuesta)",
+      "es-419": "Muestra el saldo de una tarjeta bip! (solo tú ves la respuesta)"
+    },
     "options": [
       {
         "type": 3,
         "name": "number",
         "description": "Number on the back of the card",
+        "description_localizations": {
+          "es-ES": "Número al reverso de la tarjeta",
+          "es-419": "Número al reverso de la tarjeta"
+        },
         "required": true
       }
     ]
@@ -103,29 +152,52 @@
     "type": 1,
     "name": "blackdesert",
     "description": "Search Black Desert Online SA players and guilds",
+    "description_localizations": {
+      "es-ES": "Busca jugadores y gremios de Black Desert Online SA",
+      "es-419": "Busca jugadores y gremios de Black Desert Online SA"
+    },
     "options": [
       {
         "type": 3,
         "name": "search",
         "description": "Name to search (guilds need the exact name)",
+        "description_localizations": {
+          "es-ES": "Nombre a buscar (los gremios necesitan el nombre exacto)",
+          "es-419": "Nombre a buscar (los gremios necesitan el nombre exacto)"
+        },
         "required": true
       },
       {
         "type": 3,
         "name": "type",
         "description": "What the name is (family name by default)",
-        "required": false,
+        "description_localizations": {
+          "es-ES": "Qué es el nombre (por defecto, nombre de familia)",
+          "es-419": "Qué es el nombre (por defecto, nombre de familia)"
+        },
         "choices": [
           {
             "name": "Family name (the account name)",
+            "name_localizations": {
+              "es-ES": "Nombre de familia (el de la cuenta)",
+              "es-419": "Nombre de familia (el de la cuenta)"
+            },
             "value": "family"
           },
           {
             "name": "Character name",
+            "name_localizations": {
+              "es-ES": "Nombre de personaje",
+              "es-419": "Nombre de personaje"
+            },
             "value": "character"
           },
           {
             "name": "Guild name",
+            "name_localizations": {
+              "es-ES": "Nombre de gremio",
+              "es-419": "Nombre de gremio"
+            },
             "value": "guild"
           }
         ]
@@ -137,16 +209,28 @@
     "type": 1,
     "name": "card",
     "description": "Card tools: what a BIN is, the BINs of a Chilean bank and official test cards",
+    "description_localizations": {
+      "es-ES": "Herramientas de tarjetas: qué es un BIN, los BINs de un banco chileno y tarjetas de prueba",
+      "es-419": "Herramientas de tarjetas: qué es un BIN, los BINs de un banco chileno y tarjetas de prueba"
+    },
     "options": [
       {
         "type": 1,
         "name": "bin",
         "description": "Network, type, bank and country of the first digits of a card",
+        "description_localizations": {
+          "es-ES": "Red, tipo, banco y país de los primeros dígitos de una tarjeta",
+          "es-419": "Red, tipo, banco y país de los primeros dígitos de una tarjeta"
+        },
         "options": [
           {
             "type": 3,
             "name": "number",
             "description": "The first 6 to 8 digits (never the whole number)",
+            "description_localizations": {
+              "es-ES": "Los primeros 6 a 8 dígitos (nunca el número completo)",
+              "es-419": "Los primeros 6 a 8 dígitos (nunca el número completo)"
+            },
             "required": true
           }
         ]
@@ -155,11 +239,19 @@
         "type": 1,
         "name": "bank",
         "description": "The BINs of a Chilean bank",
+        "description_localizations": {
+          "es-ES": "Los BINs de un banco chileno",
+          "es-419": "Los BINs de un banco chileno"
+        },
         "options": [
           {
             "type": 3,
             "name": "bank",
             "description": "The bank",
+            "description_localizations": {
+              "es-ES": "El banco",
+              "es-419": "El banco"
+            },
             "required": true,
             "choices": [
               {
@@ -262,11 +354,19 @@
         "type": 1,
         "name": "test",
         "description": "Official test cards of a payment provider (sandbox only)",
+        "description_localizations": {
+          "es-ES": "Tarjetas de prueba oficiales de un proveedor de pagos (solo sandbox)",
+          "es-419": "Tarjetas de prueba oficiales de un proveedor de pagos (solo sandbox)"
+        },
         "options": [
           {
             "type": 3,
             "name": "provider",
             "description": "The payment provider",
+            "description_localizations": {
+              "es-ES": "El proveedor de pagos",
+              "es-419": "El proveedor de pagos"
+            },
             "required": true,
             "choices": [
               {
@@ -284,17 +384,70 @@
     ]
   },
   {
+    "id": "1300000000000000100",
+    "type": 1,
+    "name": "config",
+    "description": "Settings of Quiltro in this server",
+    "description_localizations": {
+      "es-ES": "Ajustes de Quiltro en este servidor",
+      "es-419": "Ajustes de Quiltro en este servidor"
+    },
+    "options": [
+      {
+        "type": 1,
+        "name": "language",
+        "description": "Language Quiltro answers in on this server (leave it empty to see the current one)",
+        "description_localizations": {
+          "es-ES": "Idioma en que Quiltro responde en este servidor (vacío para ver el actual)",
+          "es-419": "Idioma en que Quiltro responde en este servidor (vacío para ver el actual)"
+        },
+        "options": [
+          {
+            "type": 3,
+            "name": "language",
+            "description": "The new language",
+            "description_localizations": {
+              "es-ES": "El nuevo idioma",
+              "es-419": "El nuevo idioma"
+            },
+            "choices": [
+              {
+                "name": "🇺🇸 English",
+                "value": "en"
+              },
+              {
+                "name": "🇪🇸 Español (España)",
+                "value": "es-ES"
+              },
+              {
+                "name": "🌎 Español (Latinoamérica)",
+                "value": "es-419"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "1300000000000000006",
     "type": 1,
     "name": "crypto",
     "description": "Price and changes of a cryptocurrency, in dollars and pesos",
+    "description_localizations": {
+      "es-ES": "Precio y cambios de una criptomoneda, en dólares y pesos",
+      "es-419": "Precio y cambios de una criptomoneda, en dólares y pesos"
+    },
     "options": [
       {
         "type": 3,
         "name": "search",
         "description": "Symbol or name (e.g. BTC, ethereum)",
-        "required": true,
-        "autocomplete": false
+        "description_localizations": {
+          "es-ES": "Símbolo o nombre (ej. BTC, ethereum)",
+          "es-419": "Símbolo o nombre (ej. BTC, ethereum)"
+        },
+        "required": true
       }
     ]
   },
@@ -303,11 +456,19 @@
     "type": 1,
     "name": "cs2",
     "description": "Show the Premier rating (Leetify) or FACEIT level and stats of a CS2 player",
+    "description_localizations": {
+      "es-ES": "Muestra el rating de Premier (Leetify) o el nivel y stats de FACEIT de un jugador de CS2",
+      "es-419": "Muestra el rating de Premier (Leetify) o el nivel y stats de FACEIT de un jugador de CS2"
+    },
     "options": [
       {
         "type": 3,
         "name": "source",
         "description": "Where to read the player from",
+        "description_localizations": {
+          "es-ES": "De dónde leer al jugador",
+          "es-419": "De dónde leer al jugador"
+        },
         "required": true,
         "choices": [
           {
@@ -324,6 +485,10 @@
         "type": 3,
         "name": "player",
         "description": "Steam profile link, custom name or SteamID64 (or FACEIT nickname)",
+        "description_localizations": {
+          "es-ES": "Enlace del perfil de Steam, nombre personalizado o SteamID64 (o nickname de FACEIT)",
+          "es-419": "Link del perfil de Steam, nombre personalizado o SteamID64 (o nickname de FACEIT)"
+        },
         "required": true
       }
     ]
@@ -333,12 +498,19 @@
     "type": 1,
     "name": "deals",
     "description": "The best discounts on Steam right now",
+    "description_localizations": {
+      "es-ES": "Los mejores descuentos de Steam ahora mismo",
+      "es-419": "Los mejores descuentos de Steam ahora mismo"
+    },
     "options": [
       {
         "type": 10,
         "name": "max-price",
         "description": "Most a game can cost, in US dollars (15 by default)",
-        "required": false
+        "description_localizations": {
+          "es-ES": "Lo máximo que puede costar un juego, en dólares (15 por defecto)",
+          "es-419": "Lo máximo que puede costar un juego, en dólares (15 por defecto)"
+        }
       }
     ]
   },
@@ -347,11 +519,19 @@
     "type": 1,
     "name": "domain",
     "description": "Info about a domain: registry, DNS records and TLS certificate",
+    "description_localizations": {
+      "es-ES": "Info de un dominio: registro, registros DNS y certificado TLS",
+      "es-419": "Info de un dominio: registro, registros DNS y certificado TLS"
+    },
     "options": [
       {
         "type": 3,
         "name": "name",
         "description": "Domain to look up (example.com; a full link also works)",
+        "description_localizations": {
+          "es-ES": "Dominio a consultar (ejemplo.com; también vale el enlace completo)",
+          "es-419": "Dominio a consultar (ejemplo.com; también sirve el link completo)"
+        },
         "required": true
       }
     ]
@@ -361,15 +541,26 @@
     "type": 1,
     "name": "earthquake",
     "description": "The 5 latest earthquakes, from the USGS or the Chilean CSN",
+    "description_localizations": {
+      "es-ES": "Los 5 últimos sismos, del USGS o del CSN de Chile",
+      "es-419": "Los 5 últimos sismos, del USGS o del CSN de Chile"
+    },
     "options": [
       {
         "type": 3,
         "name": "source",
         "description": "Where to read them from (USGS by default)",
-        "required": false,
+        "description_localizations": {
+          "es-ES": "De dónde leerlos (USGS por defecto)",
+          "es-419": "De dónde leerlos (USGS por defecto)"
+        },
         "choices": [
           {
-            "name": "USGS (Servicio Geológico de EE. UU.)",
+            "name": "USGS (U.S. Geological Survey)",
+            "name_localizations": {
+              "es-ES": "USGS (Servicio Geológico de EE. UU.)",
+              "es-419": "USGS (Servicio Geológico de EE. UU.)"
+            },
             "value": "usgs"
           },
           {
@@ -382,7 +573,10 @@
         "type": 10,
         "name": "min_magnitude",
         "description": "Smallest magnitude to show (4.5 USGS, 3 CSN by default)",
-        "required": false
+        "description_localizations": {
+          "es-ES": "Magnitud mínima a mostrar (por defecto 4,5 en USGS y 3 en CSN)",
+          "es-419": "Magnitud mínima a mostrar (por defecto 4,5 en USGS y 3 en CSN)"
+        }
       }
     ]
   },
@@ -391,23 +585,42 @@
     "type": 1,
     "name": "freegames",
     "description": "Games that Epic Games gives away",
+    "description_localizations": {
+      "es-ES": "Juegos que Epic Games regala",
+      "es-419": "Juegos que Epic Games regala"
+    },
     "options": [
       {
         "type": 3,
         "name": "action",
         "description": "What to do (see what is free by default)",
-        "required": false,
+        "description_localizations": {
+          "es-ES": "Qué hacer (por defecto, ver qué está gratis)",
+          "es-419": "Qué hacer (por defecto, ver qué está gratis)"
+        },
         "choices": [
           {
             "name": "See what is free right now",
+            "name_localizations": {
+              "es-ES": "Ver qué está gratis ahora",
+              "es-419": "Ver qué está gratis ahora"
+            },
             "value": "now"
           },
           {
             "name": "Announce new free games (needs Manage Server)",
+            "name_localizations": {
+              "es-ES": "Anunciar los juegos gratis nuevos (requiere Administrar servidor)",
+              "es-419": "Anunciar los juegos gratis nuevos (requiere Administrar servidor)"
+            },
             "value": "subscribe"
           },
           {
             "name": "Stop announcing them (needs Manage Server)",
+            "name_localizations": {
+              "es-ES": "Dejar de anunciarlos (requiere Administrar servidor)",
+              "es-419": "Dejar de anunciarlos (requiere Administrar servidor)"
+            },
             "value": "unsubscribe"
           }
         ]
@@ -416,7 +629,10 @@
         "type": 7,
         "name": "channel",
         "description": "Channel for the announcements (this one by default)",
-        "required": false
+        "description_localizations": {
+          "es-ES": "Canal para los anuncios (este por defecto)",
+          "es-419": "Canal para los anuncios (este por defecto)"
+        }
       }
     ]
   },
@@ -425,11 +641,19 @@
     "type": 1,
     "name": "fuel",
     "description": "The 3 cheapest gas stations of a commune for 93, 95, 97, diesel and kerosene",
+    "description_localizations": {
+      "es-ES": "Las 3 gasolineras más baratas de una comuna de Chile para 93, 95, 97, diésel y queroseno",
+      "es-419": "Las 3 bencineras más baratas de una comuna para 93, 95, 97, diésel y kerosene"
+    },
     "options": [
       {
         "type": 3,
         "name": "commune",
         "description": "Commune of Chile (e.g. Vallenar)",
+        "description_localizations": {
+          "es-ES": "Comuna de Chile (ej. Vallenar)",
+          "es-419": "Comuna de Chile (ej. Vallenar)"
+        },
         "required": true,
         "autocomplete": true
       }
@@ -440,23 +664,42 @@
     "type": 1,
     "name": "helldivers",
     "description": "Follow the galactic war of Helldivers 2",
+    "description_localizations": {
+      "es-ES": "Sigue la guerra galáctica de Helldivers 2",
+      "es-419": "Sigue la guerra galáctica de Helldivers 2"
+    },
     "options": [
       {
         "type": 3,
         "name": "actions",
         "description": "What to show (Major Orders by default)",
-        "required": false,
+        "description_localizations": {
+          "es-ES": "Qué mostrar (por defecto, las Órdenes Mayores)",
+          "es-419": "Qué mostrar (por defecto, las Órdenes Mayores)"
+        },
         "choices": [
           {
             "name": "Major Orders",
+            "name_localizations": {
+              "es-ES": "Órdenes Mayores",
+              "es-419": "Órdenes Mayores"
+            },
             "value": "orders"
           },
           {
             "name": "Campaigns (busiest fronts)",
+            "name_localizations": {
+              "es-ES": "Campañas (frentes más activos)",
+              "es-419": "Campañas (frentes más activos)"
+            },
             "value": "campaigns"
           },
           {
             "name": "Democracy Space Station",
+            "name_localizations": {
+              "es-ES": "Estación Espacial de la Democracia",
+              "es-419": "Estación Espacial de la Democracia"
+            },
             "value": "station"
           }
         ]
@@ -468,13 +711,20 @@
     "type": 1,
     "name": "justwatch",
     "description": "Details of a movie or series and where to watch it in Chile (JustWatch)",
+    "description_localizations": {
+      "es-ES": "Detalles de una película o serie y dónde verla en Chile (JustWatch)",
+      "es-419": "Detalles de una película o serie y dónde verla en Chile (JustWatch)"
+    },
     "options": [
       {
         "type": 3,
         "name": "search",
         "description": "Title of the movie or series (e.g. Inception)",
-        "required": true,
-        "autocomplete": false
+        "description_localizations": {
+          "es-ES": "Título de la película o serie (ej. Inception)",
+          "es-419": "Título de la película o serie (ej. Inception)"
+        },
+        "required": true
       }
     ]
   },
@@ -483,16 +733,28 @@
     "type": 1,
     "name": "music",
     "description": "Play music in your voice channel",
+    "description_localizations": {
+      "es-ES": "Pon música en tu canal de voz",
+      "es-419": "Pon música en tu canal de voz"
+    },
     "options": [
       {
         "type": 1,
         "name": "play",
         "description": "Play a song or playlist from YouTube, Spotify or SoundCloud, or search one by name",
+        "description_localizations": {
+          "es-ES": "Reproduce una canción o playlist de YouTube, Spotify o SoundCloud, o búscala por su nombre",
+          "es-419": "Reproduce una canción o playlist de YouTube, Spotify o SoundCloud, o búscala por nombre"
+        },
         "options": [
           {
             "type": 3,
             "name": "query",
             "description": "Name of the song, or a link to a song or playlist",
+            "description_localizations": {
+              "es-ES": "Nombre de la canción, o enlace a una canción o playlist",
+              "es-419": "Nombre de la canción, o link a una canción o playlist"
+            },
             "required": true,
             "autocomplete": true
           }
@@ -502,36 +764,55 @@
         "type": 1,
         "name": "pause",
         "description": "Pause the music",
-        "options": []
+        "description_localizations": {
+          "es-ES": "Pausa la música",
+          "es-419": "Pausa la música"
+        }
       },
       {
         "type": 1,
         "name": "resume",
         "description": "Resume the music after a pause",
-        "options": []
+        "description_localizations": {
+          "es-ES": "Sigue con la música después de una pausa",
+          "es-419": "Sigue con la música después de una pausa"
+        }
       },
       {
         "type": 1,
         "name": "skip",
         "description": "Skip the song that is playing",
-        "options": []
+        "description_localizations": {
+          "es-ES": "Salta la canción que está sonando",
+          "es-419": "Salta la canción que está sonando"
+        }
       },
       {
         "type": 1,
         "name": "stop",
         "description": "Stop the music and clear the queue",
-        "options": []
+        "description_localizations": {
+          "es-ES": "Para la música y vacía la cola",
+          "es-419": "Para la música y vacía la cola"
+        }
       },
       {
         "type": 1,
         "name": "queue",
         "description": "Show the songs waiting in the queue",
+        "description_localizations": {
+          "es-ES": "Muestra las canciones que esperan en la cola",
+          "es-419": "Muestra las canciones que esperan en la cola"
+        },
         "options": [
           {
             "type": 4,
             "name": "page",
             "description": "Page of the queue to show (10 songs each)",
-            "required": false
+            "description_localizations": {
+              "es-ES": "Página de la cola a mostrar (10 canciones cada una)",
+              "es-419": "Página de la cola a mostrar (10 canciones cada una)"
+            }
           }
         ]
       },
@@ -539,17 +820,28 @@
         "type": 1,
         "name": "nowplaying",
         "description": "Show the song that is playing now",
-        "options": []
+        "description_localizations": {
+          "es-ES": "Muestra la canción que está sonando",
+          "es-419": "Muestra la canción que está sonando"
+        }
       },
       {
         "type": 1,
         "name": "volume",
         "description": "Change the volume of the music",
+        "description_localizations": {
+          "es-ES": "Cambia el volumen de la música",
+          "es-419": "Cambia el volumen de la música"
+        },
         "options": [
           {
             "type": 4,
             "name": "level",
             "description": "Volume in percent (1 to 100)",
+            "description_localizations": {
+              "es-ES": "Volumen en porcentaje (1 a 100)",
+              "es-419": "Volumen en porcentaje (1 a 100)"
+            },
             "required": true
           }
         ]
@@ -558,23 +850,43 @@
         "type": 1,
         "name": "loop",
         "description": "Repeat the song, the whole queue, or nothing",
+        "description_localizations": {
+          "es-ES": "Repite la canción, toda la cola o nada",
+          "es-419": "Repite la canción, toda la cola o nada"
+        },
         "options": [
           {
             "type": 3,
             "name": "mode",
             "description": "What to repeat",
+            "description_localizations": {
+              "es-ES": "Qué repetir",
+              "es-419": "Qué repetir"
+            },
             "required": true,
             "choices": [
               {
                 "name": "Off",
+                "name_localizations": {
+                  "es-ES": "Nada",
+                  "es-419": "Nada"
+                },
                 "value": "off"
               },
               {
                 "name": "Song",
+                "name_localizations": {
+                  "es-ES": "La canción",
+                  "es-419": "La canción"
+                },
                 "value": "track"
               },
               {
                 "name": "Queue",
+                "name_localizations": {
+                  "es-ES": "La cola",
+                  "es-419": "La cola"
+                },
                 "value": "queue"
               }
             ]
@@ -585,17 +897,28 @@
         "type": 1,
         "name": "shuffle",
         "description": "Shuffle the songs waiting in the queue",
-        "options": []
+        "description_localizations": {
+          "es-ES": "Mezcla las canciones que esperan en la cola",
+          "es-419": "Mezcla las canciones que esperan en la cola"
+        }
       },
       {
         "type": 1,
         "name": "remove",
         "description": "Take a song out of the queue",
+        "description_localizations": {
+          "es-ES": "Quita una canción de la cola",
+          "es-419": "Quita una canción de la cola"
+        },
         "options": [
           {
             "type": 4,
             "name": "position",
             "description": "Number of the song in /music queue",
+            "description_localizations": {
+              "es-ES": "Número de la canción en /music queue",
+              "es-419": "Número de la canción en /music queue"
+            },
             "required": true
           }
         ]
@@ -604,11 +927,19 @@
         "type": 1,
         "name": "seek",
         "description": "Jump to another moment of the song",
+        "description_localizations": {
+          "es-ES": "Salta a otro momento de la canción",
+          "es-419": "Salta a otro momento de la canción"
+        },
         "options": [
           {
             "type": 3,
             "name": "time",
             "description": "Where to go: 1:30, 90 (seconds) or 1m30s",
+            "description_localizations": {
+              "es-ES": "Adónde ir: 1:30, 90 (segundos) o 1m30s",
+              "es-419": "Adónde ir: 1:30, 90 (segundos) o 1m30s"
+            },
             "required": true
           }
         ]
@@ -617,24 +948,37 @@
         "type": 1,
         "name": "previous",
         "description": "Go back to the song that played before",
-        "options": []
+        "description_localizations": {
+          "es-ES": "Vuelve a la canción que sonó antes",
+          "es-419": "Vuelve a la canción que sonó antes"
+        }
       },
       {
         "type": 1,
         "name": "history",
         "description": "Show the songs that played lately in this server",
-        "options": []
+        "description_localizations": {
+          "es-ES": "Muestra las canciones que sonaron hace poco en este servidor",
+          "es-419": "Muestra las canciones que sonaron hace poco en este servidor"
+        }
       },
       {
         "type": 1,
         "name": "lyrics",
         "description": "Show the lyrics of the song that plays, or of one you name",
+        "description_localizations": {
+          "es-ES": "Muestra la letra de la canción que suena, o de una que nombres",
+          "es-419": "Muestra la letra de la canción que suena, o de una que nombres"
+        },
         "options": [
           {
             "type": 3,
             "name": "song",
             "description": "Song to look for (by default, the one that plays)",
-            "required": false
+            "description_localizations": {
+              "es-ES": "Canción a buscar (por defecto, la que suena)",
+              "es-419": "Canción a buscar (por defecto, la que suena)"
+            }
           }
         ]
       },
@@ -642,19 +986,35 @@
         "type": 1,
         "name": "filter",
         "description": "Change how the music sounds",
+        "description_localizations": {
+          "es-ES": "Cambia cómo suena la música",
+          "es-419": "Cambia cómo suena la música"
+        },
         "options": [
           {
             "type": 3,
             "name": "effect",
             "description": "The effect",
+            "description_localizations": {
+              "es-ES": "El efecto",
+              "es-419": "El efecto"
+            },
             "required": true,
             "choices": [
               {
-                "name": "Sin filtro",
+                "name": "No effect",
+                "name_localizations": {
+                  "es-ES": "Sin filtro",
+                  "es-419": "Sin filtro"
+                },
                 "value": "off"
               },
               {
-                "name": "Graves potenciados",
+                "name": "Bass boost",
+                "name_localizations": {
+                  "es-ES": "Graves potenciados",
+                  "es-419": "Graves potenciados"
+                },
                 "value": "bassboost"
               },
               {
@@ -666,7 +1026,11 @@
                 "value": "vaporwave"
               },
               {
-                "name": "Audio 8D",
+                "name": "8D audio",
+                "name_localizations": {
+                  "es-ES": "Audio 8D",
+                  "es-419": "Audio 8D"
+                },
                 "value": "8d"
               },
               {
@@ -681,30 +1045,46 @@
         "type": 1,
         "name": "setup",
         "description": "Choose who controls the music and how songs are skipped (needs Manage Server)",
+        "description_localizations": {
+          "es-ES": "Elige quién controla la música y cómo se saltan canciones (requiere Administrar servidor)",
+          "es-419": "Elige quién controla la música y cómo se saltan canciones (requiere Administrar servidor)"
+        },
         "options": [
           {
             "type": 8,
             "name": "dj-role",
             "description": "Only this role (and managers) can control the music",
-            "required": false
+            "description_localizations": {
+              "es-ES": "Solo este rol (y quienes administran) puede controlar la música",
+              "es-419": "Solo este rol (y quienes administran) puede controlar la música"
+            }
           },
           {
             "type": 5,
             "name": "clear-dj",
             "description": "Remove the DJ role: everybody controls the music",
-            "required": false
+            "description_localizations": {
+              "es-ES": "Quita el rol DJ: todos controlan la música",
+              "es-419": "Quita el rol DJ: todos controlan la música"
+            }
           },
           {
             "type": 5,
             "name": "vote-skip",
             "description": "Skipping needs the vote of most listeners",
-            "required": false
+            "description_localizations": {
+              "es-ES": "Saltar necesita el voto de la mayoría de quienes escuchan",
+              "es-419": "Saltar necesita el voto de la mayoría de quienes escuchan"
+            }
           },
           {
             "type": 5,
             "name": "sponsorblock",
             "description": "Skip the parts of a video that are not music",
-            "required": false
+            "description_localizations": {
+              "es-ES": "Salta las partes de un video que no son música",
+              "es-419": "Salta las partes de un video que no son música"
+            }
           }
         ]
       },
@@ -712,7 +1092,10 @@
         "type": 1,
         "name": "leave",
         "description": "Leave the voice channel and forget the queue",
-        "options": []
+        "description_localizations": {
+          "es-ES": "Sale del canal de voz y olvida la cola",
+          "es-419": "Sale del canal de voz y olvida la cola"
+        }
       }
     ]
   },
@@ -721,23 +1104,38 @@
     "type": 1,
     "name": "ping",
     "description": "Checks that Quiltro is alive: replies with a random joke, the latency and sometimes a gif",
-    "options": []
+    "description_localizations": {
+      "es-ES": "Revisa que Quiltro esté vivo: responde con un chiste, la latencia y a veces un gif",
+      "es-419": "Revisa que Quiltro esté vivo: responde con un chiste, la latencia y a veces un gif"
+    }
   },
   {
     "id": "1300000000000000017",
     "type": 1,
     "name": "playlist",
     "description": "Save the queue as a playlist and play it again later",
+    "description_localizations": {
+      "es-ES": "Guarda la cola como playlist y vuelve a ponerla después",
+      "es-419": "Guarda la cola como playlist y vuelve a ponerla después"
+    },
     "options": [
       {
         "type": 1,
         "name": "save",
         "description": "Save what plays now and the queue as a playlist of yours",
+        "description_localizations": {
+          "es-ES": "Guarda lo que suena y la cola como una playlist tuya",
+          "es-419": "Guarda lo que suena y la cola como una playlist tuya"
+        },
         "options": [
           {
             "type": 3,
             "name": "name",
             "description": "Name of the playlist (it replaces one with the same name)",
+            "description_localizations": {
+              "es-ES": "Nombre de la playlist (reemplaza a otra con el mismo nombre)",
+              "es-419": "Nombre de la playlist (reemplaza a otra con el mismo nombre)"
+            },
             "required": true,
             "autocomplete": true
           }
@@ -747,11 +1145,19 @@
         "type": 1,
         "name": "load",
         "description": "Play one of your saved playlists",
+        "description_localizations": {
+          "es-ES": "Reproduce una de tus playlists guardadas",
+          "es-419": "Reproduce una de tus playlists guardadas"
+        },
         "options": [
           {
             "type": 3,
             "name": "name",
             "description": "Name of the playlist",
+            "description_localizations": {
+              "es-ES": "Nombre de la playlist",
+              "es-419": "Nombre de la playlist"
+            },
             "required": true,
             "autocomplete": true
           }
@@ -761,17 +1167,28 @@
         "type": 1,
         "name": "list",
         "description": "List your saved playlists",
-        "options": []
+        "description_localizations": {
+          "es-ES": "Lista tus playlists guardadas",
+          "es-419": "Lista tus playlists guardadas"
+        }
       },
       {
         "type": 1,
         "name": "show",
         "description": "Show the songs of one of your playlists",
+        "description_localizations": {
+          "es-ES": "Muestra las canciones de una de tus playlists",
+          "es-419": "Muestra las canciones de una de tus playlists"
+        },
         "options": [
           {
             "type": 3,
             "name": "name",
             "description": "Name of the playlist",
+            "description_localizations": {
+              "es-ES": "Nombre de la playlist",
+              "es-419": "Nombre de la playlist"
+            },
             "required": true,
             "autocomplete": true
           }
@@ -781,11 +1198,19 @@
         "type": 1,
         "name": "delete",
         "description": "Delete one of your playlists",
+        "description_localizations": {
+          "es-ES": "Borra una de tus playlists",
+          "es-419": "Borra una de tus playlists"
+        },
         "options": [
           {
             "type": 3,
             "name": "name",
             "description": "Name of the playlist",
+            "description_localizations": {
+              "es-ES": "Nombre de la playlist",
+              "es-419": "Nombre de la playlist"
+            },
             "required": true,
             "autocomplete": true
           }
@@ -798,101 +1223,168 @@
     "type": 1,
     "name": "poll",
     "description": "Create a poll that everybody in the channel can vote on",
+    "description_localizations": {
+      "es-ES": "Crea una encuesta que todos en el canal pueden votar",
+      "es-419": "Crea una encuesta que todos en el canal pueden votar"
+    },
     "options": [
       {
         "type": 3,
         "name": "question",
         "description": "What do you want to ask?",
+        "description_localizations": {
+          "es-ES": "¿Qué quieres preguntar?",
+          "es-419": "¿Qué quieres preguntar?"
+        },
         "required": true
       },
       {
         "type": 3,
         "name": "option1",
         "description": "Answer number 1",
+        "description_localizations": {
+          "es-ES": "Respuesta número 1",
+          "es-419": "Respuesta número 1"
+        },
         "required": true
       },
       {
         "type": 3,
         "name": "option2",
         "description": "Answer number 2",
+        "description_localizations": {
+          "es-ES": "Respuesta número 2",
+          "es-419": "Respuesta número 2"
+        },
         "required": true
       },
       {
         "type": 3,
         "name": "option3",
         "description": "Answer number 3",
-        "required": false
+        "description_localizations": {
+          "es-ES": "Respuesta número 3",
+          "es-419": "Respuesta número 3"
+        }
       },
       {
         "type": 3,
         "name": "option4",
         "description": "Answer number 4",
-        "required": false
+        "description_localizations": {
+          "es-ES": "Respuesta número 4",
+          "es-419": "Respuesta número 4"
+        }
       },
       {
         "type": 3,
         "name": "option5",
         "description": "Answer number 5",
-        "required": false
+        "description_localizations": {
+          "es-ES": "Respuesta número 5",
+          "es-419": "Respuesta número 5"
+        }
       },
       {
         "type": 3,
         "name": "option6",
         "description": "Answer number 6",
-        "required": false
+        "description_localizations": {
+          "es-ES": "Respuesta número 6",
+          "es-419": "Respuesta número 6"
+        }
       },
       {
         "type": 3,
         "name": "option7",
         "description": "Answer number 7",
-        "required": false
+        "description_localizations": {
+          "es-ES": "Respuesta número 7",
+          "es-419": "Respuesta número 7"
+        }
       },
       {
         "type": 3,
         "name": "option8",
         "description": "Answer number 8",
-        "required": false
+        "description_localizations": {
+          "es-ES": "Respuesta número 8",
+          "es-419": "Respuesta número 8"
+        }
       },
       {
         "type": 3,
         "name": "option9",
         "description": "Answer number 9",
-        "required": false
+        "description_localizations": {
+          "es-ES": "Respuesta número 9",
+          "es-419": "Respuesta número 9"
+        }
       },
       {
         "type": 3,
         "name": "option10",
         "description": "Answer number 10",
-        "required": false
+        "description_localizations": {
+          "es-ES": "Respuesta número 10",
+          "es-419": "Respuesta número 10"
+        }
       },
       {
         "type": 4,
         "name": "hours",
         "description": "How long it stays open (24 hours by default)",
-        "required": false,
+        "description_localizations": {
+          "es-ES": "Cuánto tiempo queda abierta (24 horas por defecto)",
+          "es-419": "Cuánto tiempo queda abierta (24 horas por defecto)"
+        },
         "choices": [
           {
-            "name": "1 hours",
+            "name": "1 hour",
+            "name_localizations": {
+              "es-ES": "1 hora",
+              "es-419": "1 hora"
+            },
             "value": 1
           },
           {
             "name": "4 hours",
+            "name_localizations": {
+              "es-ES": "4 horas",
+              "es-419": "4 horas"
+            },
             "value": 4
           },
           {
             "name": "8 hours",
+            "name_localizations": {
+              "es-ES": "8 horas",
+              "es-419": "8 horas"
+            },
             "value": 8
           },
           {
             "name": "24 hours",
+            "name_localizations": {
+              "es-ES": "24 horas",
+              "es-419": "24 horas"
+            },
             "value": 24
           },
           {
             "name": "72 hours",
+            "name_localizations": {
+              "es-ES": "72 horas",
+              "es-419": "72 horas"
+            },
             "value": 72
           },
           {
             "name": "1 week",
+            "name_localizations": {
+              "es-ES": "1 semana",
+              "es-419": "1 semana"
+            },
             "value": 168
           }
         ]
@@ -901,7 +1393,10 @@
         "type": 5,
         "name": "multiple",
         "description": "Let people pick more than one answer",
-        "required": false
+        "description_localizations": {
+          "es-ES": "Permite elegir más de una respuesta",
+          "es-419": "Permite elegir más de una respuesta"
+        }
       }
     ]
   },
@@ -910,25 +1405,43 @@
     "type": 1,
     "name": "rates",
     "description": "Chilean indicators (UF, dollar, euro, UTM) and a currency converter",
+    "description_localizations": {
+      "es-ES": "Indicadores de Chile (UF, dólar, euro, UTM) y un conversor de monedas",
+      "es-419": "Indicadores de Chile (UF, dólar, euro, UTM) y un conversor de monedas"
+    },
     "options": [
       {
         "type": 10,
         "name": "amount",
         "description": "Amount to convert (leave empty to see the indicators)",
-        "required": false
+        "description_localizations": {
+          "es-ES": "Monto a convertir (vacío para ver los indicadores)",
+          "es-419": "Monto a convertir (vacío para ver los indicadores)"
+        }
       },
       {
         "type": 3,
         "name": "from",
         "description": "Currency of the amount (USD by default)",
-        "required": false,
+        "description_localizations": {
+          "es-ES": "Moneda del monto (USD por defecto)",
+          "es-419": "Moneda del monto (USD por defecto)"
+        },
         "choices": [
           {
             "name": "Chilean peso (CLP)",
+            "name_localizations": {
+              "es-ES": "Peso chileno (CLP)",
+              "es-419": "Peso chileno (CLP)"
+            },
             "value": "CLP"
           },
           {
             "name": "US dollar (USD)",
+            "name_localizations": {
+              "es-ES": "Dólar estadounidense (USD)",
+              "es-419": "Dólar estadounidense (USD)"
+            },
             "value": "USD"
           },
           {
@@ -949,14 +1462,25 @@
         "type": 3,
         "name": "to",
         "description": "Currency to convert to (CLP by default)",
-        "required": false,
+        "description_localizations": {
+          "es-ES": "Moneda a la que convertir (CLP por defecto)",
+          "es-419": "Moneda a la que convertir (CLP por defecto)"
+        },
         "choices": [
           {
             "name": "Chilean peso (CLP)",
+            "name_localizations": {
+              "es-ES": "Peso chileno (CLP)",
+              "es-419": "Peso chileno (CLP)"
+            },
             "value": "CLP"
           },
           {
             "name": "US dollar (USD)",
+            "name_localizations": {
+              "es-ES": "Dólar estadounidense (USD)",
+              "es-419": "Dólar estadounidense (USD)"
+            },
             "value": "USD"
           },
           {
@@ -980,13 +1504,20 @@
     "type": 1,
     "name": "solotodo",
     "description": "Finds the cheapest price of a product in Chilean stores",
+    "description_localizations": {
+      "es-ES": "Busca el precio más barato de un producto en tiendas chilenas",
+      "es-419": "Busca el precio más barato de un producto en tiendas chilenas"
+    },
     "options": [
       {
         "type": 3,
         "name": "search",
         "description": "Product or model (e.g. rtx 4060, ryzen 5 5600)",
-        "required": true,
-        "autocomplete": false
+        "description_localizations": {
+          "es-ES": "Producto o modelo (ej. rtx 4060, ryzen 5 5600)",
+          "es-419": "Producto o modelo (ej. rtx 4060, ryzen 5 5600)"
+        },
+        "required": true
       }
     ]
   },
@@ -995,12 +1526,19 @@
     "type": 1,
     "name": "status",
     "description": "Check whether a service is up (Claude, GitHub, Steam, AWS...)",
+    "description_localizations": {
+      "es-ES": "Revisa si un servicio está arriba (Claude, GitHub, Steam, AWS...)",
+      "es-419": "Revisa si un servicio está arriba (Claude, GitHub, Steam, AWS...)"
+    },
     "options": [
       {
         "type": 3,
         "name": "service",
         "description": "Service to check (leave empty to see them all)",
-        "required": false,
+        "description_localizations": {
+          "es-ES": "Servicio a revisar (vacío para verlos todos)",
+          "es-419": "Servicio a revisar (vacío para verlos todos)"
+        },
         "choices": [
           {
             "name": "Claude",
@@ -1063,13 +1601,20 @@
     "type": 1,
     "name": "steam",
     "description": "Look up a game or software on Steam: price, genres, developer and publisher",
+    "description_localizations": {
+      "es-ES": "Busca un juego o software en Steam: precio, géneros, desarrollador y distribuidor",
+      "es-419": "Busca un juego o software en Steam: precio, géneros, desarrollador y distribuidor"
+    },
     "options": [
       {
         "type": 3,
         "name": "search",
         "description": "Name of the game or software (e.g. Hades)",
-        "required": true,
-        "autocomplete": false
+        "description_localizations": {
+          "es-ES": "Nombre del juego o software (ej. Hades)",
+          "es-419": "Nombre del juego o software (ej. Hades)"
+        },
+        "required": true
       }
     ]
   },
@@ -1078,13 +1623,20 @@
     "type": 1,
     "name": "stock",
     "description": "Price of a stock, fund or index (Chilean or international)",
+    "description_localizations": {
+      "es-ES": "Precio de una acción, fondo o índice (chileno o internacional)",
+      "es-419": "Precio de una acción, fondo o índice (chileno o internacional)"
+    },
     "options": [
       {
         "type": 3,
         "name": "search",
         "description": "Name or ticker (e.g. copec, SQM-B, AAPL)",
-        "required": true,
-        "autocomplete": false
+        "description_localizations": {
+          "es-ES": "Nombre o ticker (ej. copec, SQM-B, AAPL)",
+          "es-419": "Nombre o ticker (ej. copec, SQM-B, AAPL)"
+        },
+        "required": true
       }
     ]
   },
@@ -1093,18 +1645,29 @@
     "type": 1,
     "name": "teleton",
     "description": "Shows how much money the Teletón has raised so far and how close it is to the goal",
-    "options": []
+    "description_localizations": {
+      "es-ES": "Muestra cuánto dinero lleva la Teletón y qué tan cerca está de la meta",
+      "es-419": "Muestra cuánto dinero lleva la Teletón y qué tan cerca está de la meta"
+    }
   },
   {
     "id": "1300000000000000025",
     "type": 1,
     "name": "tracking",
     "description": "Follow a shipment (Blue Express for now)",
+    "description_localizations": {
+      "es-ES": "Sigue un envío (por ahora Blue Express)",
+      "es-419": "Sigue un envío (por ahora Blue Express)"
+    },
     "options": [
       {
         "type": 3,
         "name": "code",
         "description": "Tracking code of the shipment (8 to 10 digits)",
+        "description_localizations": {
+          "es-ES": "Código de seguimiento del envío (8 a 10 dígitos)",
+          "es-419": "Código de seguimiento del envío (8 a 10 dígitos)"
+        },
         "required": true
       }
     ]
@@ -1114,11 +1677,19 @@
     "type": 1,
     "name": "valorant",
     "description": "Show the rank, peak rank, level, win rate and region of a Valorant player",
+    "description_localizations": {
+      "es-ES": "Muestra el rango, mejor rango, nivel, winrate y región de un jugador de Valorant",
+      "es-419": "Muestra el rango, mejor rango, nivel, winrate y región de un jugador de Valorant"
+    },
     "options": [
       {
         "type": 3,
         "name": "search",
         "description": "Riot ID of the player, in the format Name#TAG",
+        "description_localizations": {
+          "es-ES": "Riot ID del jugador, con el formato Nombre#TAG",
+          "es-419": "Riot ID del jugador, con el formato Nombre#TAG"
+        },
         "required": true
       }
     ]
@@ -1128,11 +1699,19 @@
     "type": 1,
     "name": "weather",
     "description": "Show today's weather for a city: temperature, wind, chance of rain and UV index",
+    "description_localizations": {
+      "es-ES": "El tiempo de hoy en una ciudad: temperatura, viento, probabilidad de lluvia e índice UV",
+      "es-419": "El tiempo de hoy en una ciudad: temperatura, viento, probabilidad de lluvia e índice UV"
+    },
     "options": [
       {
         "type": 3,
         "name": "search",
         "description": "City or commune (e.g. Santiago)",
+        "description_localizations": {
+          "es-ES": "Ciudad o comuna (ej. Santiago)",
+          "es-419": "Ciudad o comuna (ej. Santiago)"
+        },
         "required": true,
         "autocomplete": true
       }
@@ -1143,11 +1722,19 @@
     "type": 1,
     "name": "wow",
     "description": "Show a World of Warcraft character (retail or Forever): level, gear, Mythic+ and raids",
+    "description_localizations": {
+      "es-ES": "Muestra un personaje de World of Warcraft (retail o Forever): nivel, equipo, Míticas+ y raids",
+      "es-419": "Muestra un personaje de World of Warcraft (retail o Forever): nivel, equipo, Míticas+ y raids"
+    },
     "options": [
       {
         "type": 3,
         "name": "version",
         "description": "Version of the game",
+        "description_localizations": {
+          "es-ES": "Versión del juego",
+          "es-419": "Versión del juego"
+        },
         "required": true,
         "choices": [
           {
@@ -1164,27 +1751,45 @@
         "type": 3,
         "name": "character",
         "description": "Name of the character (in Forever, name and surname)",
+        "description_localizations": {
+          "es-ES": "Nombre del personaje (en Forever, nombre y apellido)",
+          "es-419": "Nombre del personaje (en Forever, nombre y apellido)"
+        },
         "required": true
       },
       {
         "type": 3,
         "name": "realm",
         "description": "Realm of the character (retail only)",
-        "required": false,
+        "description_localizations": {
+          "es-ES": "Reino del personaje (solo retail)",
+          "es-419": "Reino del personaje (solo retail)"
+        },
         "autocomplete": true
       },
       {
         "type": 3,
         "name": "region",
         "description": "Region (US by default)",
-        "required": false,
+        "description_localizations": {
+          "es-ES": "Región (US por defecto)",
+          "es-419": "Región (US por defecto)"
+        },
         "choices": [
           {
-            "name": "US (Américas)",
+            "name": "US (Americas)",
+            "name_localizations": {
+              "es-ES": "US (Américas)",
+              "es-419": "US (Américas)"
+            },
             "value": "us"
           },
           {
-            "name": "EU (Europa)",
+            "name": "EU (Europe)",
+            "name_localizations": {
+              "es-ES": "EU (Europa)",
+              "es-419": "EU (Europa)"
+            },
             "value": "eu"
           }
         ]

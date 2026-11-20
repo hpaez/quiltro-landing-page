@@ -1,10 +1,11 @@
 ---
 import Translated from '../components/Translated.astro';
+import { translations } from '../i18n/i18n';
 import Base from '../layouts/Base.astro';
 ---
 
 <Base
-  title={{ es: 'Página no encontrada', en: 'Page not found' }}
+  title={translations({ id: 'meta.notFoundTitle' })}
   description="This address is not a page of Quiltro."
   noIndex
 >
@@ -13,20 +14,13 @@ import Base from '../layouts/Base.astro';
       /404
     </p>
     <h1 id="not-found-title">
-      <Translated
-        text={{ es: 'Esta página no existe.', en: 'This page does not exist.' }}
-      />
+      <Translated id="notFound.title" />
     </h1>
     <p>
-      <Translated
-        text={{
-          es: 'Revisa la dirección o vuelve al inicio para ver todos los comandos.',
-          en: 'Check the address or go back home to see every command.',
-        }}
-      />
+      <Translated id="notFound.text" />
     </p>
     <a class="home" href="/">
-      <Translated text={{ es: 'Ir al inicio', en: 'Go home' }} />
+      <Translated id="notFound.home" />
     </a>
   </section>
 </Base>

@@ -80,7 +80,8 @@ async function fetchAccessToken(
 }
 
 /**
- * Reads the global commands the bot registered in Discord. It authenticates
+ * Reads the global commands the bot registered in Discord, with their texts in
+ * every language the bot translates them to. It authenticates
  * with the OAuth2 client credentials of the application, never with the token
  * of the bot.
  *
@@ -95,7 +96,7 @@ export async function fetchDiscordCommands(
 ): Promise<DiscordCommand[]> {
   const accessToken = await fetchAccessToken(credentials, fetchFn);
   const response = await fetchFn(
-    `${DISCORD_API_URL}/applications/${credentials.applicationId}/commands`,
+    `${DISCORD_API_URL}/applications/${credentials.applicationId}/commands?with_localizations=true`,
     {
       headers: {
         'Authorization': `Bearer ${accessToken}`,

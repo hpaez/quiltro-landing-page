@@ -23,10 +23,9 @@ test.describe('security headers', () => {
 
     expect(violations).toEqual([]);
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    await expect(page.locator('.embed[data-embed="weather"]')).toHaveCSS(
-      'border-left-color',
-      'rgb(251, 191, 36)',
-    );
+    await expect(
+      page.locator('.embed[data-embed="weather"]:visible'),
+    ).toHaveCSS('border-left-color', 'rgb(251, 191, 36)');
   });
 
   test('[ERROR] the legal pages break no rule of the policy when the language changes', async ({
@@ -48,7 +47,7 @@ test.describe('security headers', () => {
     );
 
     expect(violations).toEqual([]);
-    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es-ES');
   });
 
   test('[SUCCESS] sends the security headers with every page', async ({
@@ -76,10 +75,9 @@ test.describe('security headers', () => {
 
     expect(policy).toMatch(/style-src 'self' 'sha256-/);
     expect(policy).not.toContain('unsafe-inline');
-    await expect(page.locator('.embed[data-embed="music-play"]')).toHaveCSS(
-      'border-left-color',
-      'rgb(88, 101, 242)',
-    );
+    await expect(
+      page.locator('.embed[data-embed="music-play"]:visible'),
+    ).toHaveCSS('border-left-color', 'rgb(88, 101, 242)');
   });
 
   test('[SUCCESS] caches the hashed build files for a year', async ({

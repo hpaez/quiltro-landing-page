@@ -1,8 +1,7 @@
 ---
 import ServiceTable from '../ServiceTable.astro';
-import { legalInfo } from '../../data/legal';
-import { legalPaths } from '../../data/ui';
-import { Locale } from '../../lib/types/locale.types';
+import { legalInfo, legalPaths } from '../../data/legal';
+import { Locale } from '../../i18n/types/i18n.types';
 
 const email = legalInfo.contactEmail;
 ---
@@ -26,8 +25,9 @@ const email = legalInfo.contactEmail;
     commands you use.
   </li>
   <li>
-    It keeps little data: the music settings of each server, your playlists, the
-    song history of each server and the channels where it announces free games.
+    It keeps little data: the language and music settings of each server, your
+    playlists, the song history of each server and the channels where it
+    announces free games.
   </li>
   <li>
     To answer, it sends what you type in a command to the service that has that
@@ -72,6 +72,12 @@ const email = legalInfo.contactEmail;
 </p>
 <ul>
   <li>
+    <strong>Language of the server</strong>: the server ID and the language
+    Quiltro answers in. Administrators pick it with
+    <code>/config language</code>, and it is kept until they change it or ask
+    for it to be deleted.
+  </li>
+  <li>
     <strong>Music settings of the server</strong>: the server ID, the DJ role
     and whether vote skip and SponsorBlock are on. Administrators pick them with{' '}
     <code>/music setup</code>, and they are kept until they change them or ask
@@ -115,10 +121,10 @@ const email = legalInfo.contactEmail;
   30 MB are kept per service and the oldest part is overwritten.
 </p>
 <p>
-  <strong>When Quiltro is removed from a server</strong>, its music settings,
-  announcements and history are deleted right away; if the bot was offline, they
-  are deleted the next time it starts. Playlists are not deleted, because they
-  belong to each user and not to the server.
+  <strong>When Quiltro is removed from a server</strong>, its language, music
+  settings, announcements and history are deleted right away; if the bot was
+  offline, they are deleted the next time it starts. Playlists are not deleted,
+  because they belong to each user and not to the server.
 </p>
 
 <h2>4. External services</h2>
@@ -128,7 +134,7 @@ const email = legalInfo.contactEmail;
   from the bot's server. Each service handles that data under its own privacy
   policy.
 </p>
-<ServiceTable locale={Locale.En} />
+<ServiceTable locale={Locale.English} />
 <p>
   When a command fails, the error message may include a Giphy gif, looked up
   with a fixed word that depends on the kind of error, without any data of

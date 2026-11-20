@@ -1,6 +1,6 @@
-import type { EmbedExample } from '../lib/types/examples.types';
+import type { ExampleSet } from '../types/i18n.types';
 
-export const examples: EmbedExample[] = [
+export const examplesEs419: ExampleSet = [
   {
     entryId: 'music-play',
     invocation: '/music play Los Bunkers llueve sobre la ciudad',

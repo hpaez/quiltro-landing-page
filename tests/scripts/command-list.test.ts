@@ -1,6 +1,8 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { setupCommandList } from '../../src/scripts/command-list';
+import { t } from '../../src/i18n/i18n';
+import { Locale } from '../../src/i18n/types/i18n.types';
 import { applyLocale } from '../../src/scripts/locale';
 
 /** Renders an entry like CommandList.astro does. */
@@ -90,6 +92,7 @@ describe('setupCommandList', () => {
 
   afterEach(() => {
     document.documentElement.lang = '';
+    delete document.documentElement.dataset['locale'];
   });
 
   it('[ERROR] leaves the filter hidden when a part of the list is missing', () => {
@@ -109,6 +112,7 @@ describe('setupCommandList', () => {
   });
 
   it('[ERROR] hides everything and says nothing matches when no entry matches', () => {
+    document.documentElement.dataset['locale'] = Locale.SpanishLatam;
     const list = parts(renderList());
 
     type(list.input, 'karaoke');
@@ -118,7 +122,13 @@ describe('setupCommandList', () => {
     expect(list.categories()).toEqual([]);
     expect(list.empty.hidden).toBe(false);
     expect(list.empty.textContent).toContain('«karaoke»');
-    expect(list.status.textContent).toBe('0 resultados');
+    expect(list.status.textContent).toBe(
+      t({
+        id: 'commands.resultCount',
+        params: { count: 0 },
+        locale: Locale.SpanishLatam,
+      }),
+    );
   });
 
   it('[SUCCESS] shows the filter once the script runs', () => {
@@ -135,7 +145,13 @@ describe('setupCommandList', () => {
     expect(list.entries()).toEqual(['fuel']);
     expect(list.commands()).toEqual(['fuel']);
     expect(list.categories()).toEqual(['category-chile']);
-    expect(list.status.textContent).toBe('1 resultado');
+    expect(list.status.textContent).toBe(
+      t({
+        id: 'commands.resultCount',
+        params: { count: 1 },
+        locale: Locale.English,
+      }),
+    );
     expect(list.empty.hidden).toBe(true);
   });
 
@@ -178,8 +194,8 @@ describe('setupCommandList', () => {
     expect(event.defaultPrevented).toBe(false);
   });
 
-  it('[SUCCESS] talks in English when the page is in English', () => {
-    document.documentElement.lang = 'en';
+  it('[SUCCESS] talks in English when the page shows no language of the site', () => {
+    document.documentElement.dataset['locale'] = 'fr';
     const list = parts(renderList());
 
     type(list.input, 'karaoke');
@@ -194,12 +210,29 @@ describe('setupCommandList', () => {
     expect(list.status.textContent).toBe('1 result');
   });
 
+  it('[SUCCESS] talks in the language of the page', () => {
+    document.documentElement.dataset['locale'] = Locale.SpanishSpain;
+    const list = parts(renderList());
+
+    type(list.input, 'karaoke');
+
+    expect(list.empty.textContent).toBe(
+      t({
+        id: 'commands.noResults',
+        params: { query: 'karaoke' },
+        locale: Locale.SpanishSpain,
+      }),
+    );
+  });
+
   it('[SUCCESS] says it again in the new language when the page changes language', () => {
-    document.documentElement.lang = 'es';
+    document.documentElement.dataset['locale'] = Locale.SpanishLatam;
     const list = parts(renderList());
     type(list.input, 'weather');
 
-    applyLocale(document, 'en');
+    expect(list.status.textContent).toBe('1 resultado');
+
+    applyLocale(document, Locale.English);
 
     expect(list.status.textContent).toBe('1 result');
   });

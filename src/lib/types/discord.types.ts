@@ -21,10 +21,15 @@ export enum DiscordOptionType {
   Attachment = 11,
 }
 
+/** Texts in other languages, by Discord locale (`es-ES`, `es-419`). */
+export type DiscordLocalizations = Record<string, string>;
+
 /** A fixed value the user can pick for an option. */
 export interface DiscordOptionChoice {
   /** Text Discord shows for the choice. */
   name: string;
+  /** The text in other languages, by Discord locale (`es-419`); Discord sends `null` when there are none. */
+  name_localizations?: DiscordLocalizations | null;
   /** Value the bot receives when the choice is picked. */
   value: string | number;
 }
@@ -37,6 +42,8 @@ export interface DiscordCommandOption {
   name: string;
   /** Description Discord shows under the option. */
   description: string;
+  /** The description in other languages, by Discord locale; Discord sends `null` when there are none. */
+  description_localizations?: DiscordLocalizations | null;
   /** Whether the user must fill in the option; Discord leaves it out when it is optional. */
   required?: boolean;
   /** Whether the bot suggests values while the user types. */
@@ -57,6 +64,8 @@ export interface DiscordCommand {
   name: string;
   /** Description Discord shows in the command list. */
   description: string;
+  /** The description in other languages, by Discord locale; Discord sends `null` when there are none. */
+  description_localizations?: DiscordLocalizations | null;
   /** Arguments, subcommands or groups of the command. */
   options?: DiscordCommandOption[];
 }
