@@ -26,8 +26,21 @@ permissions:
   contents: read
 
 jobs:
+  checks:
+    name: Quality checks
+    uses: ./.github/workflows/quality-checks.yml
+    permissions:
+      contents: read
+
+  security:
+    name: Security
+    uses: ./.github/workflows/security.yml
+    permissions:
+      contents: read
+
   deploy:
     name: Build and deploy
+    needs: [checks, security]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

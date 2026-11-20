@@ -6,11 +6,12 @@ on:
     paths-ignore:
       - '**/*.md'
       - '.vscode/**'
+  workflow_call:
   workflow_dispatch:
 
 concurrency:
-  group: quality-checks-${{ github.ref }}
-  cancel-in-progress: true
+  group: quality-checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
