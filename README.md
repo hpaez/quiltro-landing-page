@@ -80,13 +80,13 @@ When a command is added to the bot or starts calling a new service, add it to `e
 
 ## 🔒 Security checks
 
-`.github/workflows/security.yml` runs on every pull request, including the ones that only touch Markdown:
+`.github/workflows/security.yml` runs on every pull request, including the ones that only touch Markdown, and before every deploy:
 
 | Check | What it catches |
 | --- | --- |
 | [gitleaks](https://github.com/gitleaks/gitleaks) over the whole history | Committed secrets. `.gitleaks.toml` adds a rule for Discord bot tokens, which the default rules only catch next to a name like `TOKEN=` |
 | [actionlint](https://github.com/rhysd/actionlint) (with ShellCheck) | Mistakes in the workflows and in their `run:` scripts |
-| [zizmor](https://github.com/zizmorcore/zizmor) | Insecure workflow patterns. `.github/zizmor.yml` turns off `secrets-outside-env`: GitHub environments are not available for private repositories on the free plan |
+| [zizmor](https://github.com/zizmorcore/zizmor) | Insecure workflow patterns. `.github/zizmor.yml` turns off `secrets-outside-env` (GitHub environments are not available for private repositories on the free plan) and `self-repository` (the deploy calls the checks with `./.github/workflows/...`) |
 
 gitleaks and actionlint are downloaded from their GitHub releases and checked against a pinned SHA-256 before they run; zizmor is installed with `pip --require-hashes` from `.github/requirements-ci.txt`. To bump gitleaks or actionlint, change the version and the checksum of the `linux_x64`/`linux_amd64` archive in the workflow, taken from the release's `checksums.txt`; Dependabot bumps zizmor.
 
@@ -96,7 +96,7 @@ The quality checks also run `npm audit signatures`, which verifies the registry 
 
 The site is a Cloudflare Worker that only serves the static build (`wrangler.jsonc`), at [quiltro.hpaez.dev](https://quiltro.hpaez.dev) as a Custom Domain: Cloudflare creates the DNS record and the certificate. `public/_headers` adds the security headers (CSP, HSTS, `nosniff`, no framing) and caches the hashed files in `_astro/` for a year; unknown addresses get `404.html` with a 404 status.
 
-`.github/workflows/deploy.yml` fetches the commands with `curl` into `tests/fixtures/commands.json`, builds from that file and runs `wrangler deploy`. The bot token only exists in the `curl` step: the build runs hundreds of npm packages and none of them gets to read it. The build still validates the response and fails if a command has no category. The workflow runs:
+`.github/workflows/deploy.yml` first runs the same **Quality Checks** and **Security** workflows a PR runs, and deploys nothing when either fails (the daily run too). Then it fetches the commands with `curl` into `tests/fixtures/commands.json`, builds from that file and runs `wrangler deploy`. The bot token only exists in the `curl` step: the build runs hundreds of npm packages and none of them gets to read it. The build still validates the response and fails if a command has no category. The workflow runs:
 
 - when a change reaches `main`,
 - every day at 04:23 (Chile summer time), to pick up commands changed in the bot,
