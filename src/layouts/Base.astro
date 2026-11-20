@@ -3,12 +3,11 @@ import { Font } from 'astro:assets';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Translated from '../components/Translated.astro';
-import { ui } from '../data/ui';
-import { SITE_INIT_PATH, localeSettings } from '../lib/locale';
+import { DEFAULT_LOCALE, LOCALES, LOCALE_LIST } from '../i18n/locales';
+import type { LocalizedText } from '../i18n/types/i18n.types';
+import { SITE_INIT_PATH } from '../lib/locale';
 import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from '../lib/og-image';
 import { toPublicPath } from '../lib/public-path';
-import type { LocalizedText } from '../lib/types/locale.types';
-import { Locale } from '../lib/types/locale.types';
 import '../styles/tokens.css';
 import '../styles/global.css';
 
@@ -24,22 +23,16 @@ interface Props {
   noIndex?: boolean;
 }
 
-const OG_LOCALES: Record<Locale, string> = {
-  [Locale.Es]: 'es_CL',
-  [Locale.En]: 'en_US',
-};
-
 const siteName = 'Quiltro';
 const {
   title,
   appendSiteName = true,
-  description = 'Quiltro is a Discord bot for music, games, Chilean data and everyday tools. It answers in Spanish.',
+  description = 'Quiltro is a Discord bot for music, games, Chilean data and everyday tools, in English and Spanish.',
   noIndex = false,
 } = Astro.props;
 
-const locales = Object.values(Locale);
-const locale = localeSettings.fallback as Locale;
-const titleIn = (lang: Locale): string => {
+const locale = DEFAULT_LOCALE;
+const titleIn = (lang: keyof LocalizedText): string => {
   const text = title?.[lang];
   if (!text) {
     return siteName;
@@ -48,7 +41,10 @@ const titleIn = (lang: Locale): string => {
 };
 const fullTitle = titleIn(locale);
 const titles = Object.fromEntries(
-  locales.map(lang => [`data-title-${lang}`, titleIn(lang)]),
+  LOCALE_LIST.map(info => [
+    `data-title-${info.locale.toLowerCase()}`,
+    titleIn(info.locale),
+  ]),
 );
 const canonical = new URL(toPublicPath(Astro.url.pathname), Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
@@ -80,12 +76,10 @@ const ogImage = new URL('/og.png', Astro.site);
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteName} />
-    <meta property="og:locale" content={OG_LOCALES[locale]} />
-    {locales
-      .filter(lang => lang !== locale)
-      .map(lang => (
-        <meta property="og:locale:alternate" content={OG_LOCALES[lang]} />
-      ))}
+    <meta property="og:locale" content={LOCALES[locale].ogLocale} />
+    {LOCALE_LIST.filter(info => info.locale !== locale).map(info => (
+      <meta property="og:locale:alternate" content={info.ogLocale} />
+    ))}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -104,7 +98,7 @@ const ogImage = new URL('/og.png', Astro.site);
   </head>
   <body>
     <a class="skip-link" href="#content">
-      <Translated text={ui.skipToContent} />
+      <Translated id="nav.skipToContent" />
     </a>
     <Header />
     <main id="content" tabindex="-1">

@@ -1,28 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import { categories } from '../../src/data/categories';
-import { examples } from '../../src/data/examples';
-import { features, home, questions } from '../../src/data/home';
+import { features, questions } from '../../src/data/home';
+import { examplesOf, t } from '../../src/i18n/i18n';
+import { LOCALE_LIST } from '../../src/i18n/locales';
 import { buildCatalog } from '../../src/lib/catalog';
 import { readFixtureCommands } from '../../src/lib/commands';
-import { Locale } from '../../src/lib/types/locale.types';
-import type { LocalizedText } from '../../src/lib/types/locale.types';
-
-/**
- * @param texts - Texts of the home page.
- * @returns The ones missing a language.
- */
-const untranslated = (texts: LocalizedText[]): LocalizedText[] =>
-  texts.filter(text =>
-    Object.values(Locale).some(locale => !text[locale].trim()),
-  );
 
 describe('home page content', () => {
-  it('[ERROR] shows no feature without an example reply', () => {
-    const ids = new Set(examples.map(example => example.entryId));
+  it('[ERROR] shows no feature without an example reply in every language', () => {
+    for (const { locale } of LOCALE_LIST) {
+      const ids = new Set(examplesOf(locale).map(example => example.entryId));
 
-    expect(
-      features.filter(feature => !ids.has(feature.exampleId)).map(f => f.id),
-    ).toEqual([]);
+      expect(
+        features.filter(feature => !ids.has(feature.exampleId)).map(f => f.id),
+      ).toEqual([]);
+    }
   });
 
   it('[ERROR] lists no command under a feature that the bot does not have', async () => {
@@ -40,15 +32,24 @@ describe('home page content', () => {
     expect(unknown).toEqual([]);
   });
 
-  it('[SUCCESS] has every text in every language', () => {
-    expect(
-      untranslated([
-        ...(Object.values(home) as LocalizedText[]),
-        ...features.flatMap(feature => [feature.title, feature.text]),
-        ...questions.flatMap(item => [item.question, item.answer]),
-      ]),
-    ).toEqual([]);
-    expect(home.lede.es).toContain('{count}');
-    expect(home.lede.en).toContain('{count}');
+  it('[SUCCESS] writes every feature and question in every language', () => {
+    const keys = [
+      ...features.flatMap(feature => [feature.title, feature.text]),
+      ...questions.flatMap(item => [item.question, item.answer]),
+    ];
+
+    for (const { locale } of LOCALE_LIST) {
+      for (const id of keys) {
+        expect(t({ id, locale }).trim()).not.toBe('');
+      }
+    }
+  });
+
+  it('[SUCCESS] says how many commands the bot has in the lede', () => {
+    for (const { locale } of LOCALE_LIST) {
+      expect(t({ id: 'home.lede', params: { count: 29 }, locale })).toContain(
+        '29',
+      );
+    }
   });
 });

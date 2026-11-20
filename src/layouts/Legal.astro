@@ -1,44 +1,46 @@
 ---
 import Translated from '../components/Translated.astro';
 import { legalInfo } from '../data/legal';
-import { ui } from '../data/ui';
+import { groupByValue, localize, translations } from '../i18n/i18n';
+import { LOCALES } from '../i18n/locales';
+import type { MessageKey } from '../i18n/types/i18n.types';
 import { formatLongDate } from '../lib/format-date';
-import type { LocalizedText } from '../lib/types/locale.types';
-import { Locale } from '../lib/types/locale.types';
 import Base from './Base.astro';
 
-/** Props of the layout of the terms of service and the privacy policy. */
+/**
+ * Props of the layout of the terms of service and the privacy policy. The document is written
+ * once per base language (`en`, `es`): both variants of Spanish share the Spanish one.
+ */
 interface Props {
-  /** Title of the document, in every language. */
-  title: LocalizedText;
+  /** Key of the title of the document. */
+  title: MessageKey;
   /** Meta description of the page. */
   description: string;
 }
 
 const { title, description } = Astro.props;
-const locales = Object.values(Locale);
-const updated: LocalizedText = {
-  es: formatLongDate(legalInfo.lastUpdated, Locale.Es),
-  en: formatLongDate(legalInfo.lastUpdated, Locale.En),
-};
+const updated = localize(locale =>
+  formatLongDate(legalInfo.lastUpdated, locale),
+);
+const documents = groupByValue(localize(locale => LOCALES[locale].base));
 ---
 
-<Base title={title} description={description}>
+<Base title={translations({ id: title })} description={description}>
   <article class="legal container">
     <header class="legal-head">
       <h1>
-        <Translated text={title} />
+        <Translated id={title} />
       </h1>
       <p class="meta">
-        <Translated text={ui.lastUpdated} />:{' '}
+        <Translated id="legal.lastUpdated" />:{' '}
         <time datetime={legalInfo.lastUpdated}>
           <Translated text={updated} />
         </time>
       </p>
     </header>
-    {locales.map(locale => (
-      <div class="prose" lang={locale} data-i18n={locale}>
-        {locale === Locale.Es ? <slot name="es" /> : <slot name="en" />}
+    {documents.map(document => (
+      <div class="prose" lang={document.value} data-i18n={document.marker}>
+        {document.value === 'es' ? <slot name="es" /> : <slot name="en" />}
       </div>
     ))}
   </article>

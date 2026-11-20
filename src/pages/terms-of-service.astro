@@ -1,12 +1,11 @@
 ---
 import TermsOfServiceEn from '../components/legal/TermsOfServiceEn.astro';
 import TermsOfServiceEs from '../components/legal/TermsOfServiceEs.astro';
-import { ui } from '../data/ui';
 import Legal from '../layouts/Legal.astro';
 ---
 
 <Legal
-  title={ui.terms}
+  title="nav.terms"
   description="The terms for inviting and using Quiltro, the Discord bot, and this site."
 >
   <TermsOfServiceEs slot="es" />

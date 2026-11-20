@@ -1,5 +1,6 @@
 ---
 import type { CatalogArgument } from '../lib/types/commands.types';
+import { localize } from '../i18n/i18n';
 import Translated from './Translated.astro';
 
 /** Props of the list of arguments of a command or subcommand. */
@@ -18,20 +19,22 @@ const { arguments: args } = Astro.props;
         <code>{argument.name}</code>
         <span class="required">
           <Translated
-            text={
-              argument.required
-                ? { es: 'obligatorio', en: 'required' }
-                : { es: 'opcional', en: 'optional' }
-            }
+            id={argument.required ? 'commands.required' : 'commands.optional'}
           />
         </span>
       </dt>
       <dd>
-        {argument.description}
+        <Translated text={argument.description} />
         {argument.choices && (
           <span class="choices">
-            <Translated text={{ es: 'Valores', en: 'Values' }} />:{' '}
-            {argument.choices.join(', ')}
+            <Translated id="commands.values" />:{' '}
+            <Translated
+              text={localize(locale =>
+                (argument.choices ?? [])
+                  .map(choice => choice[locale])
+                  .join(', '),
+              )}
+            />
           </span>
         )}
       </dd>

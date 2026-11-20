@@ -12,8 +12,9 @@
   display: none !important;
 }
 
-html[data-locale='es'] [data-i18n]:not([data-i18n='es']),
-html[data-locale='en'] [data-i18n]:not([data-i18n='en']) {
+html[data-locale='en'] [data-i18n]:not([data-i18n~='en']),
+html[data-locale='es-ES'] [data-i18n]:not([data-i18n~='es-ES']),
+html[data-locale='es-419'] [data-i18n]:not([data-i18n~='es-419']) {
   display: none !important;
 }
 

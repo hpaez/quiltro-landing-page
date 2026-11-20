@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { examples } from '../../src/data/examples';
+import { examplesOf } from '../../src/i18n/i18n';
+import { LOCALE_LIST } from '../../src/i18n/locales';
 import { buildEmbedColorsCss } from '../../src/lib/embed-colors';
 import type { EmbedExample } from '../../src/lib/types/examples.types';
 
@@ -40,9 +41,13 @@ describe('buildEmbedColorsCss', () => {
     );
   });
 
-  it('[SUCCESS] accepts every example of the site', () => {
-    expect(buildEmbedColorsCss(examples).trim().split('\n')).toHaveLength(
-      examples.length,
-    );
+  it('[SUCCESS] accepts every example of the site, in every language', () => {
+    for (const { locale } of LOCALE_LIST) {
+      const examples = examplesOf(locale);
+
+      expect(buildEmbedColorsCss(examples).trim().split('\n')).toHaveLength(
+        examples.length,
+      );
+    }
   });
 });

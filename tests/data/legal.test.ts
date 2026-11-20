@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { externalServices, legalInfo } from '../../src/data/legal';
-import { legalPaths, ui } from '../../src/data/ui';
+import { externalServices, legalInfo, legalPaths } from '../../src/data/legal';
+import { t } from '../../src/i18n/i18n';
+import { LOCALE_LIST } from '../../src/i18n/locales';
 import { readFixtureCommands } from '../../src/lib/commands';
-import type { LocalizedText } from '../../src/lib/types/locale.types';
-import { Locale } from '../../src/lib/types/locale.types';
 
 describe('legal data', () => {
   it('[ERROR] leaves no command of the bot out of the privacy policy', async () => {
@@ -30,19 +29,22 @@ describe('legal data', () => {
     );
   });
 
-  it('[ERROR] links every service over HTTPS and describes it in both languages', () => {
+  it('[ERROR] links every service over HTTPS and describes it in every language', () => {
     const broken = externalServices.filter(
       service =>
         !service.url.startsWith('https://') ||
-        !service.receives.es.trim() ||
-        !service.receives.en.trim(),
+        LOCALE_LIST.some(
+          ({ locale }) =>
+            !t({ id: `legal.services.${service.id}.name`, locale }).trim() ||
+            !t({ id: `legal.services.${service.id}.receives`, locale }).trim(),
+        ),
     );
 
-    expect(broken.map(service => service.name)).toEqual([]);
+    expect(broken.map(service => service.id)).toEqual([]);
   });
 
   it('[ERROR] has no service twice', () => {
-    const names = externalServices.map(service => service.name);
+    const names = externalServices.map(service => service.id);
 
     expect(
       names.filter((name, index) => names.indexOf(name) !== index),
@@ -54,17 +56,6 @@ describe('legal data', () => {
     expect(
       new Date(`${legalInfo.lastUpdated}T00:00:00Z`).toISOString().slice(0, 10),
     ).toBe(legalInfo.lastUpdated);
-  });
-
-  it('[SUCCESS] has every shared text in every language', () => {
-    const texts = Object.entries(ui) as [string, LocalizedText][];
-    const missing = texts.flatMap(([key, text]) =>
-      Object.values(Locale)
-        .filter(locale => !text[locale].trim())
-        .map(locale => `${key}.${locale}`),
-    );
-
-    expect(missing).toEqual([]);
   });
 
   it('[SUCCESS] serves the documents at English paths', () => {

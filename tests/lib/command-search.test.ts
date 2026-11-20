@@ -7,23 +7,36 @@ import {
 import type { FilterableEntry } from '../../src/lib/types/command-search.types';
 import type { CatalogSection } from '../../src/lib/types/commands.types';
 import { Category } from '../../src/lib/types/commands.types';
+import type { LocalizedText } from '../../src/i18n/types/i18n.types';
+import { Locale } from '../../src/i18n/types/i18n.types';
+
+/**
+ * @param english - A text, with its Spanish when it changes.
+ * @param spanish - The text in both variants of Spanish.
+ * @returns The text in every language.
+ */
+const text = (english: string, spanish = english): LocalizedText => ({
+  [Locale.English]: english,
+  [Locale.SpanishSpain]: spanish,
+  [Locale.SpanishLatam]: spanish,
+});
 
 const entry = (id: string, usage: string, description: string) => ({
   id,
   usage,
-  description,
+  description: text(description),
   arguments: [],
 });
 
 const catalog: CatalogSection[] = [
   {
     category: Category.Music,
-    title: { es: 'Música', en: 'Music' },
+    title: text('Music', 'Música'),
     anchor: 'category-music',
     commands: [
       {
         name: 'music',
-        description: 'Play music in your voice channel',
+        description: text('Play music in your voice channel'),
         entries: [
           entry(
             'music-play',
@@ -37,12 +50,12 @@ const catalog: CatalogSection[] = [
   },
   {
     category: Category.Chile,
-    title: { es: 'Chile', en: 'Chile' },
+    title: text('Chile', 'Chile'),
     anchor: 'category-chile',
     commands: [
       {
         name: 'weather',
-        description: "Show today's weather for a city",
+        description: text("Show today's weather for a city"),
         entries: [
           entry(
             'weather',
@@ -53,7 +66,7 @@ const catalog: CatalogSection[] = [
       },
       {
         name: 'earthquake',
-        description: 'The 5 latest earthquakes',
+        description: text('The 5 latest earthquakes'),
         entries: [
           entry(
             'earthquake',
@@ -66,12 +79,12 @@ const catalog: CatalogSection[] = [
   },
   {
     category: Category.Utilities,
-    title: { es: 'Herramientas', en: 'Tools' },
+    title: text('Tools', 'Herramientas'),
     anchor: 'category-utilities',
     commands: [
       {
         name: 'status',
-        description: 'Check whether a service is up',
+        description: text('Check whether a service is up'),
         entries: [
           entry('status', '/status [service]', 'Check whether a service is up'),
         ],
@@ -121,7 +134,7 @@ describe('searchTextOf', () => {
     }
 
     expect(searchTextOf(play, command, music)).toBe(
-      'music play <query> play a song or a playlist play music in your voice channel musica music',
+      'music play <query> play a song or a playlist play music in your voice channel music musica',
     );
   });
 });
@@ -157,24 +170,24 @@ describe('filterEntries', () => {
     const list = toEntries([
       {
         category: Category.Utilities,
-        title: { es: 'Herramientas', en: 'Tools' },
+        title: text('Tools', 'Herramientas'),
         anchor: 'category-utilities',
         commands: [
           {
             name: 'ping',
-            description: 'Replies with the weather of the bot',
+            description: text('Replies with the weather of the bot'),
             entries: [
               entry('ping', '/ping', 'Replies with the weather of the bot'),
             ],
           },
           {
             name: 'theweather',
-            description: 'Another one',
+            description: text('Another one'),
             entries: [entry('theweather', '/theweather', 'Another one')],
           },
           {
             name: 'weather',
-            description: 'Forecast',
+            description: text('Forecast'),
             entries: [entry('weather', '/weather', 'Forecast')],
           },
         ],

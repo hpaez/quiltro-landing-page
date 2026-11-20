@@ -1,21 +1,18 @@
 ---
-import { ui } from '../data/ui';
-import { localeSettings } from '../lib/locale';
+import { localizedAttributes, translations } from '../i18n/i18n';
 import { toPublicPath } from '../lib/public-path';
-import type { Locale } from '../lib/types/locale.types';
 import InstallButtons from './InstallButtons.astro';
 import LocaleSwitch from './LocaleSwitch.astro';
 import Mark from './Mark.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import Translated from './Translated.astro';
 
-const fallback = localeSettings.fallback as Locale;
 const isHome = toPublicPath(Astro.url.pathname) === '/';
 const links = [
-  { href: '/#features', text: ui.features },
-  { href: '/#commands', text: ui.commands },
-  { href: '/#faq', text: ui.faq },
-];
+  { href: '/#features', id: 'nav.features' },
+  { href: '/#commands', id: 'nav.commands' },
+  { href: '/#faq', id: 'nav.faq' },
+] as const;
 ---
 
 <header class="site-header">
@@ -26,15 +23,16 @@ const links = [
     </a>
     <nav
       class="links"
-      aria-label={ui.mainNavigation[fallback]}
-      data-aria-label-es={ui.mainNavigation.es}
-      data-aria-label-en={ui.mainNavigation.en}
+      {...localizedAttributes(
+        'aria-label',
+        translations({ id: 'nav.mainNavigation' }),
+      )}
     >
       <ul>
         {links.map(link => (
           <li>
             <a href={link.href}>
-              <Translated text={link.text} />
+              <Translated id={link.id} />
             </a>
           </li>
         ))}

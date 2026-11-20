@@ -1,31 +1,29 @@
 ---
-import { legalInfo } from '../data/legal';
-import { legalPaths, ui } from '../data/ui';
-import { localeSettings } from '../lib/locale';
+import { legalInfo, legalPaths } from '../data/legal';
+import { localizedAttributes, translations } from '../i18n/i18n';
 import { toPublicPath } from '../lib/public-path';
-import type { Locale } from '../lib/types/locale.types';
 import Mark from './Mark.astro';
 import Translated from './Translated.astro';
 
-const fallback = localeSettings.fallback as Locale;
 const year = new Date().getFullYear();
 const current = toPublicPath(Astro.url.pathname);
 const links = [
-  { href: legalPaths.terms, text: ui.terms },
-  { href: legalPaths.privacy, text: ui.privacy },
-];
+  { href: legalPaths.terms, id: 'nav.terms' },
+  { href: legalPaths.privacy, id: 'nav.privacy' },
+] as const;
 ---
 
 <footer class="site-footer">
   <div class="inner">
     <p class="note">
       <Mark size={24} />
-      <Translated text={ui.footerNote} />
+      <Translated id="nav.footerNote" />
     </p>
     <nav
-      aria-label={ui.legalNavigation[fallback]}
-      data-aria-label-es={ui.legalNavigation.es}
-      data-aria-label-en={ui.legalNavigation.en}
+      {...localizedAttributes(
+        'aria-label',
+        translations({ id: 'nav.legalNavigation' }),
+      )}
     >
       <ul>
         {links.map(link => (
@@ -34,7 +32,7 @@ const links = [
               href={link.href}
               aria-current={current === link.href ? 'page' : undefined}
             >
-              <Translated text={link.text} />
+              <Translated id={link.id} />
             </a>
           </li>
         ))}

@@ -1,7 +1,7 @@
 ---
+import { localizedAttributes, translations } from '../i18n/i18n';
 import { searchTextOf } from '../lib/command-search';
 import type { CatalogSection } from '../lib/types/commands.types';
-import type { LocalizedText } from '../lib/types/locale.types';
 import ArgumentList from './ArgumentList.astro';
 import Translated from './Translated.astro';
 
@@ -16,16 +16,6 @@ const commandCount = catalog.reduce(
   (total, section) => total + section.commands.length,
   0,
 );
-const plural = (
-  count: number,
-  es: [string, string],
-  en: [string, string],
-): LocalizedText => ({
-  es: `${count} ${count === 1 ? es[0] : es[1]}`,
-  en: `${count} ${count === 1 ? en[0] : en[1]}`,
-});
-const argumentCount = (count: number): LocalizedText =>
-  plural(count, ['argumento', 'argumentos'], ['argument', 'arguments']);
 ---
 
 <section
@@ -37,25 +27,15 @@ const argumentCount = (count: number): LocalizedText =>
   <header class="head">
     <div class="heading">
       <h2 id="commands-title">
-        <Translated
-          text={{
-            es: `Los ${commandCount} comandos`,
-            en: `All ${commandCount} commands`,
-          }}
-        />
+        <Translated id="commands.title" params={{ count: commandCount }} />
       </h2>
       <p class="intro">
-        <Translated
-          text={{
-            es: 'Lo que va entre <> es obligatorio y lo que va entre [], opcional. Las descripciones vienen de Discord, en inglés.',
-            en: 'What goes between <> is required and what goes between [] is optional.',
-          }}
-        />
+        <Translated id="commands.intro" />
       </p>
     </div>
     <div class="filter" hidden data-list-filter>
       <label for="list-input">
-        <Translated text={{ es: 'Buscar un comando', en: 'Find a command' }} />
+        <Translated id="commands.search" />
       </label>
       <div class="filter-field">
         <input
@@ -74,9 +54,10 @@ const argumentCount = (count: number): LocalizedText =>
 
   <nav
     class="jump"
-    aria-label="Categories"
-    data-aria-label-es="Categorías"
-    data-aria-label-en="Categories"
+    {...localizedAttributes(
+      'aria-label',
+      translations({ id: 'commands.jumpLabel' }),
+    )}
   >
     <ul>
       {catalog.map(section => (
@@ -104,11 +85,8 @@ const argumentCount = (count: number): LocalizedText =>
           <Translated text={section.title} />
           <span class="category-count">
             <Translated
-              text={plural(
-                section.commands.length,
-                ['comando', 'comandos'],
-                ['command', 'commands'],
-              )}
+              id="commands.commandCount"
+              params={{ count: section.commands.length }}
             />
           </span>
         </h3>
@@ -129,12 +107,15 @@ const argumentCount = (count: number): LocalizedText =>
                   <h4 class="name">
                     <code>{single.usage}</code>
                   </h4>
-                  <p class="description">{single.description}</p>
+                  <p class="description">
+                    <Translated text={single.description} />
+                  </p>
                   {single.arguments.length > 0 && (
                     <details>
                       <summary>
                         <Translated
-                          text={argumentCount(single.arguments.length)}
+                          id="commands.argumentCount"
+                          params={{ count: single.arguments.length }}
                         />
                       </summary>
                       <ArgumentList arguments={single.arguments} />
@@ -150,7 +131,9 @@ const argumentCount = (count: number): LocalizedText =>
               <h4 class="name">
                 <code>/{command.name}</code>
               </h4>
-              <p class="description">{command.description}</p>
+              <p class="description">
+                <Translated text={command.description} />
+              </p>
               <ul class="subcommands">
                 {command.entries.map(entry => (
                   <li
@@ -163,12 +146,15 @@ const argumentCount = (count: number): LocalizedText =>
                     data-search={searchTextOf(entry, command, section)}
                   >
                     <code class="usage">{entry.usage}</code>
-                    <p class="description">{entry.description}</p>
+                    <p class="description">
+                      <Translated text={entry.description} />
+                    </p>
                     {entry.arguments.length > 0 && (
                       <details>
                         <summary>
                           <Translated
-                            text={argumentCount(entry.arguments.length)}
+                            id="commands.argumentCount"
+                            params={{ count: entry.arguments.length }}
                           />
                         </summary>
                         <ArgumentList arguments={entry.arguments} />

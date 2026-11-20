@@ -1,9 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { buildCatalog } from '../../src/lib/catalog';
+import { translations } from '../../src/i18n/i18n';
+import type { LocalizedText } from '../../src/i18n/types/i18n.types';
+import { Locale } from '../../src/i18n/types/i18n.types';
+import { buildCatalog, localizeDiscordText } from '../../src/lib/catalog';
 import { Category } from '../../src/lib/types/commands.types';
 import type { CategoryDefinition } from '../../src/lib/types/commands.types';
 import type { DiscordCommand } from '../../src/lib/types/discord.types';
 import { DiscordOptionType } from '../../src/lib/types/discord.types';
+
+/**
+ * @param text - A text with no translations.
+ * @returns The same text in every language, as the catalog writes it.
+ */
+const same = (text: string): LocalizedText => ({
+  [Locale.English]: text,
+  [Locale.SpanishSpain]: text,
+  [Locale.SpanishLatam]: text,
+});
 
 const ping: DiscordCommand = {
   id: '1',
@@ -88,25 +101,25 @@ const music: DiscordCommand = {
 const definitions: CategoryDefinition[] = [
   {
     category: Category.Music,
-    title: { es: 'Música', en: 'Music' },
+    title: 'categories.music',
     anchor: 'category-music',
     commands: ['music'],
   },
   {
     category: Category.Chile,
-    title: { es: 'Chile', en: 'Chile' },
+    title: 'categories.chile',
     anchor: 'category-chile',
     commands: ['earthquake', 'teleton'],
   },
   {
     category: Category.Games,
-    title: { es: 'Juegos', en: 'Games' },
+    title: 'categories.games',
     anchor: 'category-games',
     commands: ['valorant'],
   },
   {
     category: Category.Utilities,
-    title: { es: 'Utilidades', en: 'Tools' },
+    title: 'categories.utilities',
     anchor: 'category-utilities',
     commands: ['ping'],
   },
@@ -126,11 +139,11 @@ describe('buildCatalog', () => {
   });
 
   it('[ERROR] names the commands that are in more than one category', () => {
-    const repeated = [
+    const repeated: CategoryDefinition[] = [
       ...definitions,
       {
         category: Category.Deals,
-        title: { es: 'Ofertas', en: 'Deals' },
+        title: 'categories.deals',
         anchor: 'category-deals',
         commands: ['ping', 'music'],
       },
@@ -147,11 +160,19 @@ describe('buildCatalog', () => {
     expect(
       catalog.map(section => [section.category, section.title, section.anchor]),
     ).toEqual([
-      [Category.Music, { es: 'Música', en: 'Music' }, 'category-music'],
-      [Category.Chile, { es: 'Chile', en: 'Chile' }, 'category-chile'],
+      [
+        Category.Music,
+        translations({ id: 'categories.music' }),
+        'category-music',
+      ],
+      [
+        Category.Chile,
+        translations({ id: 'categories.chile' }),
+        'category-chile',
+      ],
       [
         Category.Utilities,
-        { es: 'Utilidades', en: 'Tools' },
+        translations({ id: 'categories.utilities' }),
         'category-utilities',
       ],
     ]);
@@ -174,12 +195,12 @@ describe('buildCatalog', () => {
     expect(utilities?.commands).toEqual([
       {
         name: 'ping',
-        description: 'Checks that Quiltro is alive',
+        description: same('Checks that Quiltro is alive'),
         entries: [
           {
             id: 'ping',
             usage: '/ping',
-            description: 'Checks that Quiltro is alive',
+            description: same('Checks that Quiltro is alive'),
             arguments: [],
           },
         ],
@@ -196,17 +217,17 @@ describe('buildCatalog', () => {
       {
         id: 'earthquake',
         usage: '/earthquake <source> [min_magnitude]',
-        description: 'The latest earthquakes',
+        description: same('The latest earthquakes'),
         arguments: [
           {
             name: 'source',
-            description: 'Where the data comes from',
+            description: same('Where the data comes from'),
             required: true,
-            choices: ['CSN', 'USGS'],
+            choices: [same('CSN'), same('USGS')],
           },
           {
             name: 'min_magnitude',
-            description: 'Smallest magnitude',
+            description: same('Smallest magnitude'),
             required: false,
           },
         ],
@@ -244,5 +265,68 @@ describe('buildCatalog', () => {
     const [musicSection] = buildCatalog([empty], definitions);
 
     expect(musicSection?.commands[0]?.entries).toEqual([]);
+  });
+});
+
+describe('localizeDiscordText', () => {
+  it('[ERROR] keeps the English text when Discord has no translations', () => {
+    expect(localizeDiscordText('Play music', null)).toEqual(same('Play music'));
+    expect(localizeDiscordText('Play music')).toEqual(same('Play music'));
+  });
+
+  it('[SUCCESS] takes the translation of each language from its Discord locale', () => {
+    expect(
+      localizeDiscordText('Fuel prices', {
+        'es-ES': 'Precios de la gasolina',
+        'es-419': 'Precios de la bencina',
+      }),
+    ).toEqual({
+      [Locale.English]: 'Fuel prices',
+      [Locale.SpanishSpain]: 'Precios de la gasolina',
+      [Locale.SpanishLatam]: 'Precios de la bencina',
+    });
+  });
+
+  it('[SUCCESS] gives Spain the Latin American text when it has none of its own', () => {
+    expect(
+      localizeDiscordText('Fuel prices', { 'es-419': 'Precios' })[
+        Locale.SpanishSpain
+      ],
+    ).toBe('Precios');
+  });
+
+  it('[SUCCESS] translates descriptions and choices of the commands', () => {
+    const fuel: DiscordCommand = {
+      id: '6',
+      name: 'ping',
+      description: 'Checks',
+      description_localizations: { 'es-419': 'Revisa' },
+      options: [
+        {
+          type: DiscordOptionType.String,
+          name: 'mode',
+          description: 'Mode',
+          description_localizations: { 'es-419': 'Modo' },
+          choices: [
+            {
+              name: 'Fast',
+              name_localizations: { 'es-419': 'Rápido' },
+              value: 'f',
+            },
+          ],
+        },
+      ],
+    };
+
+    const [entry] =
+      buildCatalog([fuel], definitions)[0]?.commands[0]?.entries ?? [];
+
+    expect(entry?.description[Locale.SpanishLatam]).toBe('Revisa');
+    expect(entry?.arguments[0]?.description[Locale.SpanishSpain]).toBe('Modo');
+    expect(entry?.arguments[0]?.choices?.[0]).toEqual({
+      [Locale.English]: 'Fast',
+      [Locale.SpanishSpain]: 'Rápido',
+      [Locale.SpanishLatam]: 'Rápido',
+    });
   });
 });

@@ -5,9 +5,13 @@ import type {
   CatalogSection,
   CategoryDefinition,
 } from './types/commands.types';
+import { localize, translations } from '../i18n/i18n';
+import { LOCALES } from '../i18n/locales';
+import type { LocalizedText } from '../i18n/types/i18n.types';
 import type {
   DiscordCommand,
   DiscordCommandOption,
+  DiscordLocalizations,
 } from './types/discord.types';
 import { DiscordOptionType } from './types/discord.types';
 
@@ -15,6 +19,26 @@ const NESTING_TYPES = new Set([
   DiscordOptionType.SubCommand,
   DiscordOptionType.SubCommandGroup,
 ]);
+
+/**
+ * Writes a text of Discord in every language of the site: the translation the bot registered
+ * for the language, or for its fallbacks, or else the text itself, which is English.
+ *
+ * @param text - The text as Discord shows it by default (English).
+ * @param localizations - Its translations, by Discord locale.
+ * @returns The text by language.
+ */
+export function localizeDiscordText(
+  text: string,
+  localizations?: DiscordLocalizations | null,
+): LocalizedText {
+  return localize(
+    locale =>
+      [locale, ...LOCALES[locale].fallbacks]
+        .map(each => localizations?.[LOCALES[each].discordLocale])
+        .find(found => found !== undefined) ?? text,
+  );
+}
 
 /**
  * Turns the arguments of a command or subcommand into what the site shows, required ones first.
@@ -28,12 +52,17 @@ function toArguments(options: DiscordCommandOption[] = []): CatalogArgument[] {
     .map(option => {
       const argument: CatalogArgument = {
         name: option.name,
-        description: option.description,
+        description: localizeDiscordText(
+          option.description,
+          option.description_localizations,
+        ),
         required: option.required ?? false,
       };
 
       if (option.choices?.length) {
-        argument.choices = option.choices.map(choice => choice.name);
+        argument.choices = option.choices.map(choice =>
+          localizeDiscordText(choice.name, choice.name_localizations),
+        );
       }
 
       return argument;
@@ -49,13 +78,13 @@ function toArguments(options: DiscordCommandOption[] = []): CatalogArgument[] {
  * Builds one entry: how to type it, what it does and its arguments.
  *
  * @param path - The command, and the group and subcommand when there are (`['music', 'play']`).
- * @param description - What it does.
+ * @param description - What it does, in every language.
  * @param options - Its options.
  * @returns The entry.
  */
 function toEntry(
   path: string[],
-  description: string,
+  description: LocalizedText,
   options?: DiscordCommandOption[],
 ): CatalogEntry {
   const args = toArguments(options);
@@ -75,13 +104,17 @@ function toEntry(
  */
 function toCatalogCommand(command: DiscordCommand): CatalogCommand {
   const options = command.options ?? [];
+  const description = localizeDiscordText(
+    command.description,
+    command.description_localizations,
+  );
   const subcommands = options.filter(option => NESTING_TYPES.has(option.type));
 
   if (subcommands.length === 0) {
     return {
       name: command.name,
-      description: command.description,
-      entries: [toEntry([command.name], command.description, options)],
+      description,
+      entries: [toEntry([command.name], description, options)],
     };
   }
 
@@ -90,18 +123,25 @@ function toCatalogCommand(command: DiscordCommand): CatalogCommand {
       return (option.options ?? []).map(sub =>
         toEntry(
           [command.name, option.name, sub.name],
-          sub.description,
+          localizeDiscordText(sub.description, sub.description_localizations),
           sub.options,
         ),
       );
     }
 
     return [
-      toEntry([command.name, option.name], option.description, option.options),
+      toEntry(
+        [command.name, option.name],
+        localizeDiscordText(
+          option.description,
+          option.description_localizations,
+        ),
+        option.options,
+      ),
     ];
   });
 
-  return { name: command.name, description: command.description, entries };
+  return { name: command.name, description, entries };
 }
 
 /**
@@ -143,7 +183,7 @@ export function buildCatalog(
   return definitions
     .map(definition => ({
       category: definition.category,
-      title: definition.title,
+      title: translations({ id: definition.title }),
       anchor: definition.anchor,
       commands: definition.commands
         .map(name => byName.get(name))
