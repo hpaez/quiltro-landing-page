@@ -31,7 +31,7 @@ The dev server runs at <http://localhost:4321>.
 - **Brand**: the isotype is a dog in profile whose floppy ear is the `/` of slash commands (`src/components/Mark.astro`, `public/favicon.svg`). Its colors follow the theme.
 - **Type**: Bricolage Grotesque for everything, JetBrains Mono for commands, both self-hosted from Fontsource.
 - **Themes**: light and dark tokens live in `src/styles/tokens.css`. The site follows `prefers-color-scheme`; the theme button saves an explicit choice in `localStorage` (`quiltro.theme`), which `/site-init.js` restores before the page paints.
-- **Languages**: every page is in Spanish and English. Texts are `{ es, en }` objects rendered by `Translated.astro`, and CSS shows the language in `<html data-locale>`. The language comes from the visitor's earlier choice, else from the browser (English when it has neither); the ES/EN switch changes it without reloading. Command descriptions come from Discord in English; the bot's replies are in Spanish.
+- **Languages**: every page is in English and Spanish. The texts are the catalogs in `src/i18n/locales/`, read with `t()` and rendered by `Translated.astro`, and CSS shows the language in `<html data-locale>`. The language comes from the visitor's earlier choice, else from the browser (English when it has neither); the EN/ES switch changes it without reloading. The descriptions and choices of the commands come already translated from Discord, and the example replies are in `src/i18n/examples/`.
 - **Install links**: `src/data/bot.ts` holds the public application ID and the permissions the bot asks for (view channels, send messages and embeds, in threads too, connect and speak); `src/lib/invite.ts` builds the server and user install links.
 
 ## 📋 Command data
@@ -72,7 +72,7 @@ Tests live in `tests/`, mirroring `src/`. The browser tests in `tests/e2e/` run 
 
 ## ⚖️ Legal pages
 
-The terms of service and the privacy policy live at `/terms-of-service` and `/privacy-policy`; the Discord Developer Portal links to them. Each page holds both languages: the text of each one is in `src/components/legal/` (`*Es.astro`, `*En.astro`), and the shared labels are in `src/data/ui.ts`. The contact address, the update date and the table of external services the bot calls come from `src/data/legal.ts`.
+The terms of service and the privacy policy live at `/terms-of-service` and `/privacy-policy`; the Discord Developer Portal links to them. Each page holds both languages: the text of each one is in `src/components/legal/` (`*Es.astro`, `*En.astro`), and the shared labels come from the catalogs in `src/i18n/locales/`. The contact address, the update date and the table of external services the bot calls come from `src/data/legal.ts`.
 
 They use the same layout, languages and themes as the rest of the site (see Design). `/site-init.js` is a file and not an inline script because the Content Security Policy allows none. Without JavaScript the pages show in English and follow the theme of the system.
 
@@ -113,7 +113,7 @@ It needs these repository secrets:
 
 The browser tests run against `wrangler dev`, which applies `_headers` and the 404 handling like Cloudflare does.
 
-The Content Security Policy comes in two parts and the browser enforces both. Astro writes a `<meta>` policy into every page with the SHA-256 hash of each script and style it emits (`security.csp` in `astro.config.mjs`), so no other inline script or style runs. The header policy in `_headers` adds what a `<meta>` policy cannot set, like `frame-ancestors`; its `'unsafe-inline'` for styles does not loosen anything, because the `<meta>` policy has to allow each style too. The colors of the example embeds live in `/embed-colors.css`, generated from `src/data/examples.ts`, instead of `style` attributes.
+The Content Security Policy comes in two parts and the browser enforces both. Astro writes a `<meta>` policy into every page with the SHA-256 hash of each script and style it emits (`security.csp` in `astro.config.mjs`), so no other inline script or style runs. The header policy in `_headers` adds what a `<meta>` policy cannot set, like `frame-ancestors`; its `'unsafe-inline'` for styles does not loosen anything, because the `<meta>` policy has to allow each style too. The colors of the example embeds live in `/embed-colors.css`, generated from `src/i18n/examples/`, instead of `style` attributes.
 
 To deploy by hand, sign in with `npx wrangler login` (it opens the browser and keeps a scoped OAuth session, so no API token sits in a file) and run `npm run build && npm run deploy`.
 

@@ -53,7 +53,7 @@ export const es: Catalog = {
     language: {
       question: '¿En qué idioma responde?',
       answer:
-        'En inglés o en español. Quien administra el servidor lo elige con /config language; en mensajes directos usa el idioma de tu Discord. Los nombres de los comandos son iguales en todos los idiomas y sus descripciones salen en el idioma de tu Discord.',
+        'En inglés o en español. Quien administra el servidor lo elige con /config; en mensajes directos usa el idioma de tu Discord. Los nombres de los comandos son iguales en todos los idiomas y sus descripciones salen en el idioma de tu Discord.',
     },
     messages: {
       question: '¿Lee los mensajes del servidor?',
