@@ -387,43 +387,28 @@
     "id": "1300000000000000100",
     "type": 1,
     "name": "config",
-    "description": "Settings of Quiltro in this server",
+    "description": "Settings of Quiltro in this server (leave it empty to see the current ones)",
     "description_localizations": {
-      "es-ES": "Ajustes de Quiltro en este servidor",
-      "es-419": "Ajustes de Quiltro en este servidor"
+      "es-419": "Ajustes de Quiltro en este servidor (vacío para ver los actuales)",
+      "es-ES": "Ajustes de Quiltro en este servidor (vacío para ver los actuales)"
     },
     "options": [
       {
-        "type": 1,
+        "type": 3,
         "name": "language",
-        "description": "Language Quiltro answers in on this server (leave it empty to see the current one)",
+        "description": "Language Quiltro answers in on this server",
         "description_localizations": {
-          "es-ES": "Idioma en que Quiltro responde en este servidor (vacío para ver el actual)",
-          "es-419": "Idioma en que Quiltro responde en este servidor (vacío para ver el actual)"
+          "es-419": "Idioma en que Quiltro responde en este servidor",
+          "es-ES": "Idioma en que Quiltro responde en este servidor"
         },
-        "options": [
+        "choices": [
           {
-            "type": 3,
-            "name": "language",
-            "description": "The new language",
-            "description_localizations": {
-              "es-ES": "El nuevo idioma",
-              "es-419": "El nuevo idioma"
-            },
-            "choices": [
-              {
-                "name": "🇺🇸 English",
-                "value": "en"
-              },
-              {
-                "name": "🇪🇸 Español (España)",
-                "value": "es-ES"
-              },
-              {
-                "name": "🌎 Español (Latinoamérica)",
-                "value": "es-419"
-              }
-            ]
+            "name": "🇺🇸 English",
+            "value": "en"
+          },
+          {
+            "name": "🇨🇱 Español",
+            "value": "es-419"
           }
         ]
       }
