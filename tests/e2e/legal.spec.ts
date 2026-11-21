@@ -30,10 +30,10 @@ for (const document of DOCUMENTS) {
       expect(overflow).toBe(0);
     });
 
-    test('[SUCCESS] opens in Latin American Spanish', async ({ page }) => {
+    test('[SUCCESS] opens in Spanish', async ({ page }) => {
       await page.goto(document.path);
 
-      await expect(page.locator('html')).toHaveAttribute('lang', 'es-419');
+      await expect(page.locator('html')).toHaveAttribute('lang', 'es');
       await expect(page).toHaveTitle(`${document.es} · Quiltro`);
       await expect(
         page.getByRole('heading', { level: 1, name: document.es }),
@@ -42,7 +42,7 @@ for (const document of DOCUMENTS) {
         page.getByRole('heading', { level: 1, name: document.en }),
       ).toBeHidden();
       await expect(
-        page.getByRole('button', { name: 'LATAM', exact: true }),
+        page.getByRole('button', { name: 'ES', exact: true }),
       ).toHaveAttribute('aria-pressed', 'true');
     });
 
@@ -72,12 +72,10 @@ for (const document of DOCUMENTS) {
   test.describe(`${document.path} with a browser in Spanish of Spain`, () => {
     test.use({ locale: 'es-ES' });
 
-    test('[SUCCESS] opens in Spanish of Spain, with the Spanish document', async ({
-      page,
-    }) => {
+    test('[SUCCESS] opens in the same Spanish', async ({ page }) => {
       await page.goto(document.path);
 
-      await expect(page.locator('html')).toHaveAttribute('lang', 'es-ES');
+      await expect(page.locator('html')).toHaveAttribute('lang', 'es');
       await expect(page).toHaveTitle(`${document.es} · Quiltro`);
       await expect(
         page.getByRole('heading', { level: 1, name: document.es }),

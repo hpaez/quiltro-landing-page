@@ -51,7 +51,7 @@ export const en = {
     language: {
       question: 'What language does it answer in?',
       answer:
-        'English, Spanish of Spain or Latin American Spanish. Whoever manages the server picks it with /config language; in direct messages it uses the language of your Discord. Command names are the same in every language, and their descriptions show in the language of your Discord.',
+        'English or Spanish. Whoever manages the server picks it with /config language; in direct messages it uses the language of your Discord. Command names are the same in every language, and their descriptions show in the language of your Discord.',
     },
     messages: {
       question: 'Does it read the messages of the server?',

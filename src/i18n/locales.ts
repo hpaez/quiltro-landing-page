@@ -16,20 +16,10 @@ export const LOCALES: Record<Locale, LocaleInfo> = {
     discordLocale: 'en-US',
     fallbacks: [],
   },
-  [Locale.SpanishSpain]: {
-    locale: Locale.SpanishSpain,
-    label: 'Español (España)',
+  [Locale.Spanish]: {
+    locale: Locale.Spanish,
+    label: 'Español',
     short: 'ES',
-    base: 'es',
-    intlLocale: 'es-ES',
-    ogLocale: 'es_ES',
-    discordLocale: 'es-ES',
-    fallbacks: [Locale.SpanishLatam, Locale.English],
-  },
-  [Locale.SpanishLatam]: {
-    locale: Locale.SpanishLatam,
-    label: 'Español (Latinoamérica)',
-    short: 'LATAM',
     base: 'es',
     intlLocale: 'es-CL',
     ogLocale: 'es_LA',
@@ -41,19 +31,16 @@ export const LOCALES: Record<Locale, LocaleInfo> = {
 /** Every language, in the order the switch offers them. */
 export const LOCALE_LIST: readonly LocaleInfo[] = Object.values(LOCALES);
 
-/**
- * The language a visitor gets when their browser asks only for a base language (`es`, or a
- * region the site has no variant for, such as `es-CL`).
- */
+/** The language a visitor gets for each base language of their browser (`es-CL`, `es-ES` and `es` give Spanish). */
 export const LOCALE_BY_BASE: Readonly<Record<string, Locale>> = {
   en: Locale.English,
-  es: Locale.SpanishLatam,
+  es: Locale.Spanish,
 };
 
 /**
  * Reads the language of a page.
  *
- * @param value - The `data-locale` of the page (`es-419`).
+ * @param value - The `data-locale` of the page (`es`).
  * @returns The language, or the default one when the value is not a language of the site.
  */
 export const parseLocale = (value: string | undefined): Locale =>

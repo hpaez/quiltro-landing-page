@@ -1,10 +1,8 @@
 import { examplesEn } from './examples/en';
-import { examplesEs419 } from './examples/es-419';
-import { examplesEsES } from './examples/es-es';
+import { examplesEs } from './examples/es';
 import { DEFAULT_LOCALE, LOCALE_LIST, LOCALES } from './locales';
 import { en } from './locales/en';
-import { es419 } from './locales/es-419';
-import { esES } from './locales/es-es';
+import { es } from './locales/es';
 import type {
   Catalog,
   ExampleSet,
@@ -24,15 +22,13 @@ const PLACEHOLDER = /\{(\w+)\}/g;
 /** The texts each language has of its own; what is missing comes from its fallbacks. */
 export const CATALOGS: Record<Locale, PartialCatalog> = {
   [Locale.English]: en,
-  [Locale.SpanishSpain]: esES,
-  [Locale.SpanishLatam]: es419,
+  [Locale.Spanish]: es,
 };
 
 /** The example replies each language has of its own; a missing one comes from its fallbacks. */
 export const EXAMPLES: Record<Locale, ExampleSet | undefined> = {
   [Locale.English]: examplesEn,
-  [Locale.SpanishSpain]: examplesEsES,
-  [Locale.SpanishLatam]: examplesEs419,
+  [Locale.Spanish]: examplesEs,
 };
 
 const merged = new Map<Locale, Catalog>();
@@ -198,8 +194,8 @@ export function localize<T>(build: (locale: Locale) => T): Record<Locale, T> {
 }
 
 /**
- * Joins the languages that show exactly the same value, so the page renders it once for all
- * of them (the two Spanish variants usually share most texts).
+ * Joins the languages that show exactly the same value (a name such as `Steam`), so the page
+ * renders it once for all of them.
  *
  * @param values - The value of each language.
  * @returns One group per distinct value, in the order of the site.
@@ -216,10 +212,7 @@ export function groupByValue<T>(values: Record<Locale, T>): LocaleGroup<T>[] {
     if (same) {
       same.locales.push(locale);
       same.marker = same.locales.join(' ');
-      same.lang =
-        new Set(same.locales.map(each => LOCALES[each].base)).size === 1
-          ? LOCALES[locale].base
-          : DEFAULT_LOCALE;
+      same.lang = DEFAULT_LOCALE;
     } else {
       groups.push({ locales: [locale], lang: locale, marker: locale, value });
     }

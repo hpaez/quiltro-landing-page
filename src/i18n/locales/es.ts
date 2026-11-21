@@ -1,6 +1,6 @@
 import type { Catalog } from '../types/i18n.types';
 
-export const es419: Catalog = {
+export const es: Catalog = {
   meta: {
     homeTitle: 'Quiltro, el bot de Discord',
     notFoundTitle: 'Página no encontrada',
@@ -53,7 +53,7 @@ export const es419: Catalog = {
     language: {
       question: '¿En qué idioma responde?',
       answer:
-        'En inglés, español de España o español latino. Quien administra el servidor lo elige con /config language; en mensajes directos usa el idioma de tu Discord. Los nombres de los comandos son iguales en todos los idiomas y sus descripciones salen en el idioma de tu Discord.',
+        'En inglés o en español. Quien administra el servidor lo elige con /config language; en mensajes directos usa el idioma de tu Discord. Los nombres de los comandos son iguales en todos los idiomas y sus descripciones salen en el idioma de tu Discord.',
     },
     messages: {
       question: '¿Lee los mensajes del servidor?',

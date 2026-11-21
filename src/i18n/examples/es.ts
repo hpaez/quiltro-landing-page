@@ -1,6 +1,6 @@
 import type { ExampleSet } from '../types/i18n.types';
 
-export const examplesEs419: ExampleSet = [
+export const examplesEs: ExampleSet = [
   {
     entryId: 'music-play',
     invocation: '/music play Los Bunkers llueve sobre la ciudad',

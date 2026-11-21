@@ -486,7 +486,7 @@
         "name": "player",
         "description": "Steam profile link, custom name or SteamID64 (or FACEIT nickname)",
         "description_localizations": {
-          "es-ES": "Enlace del perfil de Steam, nombre personalizado o SteamID64 (o nickname de FACEIT)",
+          "es-ES": "Link del perfil de Steam, nombre personalizado o SteamID64 (o nickname de FACEIT)",
           "es-419": "Link del perfil de Steam, nombre personalizado o SteamID64 (o nickname de FACEIT)"
         },
         "required": true
@@ -529,7 +529,7 @@
         "name": "name",
         "description": "Domain to look up (example.com; a full link also works)",
         "description_localizations": {
-          "es-ES": "Dominio a consultar (ejemplo.com; también vale el enlace completo)",
+          "es-ES": "Dominio a consultar (ejemplo.com; también sirve el link completo)",
           "es-419": "Dominio a consultar (ejemplo.com; también sirve el link completo)"
         },
         "required": true
@@ -642,7 +642,7 @@
     "name": "fuel",
     "description": "The 3 cheapest gas stations of a commune for 93, 95, 97, diesel and kerosene",
     "description_localizations": {
-      "es-ES": "Las 3 gasolineras más baratas de una comuna de Chile para 93, 95, 97, diésel y queroseno",
+      "es-ES": "Las 3 bencineras más baratas de una comuna para 93, 95, 97, diésel y kerosene",
       "es-419": "Las 3 bencineras más baratas de una comuna para 93, 95, 97, diésel y kerosene"
     },
     "options": [
@@ -743,7 +743,7 @@
         "name": "play",
         "description": "Play a song or playlist from YouTube, Spotify or SoundCloud, or search one by name",
         "description_localizations": {
-          "es-ES": "Reproduce una canción o playlist de YouTube, Spotify o SoundCloud, o búscala por su nombre",
+          "es-ES": "Reproduce una canción o playlist de YouTube, Spotify o SoundCloud, o búscala por nombre",
           "es-419": "Reproduce una canción o playlist de YouTube, Spotify o SoundCloud, o búscala por nombre"
         },
         "options": [
@@ -752,7 +752,7 @@
             "name": "query",
             "description": "Name of the song, or a link to a song or playlist",
             "description_localizations": {
-              "es-ES": "Nombre de la canción, o enlace a una canción o playlist",
+              "es-ES": "Nombre de la canción, o link a una canción o playlist",
               "es-419": "Nombre de la canción, o link a una canción o playlist"
             },
             "required": true,

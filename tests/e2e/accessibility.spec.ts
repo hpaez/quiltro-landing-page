@@ -37,7 +37,7 @@ test.describe('accessibility', () => {
   });
 
   for (const path of ['/terms-of-service', '/privacy-policy']) {
-    for (const locale of ['es-CL', 'es-ES', 'en-US']) {
+    for (const locale of ['es-CL', 'en-US']) {
       test.describe(`${path} in ${locale}`, () => {
         test.use({ locale });
 
@@ -51,7 +51,7 @@ test.describe('accessibility', () => {
   }
 
   for (const colorScheme of ['light', 'dark'] as const) {
-    for (const locale of ['es-CL', 'es-ES', 'en-US']) {
+    for (const locale of ['es-CL', 'en-US']) {
       test.describe(`the home page in ${locale}, ${colorScheme} theme`, () => {
         test.use({ colorScheme, locale });
 
