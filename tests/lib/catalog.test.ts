@@ -14,8 +14,7 @@ import { DiscordOptionType } from '../../src/lib/types/discord.types';
  */
 const same = (text: string): LocalizedText => ({
   [Locale.English]: text,
-  [Locale.SpanishSpain]: text,
-  [Locale.SpanishLatam]: text,
+  [Locale.Spanish]: text,
 });
 
 const ping: DiscordCommand = {
@@ -274,7 +273,13 @@ describe('localizeDiscordText', () => {
     expect(localizeDiscordText('Play music')).toEqual(same('Play music'));
   });
 
-  it('[SUCCESS] takes the translation of each language from its Discord locale', () => {
+  it('[ERROR] keeps the English text when Discord only has other locales', () => {
+    expect(localizeDiscordText('Fuel prices', { fr: 'Prix' })).toEqual(
+      same('Fuel prices'),
+    );
+  });
+
+  it('[SUCCESS] takes the Spanish text from the Latin American locale of Discord', () => {
     expect(
       localizeDiscordText('Fuel prices', {
         'es-ES': 'Precios de la gasolina',
@@ -282,17 +287,8 @@ describe('localizeDiscordText', () => {
       }),
     ).toEqual({
       [Locale.English]: 'Fuel prices',
-      [Locale.SpanishSpain]: 'Precios de la gasolina',
-      [Locale.SpanishLatam]: 'Precios de la bencina',
+      [Locale.Spanish]: 'Precios de la bencina',
     });
-  });
-
-  it('[SUCCESS] gives Spain the Latin American text when it has none of its own', () => {
-    expect(
-      localizeDiscordText('Fuel prices', { 'es-419': 'Precios' })[
-        Locale.SpanishSpain
-      ],
-    ).toBe('Precios');
   });
 
   it('[SUCCESS] translates descriptions and choices of the commands', () => {
@@ -321,12 +317,11 @@ describe('localizeDiscordText', () => {
     const [entry] =
       buildCatalog([fuel], definitions)[0]?.commands[0]?.entries ?? [];
 
-    expect(entry?.description[Locale.SpanishLatam]).toBe('Revisa');
-    expect(entry?.arguments[0]?.description[Locale.SpanishSpain]).toBe('Modo');
+    expect(entry?.description[Locale.Spanish]).toBe('Revisa');
+    expect(entry?.arguments[0]?.description[Locale.Spanish]).toBe('Modo');
     expect(entry?.arguments[0]?.choices?.[0]).toEqual({
       [Locale.English]: 'Fast',
-      [Locale.SpanishSpain]: 'Rápido',
-      [Locale.SpanishLatam]: 'Rápido',
+      [Locale.Spanish]: 'Rápido',
     });
   });
 });

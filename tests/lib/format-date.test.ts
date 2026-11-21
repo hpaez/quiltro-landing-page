@@ -4,25 +4,19 @@ import { Locale } from '../../src/i18n/types/i18n.types';
 
 describe('formatLongDate', () => {
   it('[ERROR] rejects a date that is not YYYY-MM-DD', () => {
-    expect(() => formatLongDate('18/11/2026', Locale.SpanishLatam)).toThrow(
+    expect(() => formatLongDate('18/11/2026', Locale.Spanish)).toThrow(
       'is not a YYYY-MM-DD date',
     );
   });
 
   it('[ERROR] rejects a day that does not exist', () => {
-    expect(() => formatLongDate('2026-02-30', Locale.SpanishLatam)).toThrow(
+    expect(() => formatLongDate('2026-02-30', Locale.Spanish)).toThrow(
       'is not a YYYY-MM-DD date',
     );
   });
 
   it('[SUCCESS] writes the date in Spanish', () => {
-    expect(formatLongDate('2026-11-18', Locale.SpanishLatam)).toBe(
-      '18 de noviembre de 2026',
-    );
-  });
-
-  it('[SUCCESS] writes the date in Spanish of Spain', () => {
-    expect(formatLongDate('2026-11-18', Locale.SpanishSpain)).toBe(
+    expect(formatLongDate('2026-11-18', Locale.Spanish)).toBe(
       '18 de noviembre de 2026',
     );
   });

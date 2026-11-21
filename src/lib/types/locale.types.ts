@@ -2,7 +2,7 @@
 export interface LocaleSettings {
   /** Key of `localStorage` that keeps the language the person chose. */
   storageKey: string;
-  /** Languages the page is written in, as `lang` tags (`es-419`). */
+  /** Languages the page is written in, as `lang` tags (`es`). */
   supported: string[];
   /** Language for a browser that asks only for a base language (`es`) or a region the site lacks (`es-CL`). */
   byBase: Record<string, string>;

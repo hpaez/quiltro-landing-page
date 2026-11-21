@@ -7,8 +7,8 @@ const LOCALIZED_ATTRIBUTES = ['aria-label', 'placeholder'];
 /**
  * Picks the language of the page before it paints: the one the person chose
  * before, or else the first language of the browser the site speaks. A tag the
- * site has as it is (`es-ES`) wins; otherwise its base language picks the
- * variant (`es-CL` and `es` give `es-419`). It runs from a file in the
+ * site has as it is (`en`) wins; otherwise its base language picks one
+ * (`es-CL` and `es-ES` give `es`). It runs from a file in the
  * `<head>`, so it must not use anything from outside itself.
  *
  * @param settings - Languages of the page and where the choice is kept.

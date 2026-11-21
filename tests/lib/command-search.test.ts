@@ -12,13 +12,12 @@ import { Locale } from '../../src/i18n/types/i18n.types';
 
 /**
  * @param english - A text, with its Spanish when it changes.
- * @param spanish - The text in both variants of Spanish.
+ * @param spanish - The text in Spanish.
  * @returns The text in every language.
  */
 const text = (english: string, spanish = english): LocalizedText => ({
   [Locale.English]: english,
-  [Locale.SpanishSpain]: spanish,
-  [Locale.SpanishLatam]: spanish,
+  [Locale.Spanish]: spanish,
 });
 
 const entry = (id: string, usage: string, description: string) => ({

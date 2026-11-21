@@ -5,17 +5,15 @@ import type { en } from '../locales/en';
 export enum Locale {
   /** English, the default one. */
   English = 'en',
-  /** Spanish of Spain. */
-  SpanishSpain = 'es-ES',
-  /** Spanish of Latin America. */
-  SpanishLatam = 'es-419',
+  /** Spanish, written as in Latin America. */
+  Spanish = 'es',
 }
 
 /** Everything the site needs to know about one language. */
 export interface LocaleInfo {
   /** The language. */
   locale: Locale;
-  /** Name of the language, written in that language (`Español (España)`), for the switch. */
+  /** Name of the language, written in that language (`Español`), for the switch. */
   label: string;
   /** Short text of its button in the switch (`ES`). */
   short: string;
@@ -23,7 +21,7 @@ export interface LocaleInfo {
   base: string;
   /** Locale given to `Intl` to write dates. */
   intlLocale: string;
-  /** Locale of Open Graph (`es_ES`). */
+  /** Locale of Open Graph (`es_LA`). */
   ogLocale: string;
   /** Discord locale whose command texts this language shows. */
   discordLocale: string;
@@ -102,7 +100,7 @@ export interface FormatTextOptions {
 export interface LocaleGroup<T> {
   /** The languages, in the order of the site. */
   locales: Locale[];
-  /** The `lang` of the group: the language, or its base when several variants share it (`es`). */
+  /** The `lang` of the group: its language, or the default one when several languages share it. */
   lang: string;
   /** Value of `data-i18n`: the languages separated by spaces. */
   marker: string;

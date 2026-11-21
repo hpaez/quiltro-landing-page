@@ -47,7 +47,7 @@ test.describe('security headers', () => {
     );
 
     expect(violations).toEqual([]);
-    await expect(page.locator('html')).toHaveAttribute('lang', 'es-ES');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   });
 
   test('[SUCCESS] sends the security headers with every page', async ({

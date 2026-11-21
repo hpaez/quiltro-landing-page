@@ -20,7 +20,7 @@ describe('site settings', () => {
     expect(localeSettings.supported).toEqual(Object.values(Locale));
     expect(localeSettings.byBase).toEqual({
       en: Locale.English,
-      es: Locale.SpanishLatam,
+      es: Locale.Spanish,
     });
     expect(localeSettings.fallback).toBe(Locale.English);
     expect(themeSettings.supported).toEqual(Object.values(Theme));

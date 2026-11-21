@@ -11,8 +11,6 @@ import {
 } from '../../src/i18n/i18n';
 import { parseLocale } from '../../src/i18n/locales';
 import { en } from '../../src/i18n/locales/en';
-import { es419 } from '../../src/i18n/locales/es-419';
-import { esES } from '../../src/i18n/locales/es-es';
 import type { MessageKey } from '../../src/i18n/types/i18n.types';
 import { Locale } from '../../src/i18n/types/i18n.types';
 
@@ -24,9 +22,7 @@ describe('t', () => {
   });
 
   it('[SUCCESS] writes a text in the language asked for', () => {
-    expect(t({ id: 'nav.features', locale: Locale.SpanishLatam })).toBe(
-      'Funciones',
-    );
+    expect(t({ id: 'nav.features', locale: Locale.Spanish })).toBe('Funciones');
     expect(t({ id: 'nav.features', locale: Locale.English })).toBe('Features');
   });
 
@@ -36,16 +32,8 @@ describe('t', () => {
 
     expect(count(1, Locale.English)).toBe('1 command');
     expect(count(29, Locale.English)).toBe('29 commands');
-    expect(count(1, Locale.SpanishSpain)).toBe('1 comando');
-  });
-
-  it('[SUCCESS] takes from Latin American Spanish what Spain does not have', () => {
-    expect(t({ id: 'nav.features', locale: Locale.SpanishSpain })).toBe(
-      es419.nav.features,
-    );
-    expect(t({ id: 'nav.addToServer', locale: Locale.SpanishSpain })).toBe(
-      esES.nav?.addToServer,
-    );
+    expect(count(1, Locale.Spanish)).toBe('1 comando');
+    expect(count(29, Locale.Spanish)).toBe('29 comandos');
   });
 });
 
@@ -55,8 +43,7 @@ describe('translations', () => {
       translations({ id: 'commands.title', params: { count: 3 } }),
     ).toEqual({
       [Locale.English]: 'All 3 commands',
-      [Locale.SpanishSpain]: 'Los 3 comandos',
-      [Locale.SpanishLatam]: 'Los 3 comandos',
+      [Locale.Spanish]: 'Los 3 comandos',
     });
   });
 });
@@ -65,15 +52,11 @@ describe('groupByValue', () => {
   it('[ERROR] keeps every language apart when they all differ', () => {
     const groups = groupByValue(localize(locale => locale));
 
-    expect(groups.map(group => group.marker)).toEqual([
-      'en',
-      'es-ES',
-      'es-419',
-    ]);
-    expect(groups.map(group => group.lang)).toEqual(['en', 'es-ES', 'es-419']);
+    expect(groups.map(group => group.marker)).toEqual(['en', 'es']);
+    expect(groups.map(group => group.lang)).toEqual(['en', 'es']);
   });
 
-  it('[SUCCESS] renders once what both Spanish variants share, with lang es', () => {
+  it('[SUCCESS] gives each language its own text', () => {
     const groups = groupByValue(translations({ id: 'nav.features' }));
 
     expect(groups).toEqual([
@@ -84,9 +67,9 @@ describe('groupByValue', () => {
         value: 'Features',
       },
       {
-        locales: [Locale.SpanishSpain, Locale.SpanishLatam],
+        locales: [Locale.Spanish],
         lang: 'es',
-        marker: 'es-ES es-419',
+        marker: 'es',
         value: 'Funciones',
       },
     ]);
@@ -96,9 +79,9 @@ describe('groupByValue', () => {
     const [group] = groupByValue(localize(() => 'Steam'));
 
     expect(group).toEqual({
-      locales: [Locale.English, Locale.SpanishSpain, Locale.SpanishLatam],
+      locales: [Locale.English, Locale.Spanish],
       lang: 'en',
-      marker: 'en es-ES es-419',
+      marker: 'en es',
       value: 'Steam',
     });
   });
@@ -111,8 +94,7 @@ describe('localizedAttributes', () => {
     ).toEqual({
       'aria-label': 'Language',
       'data-aria-label-en': 'Language',
-      'data-aria-label-es-es': 'Idioma',
-      'data-aria-label-es-419': 'Idioma',
+      'data-aria-label-es': 'Idioma',
     });
   });
 });
@@ -124,23 +106,21 @@ describe('examplesOf', () => {
         ?.description?.[0];
 
     expect(weather(Locale.English)).toContain("Today's weather");
-    expect(weather(Locale.SpanishLatam)).toContain('El tiempo hoy');
+    expect(weather(Locale.Spanish)).toContain('El tiempo hoy');
   });
 
-  it('[SUCCESS] says gasolina in Spain and bencina in Latin America', () => {
-    const fuel = (locale: Locale) =>
-      examplesOf(locale).find(example => example.entryId === 'fuel')?.title;
+  it('[SUCCESS] says bencina in Spanish', () => {
+    const fuel = examplesOf(Locale.Spanish).find(
+      example => example.entryId === 'fuel',
+    )?.title;
 
-    expect(fuel(Locale.SpanishSpain)).toContain('Gasolina');
-    expect(fuel(Locale.SpanishLatam)).toContain('Bencina');
+    expect(fuel).toContain('Bencina');
   });
 });
 
 describe('getCatalog', () => {
   it('[SUCCESS] builds each catalog once', () => {
-    expect(getCatalog(Locale.SpanishSpain)).toBe(
-      getCatalog(Locale.SpanishSpain),
-    );
+    expect(getCatalog(Locale.Spanish)).toBe(getCatalog(Locale.Spanish));
     expect(getCatalog(Locale.English)).toEqual(en);
   });
 });
@@ -164,7 +144,7 @@ describe('parseLocale', () => {
   });
 
   it('[SUCCESS] reads a language of the site', () => {
-    expect(parseLocale('es-419')).toBe(Locale.SpanishLatam);
-    expect(parseLocale('es-ES')).toBe(Locale.SpanishSpain);
+    expect(parseLocale('es')).toBe(Locale.Spanish);
+    expect(parseLocale('en')).toBe(Locale.English);
   });
 });

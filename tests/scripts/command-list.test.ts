@@ -112,7 +112,7 @@ describe('setupCommandList', () => {
   });
 
   it('[ERROR] hides everything and says nothing matches when no entry matches', () => {
-    document.documentElement.dataset['locale'] = Locale.SpanishLatam;
+    document.documentElement.dataset['locale'] = Locale.Spanish;
     const list = parts(renderList());
 
     type(list.input, 'karaoke');
@@ -126,7 +126,7 @@ describe('setupCommandList', () => {
       t({
         id: 'commands.resultCount',
         params: { count: 0 },
-        locale: Locale.SpanishLatam,
+        locale: Locale.Spanish,
       }),
     );
   });
@@ -211,7 +211,7 @@ describe('setupCommandList', () => {
   });
 
   it('[SUCCESS] talks in the language of the page', () => {
-    document.documentElement.dataset['locale'] = Locale.SpanishSpain;
+    document.documentElement.dataset['locale'] = Locale.Spanish;
     const list = parts(renderList());
 
     type(list.input, 'karaoke');
@@ -220,13 +220,13 @@ describe('setupCommandList', () => {
       t({
         id: 'commands.noResults',
         params: { query: 'karaoke' },
-        locale: Locale.SpanishSpain,
+        locale: Locale.Spanish,
       }),
     );
   });
 
   it('[SUCCESS] says it again in the new language when the page changes language', () => {
-    document.documentElement.dataset['locale'] = Locale.SpanishLatam;
+    document.documentElement.dataset['locale'] = Locale.Spanish;
     const list = parts(renderList());
     type(list.input, 'weather');
 
