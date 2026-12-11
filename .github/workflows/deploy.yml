@@ -7,6 +7,7 @@ on:
       - '**/*.md'
       - '.github/dependabot.yml'
       - '.github/workflows/quality-checks.yml'
+      - '.github/actions/**'
       - '.vscode/**'
       - 'tests/**'
       - 'playwright.config.ts'
@@ -48,6 +49,16 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /public/
+            /tests/fixtures/
+            /astro.config.mjs
+            /tsconfig.json
+            /package.json
+            /package-lock.json
+            /wrangler.jsonc
 
       - name: Fetch the commands registered in Discord
         env:
@@ -85,7 +96,7 @@ jobs:
           cache: npm
 
       - name: Install Dependencies
-        run: npm ci --no-audit --no-fund
+        run: npm ci --omit=dev --no-audit --no-fund
 
       - name: Build from the fetched commands
         run: npm run build
