@@ -48,9 +48,9 @@ jobs:
         run: npm run typecheck
 
   tests:
-    name: Tests
+    name: Tests and browser tests
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Checkout Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -58,9 +58,11 @@ jobs:
           persist-credentials: false
 
       - name: Install dependencies
+        id: install
         uses: ./.github/actions/install-dependencies
 
       - name: Tests with coverage
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run test:coverage
 
       - name: Coverage summary
@@ -74,21 +76,7 @@ jobs:
             jq -r '.total | "| \(.statements.pct)% | \(.branches.pct)% | \(.functions.pct)% | \(.lines.pct)% |"' coverage/coverage-summary.json
           } >> "$GITHUB_STEP_SUMMARY"
 
-  build:
-    name: Build, browser tests and audit
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-
-      - name: Install dependencies
-        id: install
-        uses: ./.github/actions/install-dependencies
-
-      - name: Build
+      - name: Build the site for the browser tests
         id: build
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run build
@@ -101,6 +89,24 @@ jobs:
       - name: Browser tests (accessibility, palette and layout)
         if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
         run: npm run test:e2e
+
+  build:
+    name: Build and audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Install dependencies
+        id: install
+        uses: ./.github/actions/install-dependencies
+
+      - name: Build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run build
 
       - name: Audit production dependencies
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}

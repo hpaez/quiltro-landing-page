@@ -49,6 +49,16 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /public/
+            /tests/fixtures/
+            /astro.config.mjs
+            /tsconfig.json
+            /package.json
+            /package-lock.json
+            /wrangler.jsonc
 
       - name: Fetch the commands registered in Discord
         env:
