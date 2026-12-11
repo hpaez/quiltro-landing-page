@@ -7,6 +7,7 @@ on:
       - '**/*.md'
       - '.github/dependabot.yml'
       - '.github/workflows/quality-checks.yml'
+      - '.github/actions/**'
       - '.vscode/**'
       - 'tests/**'
       - 'playwright.config.ts'
@@ -85,7 +86,7 @@ jobs:
           cache: npm
 
       - name: Install Dependencies
-        run: npm ci --no-audit --no-fund
+        run: npm ci --omit=dev --no-audit --no-fund
 
       - name: Build from the fetched commands
         run: npm run build
