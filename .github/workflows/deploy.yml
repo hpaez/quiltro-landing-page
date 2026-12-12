@@ -71,7 +71,7 @@ jobs:
             printf 'header = "Authorization: Basic %s"\n' "$basic" \
               | curl --config - --fail-with-body --silent --show-error --proto '=https' \
                 --retry 3 --max-time 30 \
-                --header 'User-Agent: DiscordBot (https://quiltro.hpaez.dev, 1.0.0)' \
+                --header 'User-Agent: DiscordBot (https://quiltro.app, 1.0.0)' \
                 --data-urlencode 'grant_type=client_credentials' \
                 --data-urlencode 'scope=applications.commands.update' \
                 'https://discord.com/api/v10/oauth2/token' \
@@ -85,7 +85,7 @@ jobs:
           printf 'header = "Authorization: Bearer %s"\n' "$access_token" \
             | curl --config - --fail-with-body --silent --show-error --proto '=https' \
               --retry 3 --max-time 30 \
-              --header 'User-Agent: DiscordBot (https://quiltro.hpaez.dev, 1.0.0)' \
+              --header 'User-Agent: DiscordBot (https://quiltro.app, 1.0.0)' \
               --output tests/fixtures/commands.json \
               "https://discord.com/api/v10/applications/${DISCORD_CLIENT_ID}/commands"
 
@@ -113,5 +113,5 @@ jobs:
           {
             echo "### Deployed"
             echo
-            echo "https://quiltro.hpaez.dev ($GITHUB_EVENT_NAME, ${GITHUB_SHA::7})"
+            echo "https://quiltro.app ($GITHUB_EVENT_NAME, ${GITHUB_SHA::7})"
           } >> "$GITHUB_STEP_SUMMARY"

@@ -9,7 +9,7 @@
   "license": "MIT",
   "private": true,
   "type": "module",
-  "homepage": "https://quiltro.hpaez.dev",
+  "homepage": "https://quiltro.app",
   "repository": {
     "type": "git",
     "url": "https://github.com/hpaez/quiltro-landing-page.git"
@@ -72,6 +72,6 @@
   },
   "allowScripts": {
     "esbuild@0.28.2": true,
-    "workerd@1.20261117.1": true
+    "workerd@1.20261201.1": true
   }
 }

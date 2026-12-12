@@ -64,7 +64,7 @@ test.describe('layout', () => {
       .locator('meta[property="og:image"]')
       .getAttribute('content');
 
-    expect(url).toBe('https://quiltro.hpaez.dev/og.png');
+    expect(url).toBe('https://quiltro.app/og.png');
 
     const response = await request.get('/og.png');
 
