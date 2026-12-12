@@ -1,7 +1,7 @@
 import { defineConfig, fontProviders } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://quiltro.hpaez.dev',
+  site: 'https://quiltro.app',
   build: {
     format: 'file',
   },

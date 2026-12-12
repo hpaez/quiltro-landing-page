@@ -232,7 +232,7 @@ describe('fetchDiscordCommands', () => {
         headers: {
           'Authorization': `Basic ${Buffer.from('1200000000000000000:client-secret').toString('base64')}`,
           'Content-Type': 'application/x-www-form-urlencoded',
-          'User-Agent': 'DiscordBot (https://quiltro.hpaez.dev, 1.0.0)',
+          'User-Agent': 'DiscordBot (https://quiltro.app, 1.0.0)',
         },
         body: 'grant_type=client_credentials&scope=applications.commands.update',
       },
@@ -250,7 +250,7 @@ describe('fetchDiscordCommands', () => {
       {
         headers: {
           'Authorization': `Bearer ${ACCESS_TOKEN}`,
-          'User-Agent': 'DiscordBot (https://quiltro.hpaez.dev, 1.0.0)',
+          'User-Agent': 'DiscordBot (https://quiltro.app, 1.0.0)',
         },
       },
     );

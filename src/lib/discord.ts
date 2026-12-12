@@ -8,7 +8,7 @@ import type {
 import { DiscordCommandType } from './types/discord.types';
 
 const DISCORD_API_URL = 'https://discord.com/api/v10';
-const USER_AGENT = 'DiscordBot (https://quiltro.hpaez.dev, 1.0.0)';
+const USER_AGENT = 'DiscordBot (https://quiltro.app, 1.0.0)';
 /** The narrowest scope that can read the commands with a client credentials token. */
 const COMMANDS_SCOPE = 'applications.commands.update';
 

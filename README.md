@@ -2,7 +2,7 @@
 
 # 🐕 Quiltro — landing page
 
-**What Quiltro is, how to add it to Discord and every slash command it has, at [quiltro.hpaez.dev](https://quiltro.hpaez.dev)**
+**What Quiltro is, how to add it to Discord and every slash command it has, at [quiltro.app](https://quiltro.app)**
 
 [![Quality Checks](https://github.com/hpaez/quiltro-landing-page/actions/workflows/quality-checks.yml/badge.svg)](https://github.com/hpaez/quiltro-landing-page/actions/workflows/quality-checks.yml)
 ![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
@@ -94,7 +94,7 @@ The quality checks also run `npm audit signatures`, which verifies the registry 
 
 ## 🌍 Deployment
 
-The site is a Cloudflare Worker that only serves the static build (`wrangler.jsonc`), at [quiltro.hpaez.dev](https://quiltro.hpaez.dev) as a Custom Domain: Cloudflare creates the DNS record and the certificate. `public/_headers` adds the security headers (CSP, HSTS, `nosniff`, no framing) and caches the hashed files in `_astro/` for a year; unknown addresses get `404.html` with a 404 status.
+The site is a Cloudflare Worker that only serves the static build (`wrangler.jsonc`), at [quiltro.app](https://quiltro.app) as a Custom Domain: Cloudflare creates the DNS record and the certificate. `public/_headers` adds the security headers (CSP, HSTS, `nosniff`, no framing) and caches the hashed files in `_astro/` for a year; unknown addresses get `404.html` with a 404 status.
 
 `.github/workflows/deploy.yml` first runs the same **Quality Checks** and **Security** workflows a PR runs, and deploys nothing when either fails (the daily run too). Then it fetches the commands with `curl` into `tests/fixtures/commands.json`, builds from that file and runs `wrangler deploy`. The bot token only exists in the `curl` step: the build runs hundreds of npm packages and none of them gets to read it. The build still validates the response and fails if a command has no category. The workflow runs:
 
@@ -108,7 +108,7 @@ It needs these repository secrets:
 | --- | --- |
 | `DISCORD_CLIENT_ID` | ID of the Discord application |
 | `DISCORD_CLIENT_SECRET` | OAuth2 client secret of the application. The deploy trades it for a short-lived token with the `applications.commands.update` scope to read the commands; the bot token is not needed here, since it gives full control of the bot |
-| `CLOUDFLARE_API_TOKEN` | API token with *Account › Workers Scripts › Edit* and *Zone › Workers Routes › Edit* on `hpaez.dev` |
+| `CLOUDFLARE_API_TOKEN` | API token with *Account › Workers Scripts › Edit* and *Zone › Workers Routes › Edit* on `quiltro.app` |
 | `CLOUDFLARE_ACCOUNT_ID` | ID of the Cloudflare account |
 
 The browser tests run against `wrangler dev`, which applies `_headers` and the 404 handling like Cloudflare does.

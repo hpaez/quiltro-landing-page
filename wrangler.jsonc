@@ -8,7 +8,7 @@
   },
   "routes": [
     {
-      "pattern": "quiltro.hpaez.dev",
+      "pattern": "quiltro.app",
       "custom_domain": true
     }
   ],
