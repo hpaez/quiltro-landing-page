@@ -6,7 +6,7 @@ import type {
 
 export const legalInfo: LegalInfo = {
   operator: 'Hugo Páez',
-  contactEmail: 'contacto@hpaez.dev',
+  contactEmail: 'contact@quiltro.app',
   lastUpdated: '2026-11-20',
   localCommands: ['poll', 'ping', 'config'],
 };

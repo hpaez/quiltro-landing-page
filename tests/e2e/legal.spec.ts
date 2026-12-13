@@ -97,7 +97,7 @@ for (const document of DOCUMENTS) {
         page.getByRole('heading', { level: 1, name: document.en }),
       ).toBeVisible();
       await expect(
-        page.locator('a[href="mailto:contacto@hpaez.dev"]:visible').first(),
+        page.locator('a[href="mailto:contact@quiltro.app"]:visible').first(),
       ).toBeVisible();
     });
   });
