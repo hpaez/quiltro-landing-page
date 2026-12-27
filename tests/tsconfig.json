@@ -4,6 +4,7 @@
     "noEmit": true
   },
   "include": [
+    "../.astro/types.d.ts",
     "./**/*.ts",
     "./**/*.mts",
     "../src/**/*.ts",
