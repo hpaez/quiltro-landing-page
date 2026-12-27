@@ -19,7 +19,7 @@ description = "Serve the dist/ build locally"
 run = "npm run preview"
 
 [tasks.check]
-description = "Run typecheck, lint, Prettier check, tests with their coverage minimums, and build: everything a PR must pass (audits excluded, they need network)"
+description = "Run typecheck, lint, Prettier check, tests with their coverage minimums, and build: everything the deploy checks (browser tests and audits excluded)"
 depends = ["typecheck", "lint", "format-check", "coverage", "build"]
 
 [tasks.typecheck]

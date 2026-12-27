@@ -4,7 +4,7 @@
 
 **What Quiltro is, how to add it to Discord and every slash command it has, at [quiltro.app](https://quiltro.app)**
 
-[![Quality Checks](https://github.com/hpaez/quiltro-landing-page/actions/workflows/quality-checks.yml/badge.svg)](https://github.com/hpaez/quiltro-landing-page/actions/workflows/quality-checks.yml)
+[![Deploy](https://github.com/hpaez/quiltro-landing-page/actions/workflows/deploy.yml/badge.svg)](https://github.com/hpaez/quiltro-landing-page/actions/workflows/deploy.yml)
 ![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
@@ -40,7 +40,7 @@ The site lists the commands the bot registered in Discord. `COMMANDS_SOURCE` pic
 
 | Source | Used by | Reads |
 | --- | --- | --- |
-| `fixture` (default) | `npm run dev`, the tests, the quality checks and the deploy | `tests/fixtures/commands.json`, a saved Discord response |
+| `fixture` (default) | `npm run dev`, the tests and the deploy | `tests/fixtures/commands.json`, a saved Discord response |
 | `discord` | `npm run fixture:update` | `GET /applications/{DISCORD_CLIENT_ID}/commands` with an OAuth2 client credentials token; fails when a credential is missing or Discord does not answer |
 
 Every command needs a category in `src/data/categories.ts`, otherwise the build and the tests fail and name the command.
@@ -66,7 +66,7 @@ npm run fixture:update
 | `npm run test:e2e` | Run the browser tests on the built site (needs `npm run build` and `npx playwright install chromium` once) |
 | `npm run fixture:update` | Save the commands Discord has now in `tests/fixtures/commands.json` |
 
-With [mise](https://mise.jdx.dev), `mise run check` runs everything a PR must pass.
+With [mise](https://mise.jdx.dev), `mise run check` runs everything the deploy checks, except the browser tests and the audits. The git hooks, the branches, the feature flags and the releases are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Tests live in `tests/`, mirroring `src/`. The browser tests in `tests/e2e/` run with Playwright on desktop and mobile: an [axe](https://github.com/dequelabs/axe-core) WCAG 2.2 AA check of every page in both themes and languages, the command filter, the theme and language switches, the install links, the pages without JavaScript, the anchors and no sideways scroll from 320 px up. Every test title starts with `[ERROR]` or `[SUCCESS]`, and in each `describe` the error tests come first.
 
@@ -80,27 +80,29 @@ When a command is added to the bot or starts calling a new service, add it to `e
 
 ## 🔒 Security checks
 
-`.github/workflows/security.yml` runs on every pull request, including the ones that only touch Markdown, and before every deploy:
+The deploy runs these checks before publishing; pull requests run none:
 
 | Check | What it catches |
 | --- | --- |
 | [gitleaks](https://github.com/gitleaks/gitleaks) over the whole history | Committed secrets. `.gitleaks.toml` adds a rule for Discord bot tokens, which the default rules only catch next to a name like `TOKEN=` |
 | [actionlint](https://github.com/rhysd/actionlint) (with ShellCheck) | Mistakes in the workflows and in their `run:` scripts |
-| [zizmor](https://github.com/zizmorcore/zizmor) | Insecure workflow patterns. `.github/zizmor.yml` turns off `secrets-outside-env` (GitHub environments are not available for private repositories on the free plan) and `self-repository` (the deploy calls the checks with `./.github/workflows/...`) |
+| [zizmor](https://github.com/zizmorcore/zizmor) | Insecure workflow patterns. `.github/zizmor.yml` turns off `secrets-outside-env` (GitHub environments are not available for private repositories on the free plan) and `self-repository` |
 
 gitleaks and actionlint are downloaded from their GitHub releases and checked against a pinned SHA-256 before they run; zizmor is installed with `pip --require-hashes` from `.github/requirements-ci.txt`. To bump gitleaks or actionlint, change the version and the checksum of the `linux_x64`/`linux_amd64` archive in the workflow, taken from the release's `checksums.txt`; Dependabot bumps zizmor.
 
-The quality checks also run `npm audit signatures`, which verifies the registry signatures of every installed package.
+The deploy also runs `npm audit signatures`, which verifies the registry signatures of every installed package.
 
 ## 🌍 Deployment
 
 The site is a Cloudflare Worker that only serves the static build (`wrangler.jsonc`), at [quiltro.app](https://quiltro.app) as a Custom Domain: Cloudflare creates the DNS record and the certificate. `public/_headers` adds the security headers (CSP, HSTS, `nosniff`, no framing) and caches the hashed files in `_astro/` for a year; unknown addresses get `404.html` with a 404 status.
 
-`.github/workflows/deploy.yml` first runs the same **Quality Checks** and **Security** workflows a PR runs, and deploys nothing when either fails (the daily run too). Then it fetches the commands with `curl` into `tests/fixtures/commands.json`, builds from that file and runs `wrangler deploy`. The bot token only exists in the `curl` step: the build runs hundreds of npm packages and none of them gets to read it. The build still validates the response and fails if a command has no category. The workflow runs:
+The **Deploy to Cloudflare** workflow (`.github/workflows/deploy.yml`) only starts by hand, from the **Actions** tab or with `gh workflow run deploy.yml -R hpaez/quiltro-landing-page`. The site takes the commands from Discord when it is published, so run it too after a deploy of the bot that changes its commands. See [CONTRIBUTING.md](CONTRIBUTING.md#releases) for its options.
 
-- when a change reaches `main`,
-- every day at 04:23 (Chile summer time), to pick up commands changed in the bot,
-- by hand: `gh workflow run deploy.yml -R hpaez/quiltro-landing-page`.
+1. **Checks**: it fetches the commands with `curl` and ends there when neither they nor the site changed since the last release. If something changed, it runs lint, Prettier, typecheck, tests with coverage, the browser tests, a build with the fetched commands, the audits and the security checks. Nothing is published when one fails.
+2. **Deploy**: it builds from the same commands, with production dependencies only, and runs `wrangler deploy`.
+3. **Release**: it publishes a GitHub release, with the commands attached to compare them next time, and opens a pull request that copies the same notes to `CHANGELOG.md`.
+
+The Discord credentials only exist in the `curl` step, which runs before installing anything: none of the hundreds of npm packages gets to read them. The build validates the response and fails if a command has no category.
 
 It needs these repository secrets:
 

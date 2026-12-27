@@ -6,7 +6,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist', '.astro', 'node_modules', 'coverage', '**/*.js'] },
+  { ignores: ['dist', '.astro', '.wrangler', 'node_modules', 'coverage', '**/*.js'] },
   js.configs.recommended,
   {
     files: ['**/*.ts', '**/*.mts'],

@@ -1,23 +1,20 @@
 name: Deploy to Cloudflare
 
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - '**/*.md'
-      - '.github/dependabot.yml'
-      - '.github/workflows/quality-checks.yml'
-      - '.github/actions/**'
-      - '.vscode/**'
-      - 'tests/**'
-      - 'playwright.config.ts'
-      - '.prettierrc'
-      - '.prettierignore'
-      - '.editorconfig'
-      - 'eslint.config.mjs'
-  schedule:
-    - cron: '23 7 * * *'
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Rehearse without publishing (checks, build and release notes only)
+        type: boolean
+        default: false
+      force:
+        description: Deploy again even without changes (for example, after changing a secret)
+        type: boolean
+        default: false
+      skip_audit:
+        description: Publish even when the dependency audit fails
+        type: boolean
+        default: false
 
 concurrency:
   group: deploy-cloudflare
@@ -28,43 +25,39 @@ permissions:
 
 jobs:
   checks:
-    name: Quality checks
-    uses: ./.github/workflows/quality-checks.yml
-    permissions:
-      contents: read
-
-  security:
-    name: Security
-    uses: ./.github/workflows/security.yml
-    permissions:
-      contents: read
-
-  deploy:
-    name: Build and deploy
-    needs: [checks, security]
+    name: Checks and release notes
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    outputs:
+      changed: ${{ steps.changes.outputs.changed }}
+      version: ${{ steps.changes.outputs.version }}
+      notes: ${{ steps.notes.outputs.notes }}
+      commands: ${{ steps.commands.outputs.packed }}
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+      ACTIONLINT_VERSION: 1.7.12
+      ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
     steps:
+      - name: Only main can be published
+        if: ${{ github.ref != 'refs/heads/main' && !inputs.dry_run }}
+        run: |
+          echo "Run this workflow from main, or as a dry run."
+          exit 1
+
       - name: Checkout Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          fetch-depth: 0
           persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /src/
-            /public/
-            /tests/fixtures/
-            /astro.config.mjs
-            /tsconfig.json
-            /package.json
-            /package-lock.json
-            /wrangler.jsonc
 
       - name: Fetch the commands registered in Discord
+        id: commands
         env:
           DISCORD_CLIENT_ID: ${{ secrets.DISCORD_CLIENT_ID }}
           DISCORD_CLIENT_SECRET: ${{ secrets.DISCORD_CLIENT_SECRET }}
         run: |
+          set -o pipefail
           basic=$(printf '%s:%s' "$DISCORD_CLIENT_ID" "$DISCORD_CLIENT_SECRET" | base64 -w0)
           echo "::add-mask::$basic"
           access_token=$(
@@ -86,19 +79,198 @@ jobs:
             | curl --config - --fail-with-body --silent --show-error --proto '=https' \
               --retry 3 --max-time 30 \
               --header 'User-Agent: DiscordBot (https://quiltro.app, 1.0.0)' \
-              --output tests/fixtures/commands.json \
-              "https://discord.com/api/v10/applications/${DISCORD_CLIENT_ID}/commands"
+              "https://discord.com/api/v10/applications/${DISCORD_CLIENT_ID}/commands?with_localizations=true" \
+            | jq 'map(del(.version, .application_id)) | sort_by(.name)' > "$RUNNER_TEMP/commands.json"
+          echo "packed=$(gzip -9n < "$RUNNER_TEMP/commands.json" | base64 -w0)" >> "$GITHUB_OUTPUT"
+
+      - name: Look for changes since the last release
+        id: changes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          previous="$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)"
+          changed=true
+          commands_changed=false
+          if [ -n "$previous" ]; then
+            gh release download "$previous" --pattern commands.json --output "$RUNNER_TEMP/previous.json" \
+              || echo '[]' > "$RUNNER_TEMP/previous.json"
+            if ! cmp --silent \
+              <(jq --sort-keys 'map(del(.id))' "$RUNNER_TEMP/previous.json") \
+              <(jq --sort-keys 'map(del(.id))' "$RUNNER_TEMP/commands.json"); then
+              commands_changed=true
+            elif git diff --quiet "$previous" HEAD -- . \
+              ':(exclude,glob)**/*.md' ':(exclude)tests' ':(exclude)scripts' ':(exclude).vscode' ':(exclude).husky' \
+              ':(exclude).github' ':(exclude).gitleaks.toml' ':(exclude).prettierrc' ':(exclude).prettierignore' \
+              ':(exclude).editorconfig' ':(exclude)eslint.config.mjs' ':(exclude)playwright.config.ts' \
+              ':(exclude).env.example' ':(exclude)mise.toml'; then
+              changed=false
+              echo "Nothing to publish since $previous." | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+          fi
+          day="v$(TZ=America/Santiago date +%Y.%-m.%-d)"
+          version="$day"
+          number=2
+          while git rev-parse --quiet --verify "refs/tags/$version" >/dev/null; do
+            version="$day-$number"
+            number=$((number + 1))
+          done
+          {
+            echo "previous=$previous"
+            echo "changed=$changed"
+            echo "commands_changed=$commands_changed"
+            echo "version=$version"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Set up Node.js
+        if: ${{ steps.changes.outputs.changed == 'true' || inputs.force }}
+        id: node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 26.13.0
+
+      - name: Install dependencies
+        if: ${{ steps.node.outcome == 'success' }}
+        id: install
+        run: npm ci --no-audit --no-fund
+
+      - name: Write the release notes
+        if: ${{ steps.install.outcome == 'success' && steps.changes.outputs.changed == 'true' }}
+        id: notes
+        env:
+          PREVIOUS: ${{ steps.changes.outputs.previous }}
+          VERSION: ${{ steps.changes.outputs.version }}
+          COMMANDS_CHANGED: ${{ steps.changes.outputs.commands_changed }}
+        run: |
+          options=(--previous "$PREVIOUS")
+          if [ "$COMMANDS_CHANGED" = true ]; then
+            options+=(--commands-changed)
+          fi
+          node scripts/release-notes.mts notes "${options[@]}" > "$RUNNER_TEMP/notes.md"
+          delimiter="notes-$(openssl rand -hex 16)"
+          {
+            echo "notes<<$delimiter"
+            cat "$RUNNER_TEMP/notes.md"
+            echo "$delimiter"
+          } >> "$GITHUB_OUTPUT"
+          {
+            echo "## $VERSION"
+            echo
+            cat "$RUNNER_TEMP/notes.md"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify the registry signatures of the packages
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm audit signatures
+
+      - name: Lint
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run lint
+
+      - name: Check formatting
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run format:check
+
+      - name: Typecheck
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run typecheck
+
+      - name: Tests with coverage
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run test:coverage
+
+      - name: Build the site for the browser tests
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        id: build
+        run: npm run build
+
+      - name: Install the Playwright browser
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        id: playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser tests (accessibility, palette and layout)
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        run: npm run test:e2e
+
+      - name: Build from the fetched commands
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          cp "$RUNNER_TEMP/commands.json" tests/fixtures/commands.json
+          npm run build
+
+      - name: Audit production dependencies
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && !inputs.skip_audit }}
+        run: npm run audit:prod
+
+      - name: Scan the whole history for secrets (gitleaks)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl --fail --silent --show-error --location --proto '=https' \
+            --output "$RUNNER_TEMP/$archive" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${archive}"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/$archive" | sha256sum --check --strict -
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact --no-banner --verbose .
+
+      - name: Lint the workflows (actionlint)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          archive="actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          curl --fail --silent --show-error --location --proto '=https' \
+            --output "$RUNNER_TEMP/$archive" \
+            "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/${archive}"
+          echo "${ACTIONLINT_SHA256}  $RUNNER_TEMP/$archive" | sha256sum --check --strict -
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint" -color
+
+      - name: Audit the workflows (zizmor)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/zizmor"
+          "$RUNNER_TEMP/zizmor/bin/pip" install --quiet --require-hashes --no-deps --only-binary=:all: \
+            --requirement .github/requirements-ci.txt
+          "$RUNNER_TEMP/zizmor/bin/zizmor" --offline --config .github/zizmor.yml .github/workflows/
+
+  deploy:
+    name: Build and deploy
+    needs: checks
+    if: ${{ !inputs.dry_run && (needs.checks.outputs.changed == 'true' || inputs.force) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /public/
+            /tests/fixtures/
+            /astro.config.mjs
+            /tsconfig.json
+            /package.json
+            /package-lock.json
+            /wrangler.jsonc
+
+      - name: Take the commands the checks used
+        env:
+          COMMANDS: ${{ needs.checks.outputs.commands }}
+        run: printf '%s' "$COMMANDS" | base64 -d | gunzip > tests/fixtures/commands.json
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: 26.13.0
-          cache: npm
 
       - name: Install Dependencies
-        run: npm ci --omit=dev --no-audit --no-fund
+        run: |
+          npm pkg delete scripts.prepare
+          npm ci --omit=dev --no-audit --no-fund
 
-      - name: Build from the fetched commands
+      - name: Build
         run: npm run build
 
       - name: Deploy to Cloudflare Workers
@@ -113,5 +285,56 @@ jobs:
           {
             echo "### Deployed"
             echo
-            echo "https://quiltro.app ($GITHUB_EVENT_NAME, ${GITHUB_SHA::7})"
+            echo "https://quiltro.app (${GITHUB_SHA::7})"
           } >> "$GITHUB_STEP_SUMMARY"
+
+  release:
+    name: Release and changelog
+    needs: [checks, deploy]
+    if: ${{ needs.checks.outputs.changed == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 26.13.0
+
+      - name: Publish the release
+        env:
+          NOTES: ${{ needs.checks.outputs.notes }}
+          COMMANDS: ${{ needs.checks.outputs.commands }}
+          VERSION: ${{ needs.checks.outputs.version }}
+        run: |
+          printf '%s' "$COMMANDS" | base64 -d | gunzip > "$RUNNER_TEMP/commands.json"
+          printf '%s\n' "$NOTES" | gh release create "$VERSION" "$RUNNER_TEMP/commands.json" --target "$GITHUB_SHA" --title "$VERSION" --notes-file -
+
+      - name: Open the pull request of the changelog
+        env:
+          BRANCH: release/changelog
+          TITLE: 'chore(release): update CHANGELOG.md'
+        run: |
+          gh api --paginate --slurp "repos/$GH_REPO/releases?per_page=100" > "$RUNNER_TEMP/releases.json"
+          node scripts/release-notes.mts changelog --releases "$RUNNER_TEMP/releases.json" > CHANGELOG.md
+          if ! gh api "repos/$GH_REPO/git/ref/heads/$BRANCH" >/dev/null 2>&1; then
+            gh api "repos/$GH_REPO/git/refs" -f "ref=refs/heads/$BRANCH" -f "sha=$GITHUB_SHA" >/dev/null
+          fi
+          current="$(gh api "repos/$GH_REPO/contents/CHANGELOG.md?ref=$BRANCH" --jq .sha)"
+          base64 -w0 CHANGELOG.md > "$RUNNER_TEMP/content"
+          gh api -X PUT "repos/$GH_REPO/contents/CHANGELOG.md" \
+            -f "message=$TITLE" -f "branch=$BRANCH" -f "sha=$current" -F "content=@$RUNNER_TEMP/content" >/dev/null
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --head "$BRANCH" --base main --title "$TITLE" \
+              --body "The notes of the releases, copied to CHANGELOG.md by the deploy."
+          fi
