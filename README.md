@@ -58,10 +58,10 @@ npm run fixture:update
 | `npm run dev` | Start the dev server with hot reload |
 | `npm run build` | Build the static site into `dist/` |
 | `npm run preview` | Serve the `dist/` build locally |
-| `npm run typecheck` | Type-check `.astro` and `.ts` files (`astro check`) and the tests (`tsc`) |
-| `npm run lint` | Lint with ESLint (TypeScript, Astro and accessibility rules) |
-| `npm run format:check` | List files that are not Prettier-formatted (`npm run prettify` fixes them) |
-| `npm test` | Run the tests once with Vitest |
+| `npm run typecheck` | Type-check `.astro` and `.ts` files (`astro check`) and the tests (`bun check`) |
+| `npm run lint` | Lint with `bun lint` and the ESLint config (TypeScript, Astro and accessibility rules) |
+| `npm run format:check` | List files that `bun fmt` would change (`npm run prettify` fixes them) |
+| `npm test` | Run the tests once with `bun test` |
 | `npm run test:coverage` | Run the tests and check the coverage minimums (90 %) |
 | `npm run test:e2e` | Run the browser tests on the built site (needs `npm run build` and `npx playwright install chromium` once) |
 | `npm run fixture:update` | Save the commands Discord has now in `tests/fixtures/commands.json` |

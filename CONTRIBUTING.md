@@ -12,7 +12,7 @@ That installs the dependencies and turns on the git hooks ([husky](https://typic
 
 | Hook | What it does |
 | --- | --- |
-| `pre-commit` | Formats the staged files with Prettier |
+| `pre-commit` | Formats the staged files with `bun fmt` |
 | `pre-push` | Lint, typecheck, tests and audit of the production dependencies |
 
 The audit only warns in `pre-push`, because a new vulnerability can appear without any change of yours. It does stop the deploy.
