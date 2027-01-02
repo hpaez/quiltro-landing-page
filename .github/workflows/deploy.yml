@@ -103,7 +103,7 @@ jobs:
               ':(exclude,glob)**/*.md' ':(exclude)tests' ':(exclude)scripts' ':(exclude).vscode' ':(exclude).husky' \
               ':(exclude).github' ':(exclude).gitleaks.toml' ':(exclude).prettierrc' ':(exclude).prettierignore' \
               ':(exclude).editorconfig' ':(exclude)eslint.config.mjs' ':(exclude)playwright.config.ts' \
-              ':(exclude).env.example' ':(exclude)mise.toml'; then
+              ':(exclude).env.example' ':(exclude)mise.toml' ':(exclude)bunfig.toml'; then
               changed=false
               echo "Nothing to publish since $previous." | tee -a "$GITHUB_STEP_SUMMARY"
             fi

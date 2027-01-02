@@ -19,12 +19,12 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "typecheck": "astro check && tsc --noEmit -p tests",
-    "prettify": "prettier --write .",
-    "format:check": "prettier --check .",
-    "lint": "eslint .",
-    "test": "vitest run --config tests/vitest.config.mts",
-    "test:watch": "vitest --config tests/vitest.config.mts",
+    "typecheck": "astro check && bun check -p tests",
+    "prettify": "bun fmt",
+    "format:check": "bun fmt --check",
+    "lint": "bun lint --no-script",
+    "test": "bun test --isolate",
+    "test:watch": "bun test --isolate --watch",
     "test:coverage": "vitest run --coverage --config tests/vitest.config.mts",
     "audit:prod": "npm audit --omit=dev --audit-level=moderate",
     "fixture:update": "tsx --env-file-if-exists=.env scripts/update-fixture.mts",
@@ -54,6 +54,7 @@
     "@types/react": "^19.3.4",
     "@vitest/coverage-v8": "^5.1.2",
     "astro-eslint-parser": "^3.2.0",
+    "bun": "^1.5.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-astro": "^3.2.3",
@@ -75,10 +76,11 @@
     "domutils": "^4.1.2"
   },
   "allowScripts": {
+    "bun@1.5.0": true,
     "esbuild@0.28.2": true,
     "workerd@1.20261216.1": true
   },
   "lint-staged": {
-    "*": "prettier --write --ignore-unknown"
+    "*": "bun fmt --no-script --ignore-unknown"
   }
 }
